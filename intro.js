@@ -93,7 +93,7 @@
 
   /* --- Sound: on by default. Try autoplay; if the browser blocks it, start on the first gesture, synced to intro time. --- */
   var SOUND_RATES = [0.94,1.00,1.06,0.97,1.03,0.91,1.08,0.99,1.04,0.96,1.02,0.93,1.07,0.98,1.05,0.95,1.01,1.09,0.92,1.00];
-  var ASSET_V = '3';
+  var ASSET_V = '4';
   var soundOn = true, audioCtx = null, masterGain = null, buffers = {}, voices = [], loadPromise = null;
   var WHOOSH_DUR = 1.04;
   var soundArmed = false, unlockEl = null, gestureBound = false;
