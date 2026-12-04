@@ -1,1 +1,21 @@
-{ "items": [] }
+{
+  "items": [
+    {
+      "title": "AI 공폰 통역기",
+      "package": "com.smh.translator.mark2",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/media/translator/banner-free.png",
+      "image_free": "https://sejongfnc-code.github.io/dotgee/promo/media/translator/banner-free.png",
+      "image_lite": "https://sejongfnc-code.github.io/dotgee/promo/media/translator/banner-lite.png",
+      "image_paid": "https://sejongfnc-code.github.io/dotgee/promo/media/translator/banner-paid.png",
+      "video_url": "https://sejongfnc-code.github.io/dotgee/promo/media/translator/preview-free.mp4",
+      "link_url": "https://play.google.com/store/apps/details?id=com.smh.translator.mark2",
+      "url": "https://play.google.com/store/apps/details?id=com.smh.translator.mark2",
+      "image": "https://sejongfnc-code.github.io/dotgee/promo/media/translator/banner-free.png",
+      "video": "https://sejongfnc-code.github.io/dotgee/promo/media/translator/preview-free.mp4",
+      "type": "video",
+      "media": "https://sejongfnc-code.github.io/dotgee/promo/media/translator/banner-free.png",
+      "package_name": "com.smh.translator.mark2",
+      "packageName": "com.smh.translator.mark2"
+    }
+  ]
+}
