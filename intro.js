@@ -14,6 +14,9 @@
     total: 5.15
   };
 
+  /* Whole intro is slowed by K (video, SFX schedule, reduced-motion all use the same ratio). */
+  var K = 1.18;
+
   var HOLE = { x: 120.5 / 256, y: 82.5 / 256, r: 9.5 / 256 };
   var CENTER_INDEX = 10;
 
@@ -83,7 +86,7 @@
   order.forEach(function (n, k) { popTime[n] = T.popStart + k * T.popGap + (r() - 0.5) * 0.03; });
 
   var SOUND_RATES = [0.94,1.00,1.06,0.97,1.03,0.91,1.08,0.99,1.04,0.96,1.02,0.93,1.07,0.98,1.05,0.95,1.01,1.09,0.92,1.00];
-  var ASSET_V = '7';
+  var ASSET_V = '8';
   var MIME = { wav: 'audio/wav', m4a: 'audio/mp4', mp3: 'audio/mpeg', ogg: 'audio/ogg', mp4: 'video/mp4' };
   var AUDIO_EXTS = ['wav', 'm4a', 'mp3', 'ogg'];
   var audioCtx = null, masterGain = null, analyser = null, buffers = {}, voices = [], loadPromise = null;
@@ -93,6 +96,7 @@
   var videoProto = {};
   var blobUrl = {}; /* name -> preferred object URL */
   var htmlTimers = [], sourcesStarted = 0, usedExt = '';
+  var analyserMax = 0;
   var t0 = null, analyserPeak = 0, htmlFallback = false, videoFallback = false, htmlStarted = 0, videoStarted = 0;
   var SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
   var dbg = { ctx: 'none', policy: '-', decode: {}, lastError: '', gesture: false, gestureType: '', autoplay: false, ext: '', sourcesStarted: 0, analyser: 0, htmlFallback: false, videoFallback: false, htmlStarted: 0, videoStarted: 0 };
@@ -268,13 +272,23 @@
     (document.body || document.documentElement).appendChild(silentVideo);
     return silentVideo;
   }
+  var probe = 'pending';
   function tickSilent() {
     try {
       var v = ensureSilentVideo();
+      /* 1) Probe: unmuted autoplay of a clip that has an audio track. Allowed only if the browser lets this site autoplay with sound (installed PWA / prior activation). */
+      v.muted = false; v.defaultMuted = false; v.removeAttribute('muted'); v.volume = 0.01;
       var p = v.play();
-      if (p && p.then) p.catch(function (err) { note(err); });
+      if (p && p.then) p.then(function () { probe = 'allowed'; dbg.probe = probe; armSound(); }).catch(function (err) {
+        probe = 'blocked'; dbg.probe = probe; note(err);
+        /* 2) Fall back to muted autoplay (always allowed) so a later gesture can unmute it. */
+        try { v.muted = true; v.setAttribute('muted', ''); v.play(); } catch (e2) {}
+      });
     } catch (e) { note(e); }
   }
+  var standalone = false;
+  try { standalone = !!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone); } catch (e) {}
+  dbg.pwa = standalone ? 'standalone' : 'browser';
   /* Must run synchronously inside a user-gesture handler. */
   function unlockInGesture() {
     setAudioSession();
@@ -341,6 +355,7 @@
         if (d > peak) peak = d;
       }
       analyserPeak = peak / 128;
+      if (analyserPeak > analyserMax) analyserMax = analyserPeak;
       dbg.analyser = Math.round(analyserPeak * 1000) / 1000;
       return analyserPeak;
     } catch (e) { return 0; }
@@ -442,26 +457,26 @@
   function scheduleMediaFrom(t, useVideo) {
     var play = useVideo ? playVideoEl : playHtmlEl;
     order.forEach(function (idx) {
-      var pt = popTime[idx];
+      var pt = popTime[idx] * K;
       if (pt >= t - 0.015) play('pop', Math.max(0, pt - t), 0);
     });
-    if (t < T.zoomStart + WHOOSH_DUR) play('whoosh', Math.max(0, T.zoomStart - t), Math.max(0, t - T.zoomStart));
-    if (t <= T.stingAt) play('tadum', Math.max(0, T.stingAt - t), 0);
+    if (t < T.zoomStart * K + WHOOSH_DUR) play('whoosh', Math.max(0, T.zoomStart * K - t), Math.max(0, t - T.zoomStart * K));
+    if (t <= T.stingAt * K) play('tadum', Math.max(0, T.stingAt * K - t), 0);
   }
   function scheduleWebFrom(t) {
     if (!audioCtx || !buffersReady()) return 0;
     var now = audioCtx.currentTime;
     var n = 0;
     order.forEach(function (idx, k) {
-      var pt = popTime[idx];
+      var pt = popTime[idx] * K;
       if (pt >= t - 0.015) { if (playBuf('pop', now + Math.max(0, pt - t), SOUND_RATES[k], 0, 1)) n++; }
     });
-    if (t < T.zoomStart + WHOOSH_DUR) {
-      var off = Math.max(0, t - T.zoomStart);
-      if (playBuf('whoosh', now + Math.max(0, T.zoomStart - t), 1, off, 1)) n++;
+    if (t < T.zoomStart * K + WHOOSH_DUR) {
+      var off = Math.max(0, t - T.zoomStart * K);
+      if (playBuf('whoosh', now + Math.max(0, T.zoomStart * K - t), 1, off, 1)) n++;
     }
-    if (t <= T.stingAt) {
-      if (playBuf('tadum', now + Math.max(0, T.stingAt - t), 1, 0, 1)) n++;
+    if (t <= T.stingAt * K) {
+      if (playBuf('tadum', now + Math.max(0, T.stingAt * K - t), 1, 0, 1)) n++;
     }
     return n;
   }
@@ -469,6 +484,7 @@
     if (document.documentElement.classList.contains('ended')) return false;
     if (qs.has('t')) return false;
     stopVoices();
+    analyserMax = 0;
     var n = 0;
     /* Prefer Web Audio when we can start nodes (Chrome: start() during a gesture can resume a suspended context). */
     if (audioCtx && buffersReady()) n = scheduleWebFrom(t);
@@ -480,7 +496,8 @@
       soundArmed = true;
     }
     htmlTimers.push(setTimeout(function () {
-      if (readAnalyser() < 0.02 && htmlStarted === 0) {
+      readAnalyser();
+      if (analyserMax < 0.02 && htmlStarted === 0 && !(sourcesStarted > 0 && ctxRunning())) {
         scheduleMediaFrom(currentT(), false);
         htmlTimers.push(setTimeout(function () {
           if (htmlStarted === 0 && videoStarted === 0) scheduleMediaFrom(currentT(), true);
@@ -494,7 +511,7 @@
     return scheduleFrom(currentT());
   }
   function currentT() {
-    if (document.documentElement.classList.contains('ended')) return T.total;
+    if (document.documentElement.classList.contains('ended')) return T.total * K;
     if (t0 == null) return 0;
     return (performance.now() - t0) / 1000;
   }
@@ -575,6 +592,7 @@
       ['pop', 'whoosh', 'tadum'].forEach(function (n) { dec.push(n + ':' + (dbg.decode[n] || '-')); });
       el.textContent = [
         'ctx ' + dbg.ctx,
+        'mode ' + dbg.pwa + ' probe ' + (dbg.probe || probe),
         'policy ' + dbg.policy,
         'decode ' + dec.join(' '),
         'ext ' + (dbg.ext || usedExt || '-'),
@@ -611,8 +629,11 @@
       decode: dbg.decode,
       lastError: dbg.lastError,
       gesture: dbg.gesture,
-      total: T.total,
-      popGap: T.popGap
+      probe: probe,
+      pwa: dbg.pwa,
+      total: T.total * K,
+      popGap: T.popGap * K,
+      K: K
     };
   };
 
@@ -658,7 +679,8 @@
     cover = (Math.hypot(sw, sh) * 0.5 * 1.14) / holeR;
   }
 
-  function render(t) {
+  function render(realT) {
+    var t = realT / K;
     var z = easeInOutCubic(clamp((t - T.zoomStart) / (T.zoomEnd - T.zoomStart)));
     var s = Math.exp(Math.log(cover) * z);
     var zf = 1 - Math.pow(1 - z, 2.4);
@@ -720,7 +742,8 @@
     if (!t0) t0 = now;
     var t = (now - t0) / 1000;
     render(t);
-    if (t >= T.total) finish();
+    if (analyser) readAnalyser();
+    if (t >= T.total * K) finish();
     else raf = requestAnimationFrame(frame);
   }
 
@@ -735,17 +758,17 @@
   }
   window.__render = render;
   window.__layout = layout;
-  window.__introTiming = T;
+  window.__introTiming = { total: T.total * K, popGap: T.popGap * K, zoomStart: T.zoomStart * K, stingAt: T.stingAt * K, K: K, reduced: reduced };
 
   if (qs.has('t')) {
     var tq = parseFloat(qs.get('t'));
     render(tq);
-    if (tq >= T.total) finish();
+    if (tq >= T.total * K) finish();
     return;
   }
 
   addEventListener('pageshow', function (e) {
-    if (e.persisted && !forceIntro && !qs.has('t')) { render(T.total); finish(); }
+    if (e.persisted && !forceIntro && !qs.has('t')) { render(T.total * K); finish(); }
   });
 
   mountDebug();
