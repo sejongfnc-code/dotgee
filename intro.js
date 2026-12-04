@@ -91,13 +91,14 @@
      browser once the page has a user activation, and they are started straight from the gesture handler.
      Fallbacks: <video> element with an audio track, then Web Audio. No button or text is shown. */
   var SOUND_RATES = [0.94,1.00,1.06,0.97,1.03,0.91,1.08,0.99,1.04,0.96,1.02,0.93,1.07,0.98,1.05,0.95,1.01,1.09,0.92,1.00];
-  var ASSET_V = '10';
+  var ASSET_V = '12';
   var EXTS = ['wav', 'm4a', 'mp3', 'ogg'];
   var MIME = { wav: 'audio/wav', m4a: 'audio/mp4', mp3: 'audio/mpeg', ogg: 'audio/ogg' };
-  var DUR = { pop: 0.19, whoosh: 1.04, tadum: 1.49, zap: 0.75 };
-  var POOL_N = { pop: 10, whoosh: 2, tadum: 2, zap: 1 };
-  var htmlPool = { pop: [], whoosh: [], tadum: [], zap: [] }, poolIdx = { pop: 0, whoosh: 0, tadum: 0, zap: 0 };
-  var ZAP = 0.72; /* electric border before the icons start */
+  var DUR = { pop: 0.19, whoosh: 1.04, tadum: 1.49, zap: 0.75, zip: 0.14 };
+  var POOL_N = { pop: 10, whoosh: 2, tadum: 2, zap: 1, zip: 6 };
+  var htmlPool = { pop: [], whoosh: [], tadum: [], zap: [], zip: [] }, poolIdx = { pop: 0, whoosh: 0, tadum: 0, zap: 0, zip: 0 };
+  var ZAP = 0.72;
+  var BOLT = 0.12; /* each icon is struck by a bolt this long before it pops */ /* electric border before the icons start */
   var videoProto = {};
   var audioCtx = null, masterGain = null, analyser = null, buffers = {}, webVoices = [];
   var timers = [];
@@ -154,7 +155,7 @@
     return a;
   }
   function buildPools() {
-    ['pop', 'whoosh', 'tadum', 'zap'].forEach(function (name) {
+    ['pop', 'whoosh', 'tadum', 'zap', 'zip'].forEach(function (name) {
       for (var i = 0; i < POOL_N[name]; i++) htmlPool[name].push(makePoolEl(name));
       var v = document.createElement('video');
       v.preload = 'auto';
@@ -174,13 +175,14 @@
   }
 
   /* Starts one sound after `delay` seconds. Safe to call synchronously inside a gesture handler. */
+  var VOL = { zip: 0.45 };
   function playHtml(name, delay, offset, rate, myGen) {
     function go() {
       if (myGen !== gen) return;
       var a = nextPool(name);
       try {
         a.muted = false;
-        a.volume = 1;
+        a.volume = VOL[name] || 1;
         try { a.preservesPitch = false; a.webkitPreservesPitch = false; a.mozPreservesPitch = false; } catch (e0) {}
         a.playbackRate = rate || 1;
         try { a.currentTime = offset || 0; } catch (e1) {}
@@ -235,6 +237,7 @@
     order.forEach(function (idx, k) {
       var pt = popTime[idx] * K;
       if (pt >= t - 0.03) playHtml('pop', Math.max(0, pt - t), 0, SOUND_RATES[k], g);
+      if (pt - BOLT >= t - 0.03) playHtml('zip', Math.max(0, pt - BOLT - t), 0, SOUND_RATES[k], g);   /* short crackle as the bolt lands */
     });
     if (t < zs + DUR.whoosh) playHtml('whoosh', Math.max(0, zs - t), Math.max(0, t - zs), 1, g);
     if (t <= st + 0.05) playHtml('tadum', Math.max(0, st - t), 0, 1, g);
@@ -549,10 +552,82 @@
     }
   }
 
+
+  /* Lightning from the screen edge to each icon's spot, landing exactly when that icon pops. */
+  var bcv = null, bctx = null, bW = 0, bH = 0;
+  function ensureBoltCanvas() {
+    if (bcv) return;
+    bcv = document.createElement('canvas');
+    bcv.id = 'boltfx'; bcv.setAttribute('aria-hidden', 'true');
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    bW = (stage && stage.clientWidth) || innerWidth; bH = (stage && stage.clientHeight) || innerHeight;
+    bcv.width = Math.round(bW * dpr); bcv.height = Math.round(bH * dpr);
+    bcv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4';
+    intro.appendChild(bcv);
+    bctx = bcv.getContext('2d'); bctx.scale(dpr, dpr);
+  }
+  function jag(x1, y1, x2, y2, depth, amp, pts) {
+    if (depth === 0) { pts.push([x2, y2]); return; }
+    var mx = (x1 + x2) / 2 + (Math.random() * 2 - 1) * amp, my = (y1 + y2) / 2 + (Math.random() * 2 - 1) * amp;
+    jag(x1, y1, mx, my, depth - 1, amp / 2, pts); jag(mx, my, x2, y2, depth - 1, amp / 2, pts);
+  }
+  function strokePts(pts, w, a) {
+    bctx.beginPath(); bctx.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) bctx.lineTo(pts[i][0], pts[i][1]);
+    bctx.lineWidth = w; bctx.globalAlpha = a; bctx.stroke();
+  }
+  function drawBolts(realT) {
+    if (qs.has('t') && !bcv) ensureBoltCanvas();
+    if (!bcv) ensureBoltCanvas();
+    bctx.clearRect(0, 0, bW, bH);
+    var zs = T.zoomStart * K;
+    if (realT > zs) { if (bcv.parentNode) bcv.style.display = 'none'; return; }
+    bctx.lineJoin = 'round'; bctx.lineCap = 'round';
+    /* faint edge buzz that fades during the pops */
+    var edgeA = Math.max(0, 0.28 - realT * 0.12);
+    if (edgeA > 0) {
+      bctx.shadowColor = '#5fd3ff'; bctx.shadowBlur = 14; bctx.strokeStyle = '#7fdcff';
+      var e = [[4, 4], [bW - 4, 4], [bW - 4, bH - 4], [4, bH - 4], [4, 4]];
+      for (var s = 0; s < 4; s++) { var pts = [[e[s][0], e[s][1]]]; jag(e[s][0], e[s][1], e[s + 1][0], e[s + 1][1], 5, 4, pts); strokePts(pts, 1.6, edgeA); }
+    }
+    for (var i = 0; i < els.length; i++) {
+      var pt = popTime[i] * K, d = realT - pt;
+      if (d < -BOLT || d > 0.14) continue;
+      var cx = pos[i][0] + size / 2, cy = pos[i][1] + size / 2;
+      /* start from the nearest edge */
+      var dl = cx, dr = bW - cx, dt = cy, db = bH - cy, m = Math.min(dl, dr, dt, db), sx, sy;
+      var off = (Math.sin(i * 12.9898) * 0.5) * size;
+      if (m === dl) { sx = 0; sy = cy + off; } else if (m === dr) { sx = bW; sy = cy + off; } else if (m === dt) { sx = cx + off; sy = 0; } else { sx = cx + off; sy = bH; }
+      if (d < 0) {
+        /* bolt travels from the edge to the icon spot */
+        var k2 = 1 - (-d / BOLT), ex = sx + (cx - sx) * Math.min(1, k2 * 1.6), ey = sy + (cy - sy) * Math.min(1, k2 * 1.6);
+        var len = Math.hypot(ex - sx, ey - sy), pts2 = [[sx, sy]];
+        jag(sx, sy, ex, ey, 5, Math.min(26, len * 0.18), pts2);
+        bctx.shadowColor = '#5fd3ff'; bctx.shadowBlur = 16;
+        bctx.strokeStyle = '#7fdcff'; strokePts(pts2, 4, 0.45);
+        bctx.strokeStyle = '#f2fdff'; strokePts(pts2, 1.6, 0.95);
+      } else {
+        /* impact: flash + sparks around the icon as it pops */
+        var f = 1 - d / 0.14;
+        bctx.shadowColor = '#5fd3ff'; bctx.shadowBlur = 20; bctx.strokeStyle = '#eafcff';
+        for (var n = 0; n < 7; n++) {
+          var ang = (n / 7) * Math.PI * 2 + i, r1 = size * 0.42, r2 = r1 + size * (0.18 + 0.25 * (1 - f)) + Math.random() * 6;
+          bctx.beginPath(); bctx.moveTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+          bctx.lineTo(cx + Math.cos(ang) * r2 + (Math.random() - 0.5) * 6, cy + Math.sin(ang) * r2 + (Math.random() - 0.5) * 6);
+          bctx.lineWidth = 1.5; bctx.globalAlpha = 0.9 * f; bctx.stroke();
+        }
+        bctx.globalAlpha = 0.12 * f; bctx.fillStyle = '#bff0ff';
+        bctx.beginPath(); bctx.arc(cx, cy, size * 0.62, 0, Math.PI * 2); bctx.fill();
+      }
+    }
+    bctx.globalAlpha = 1; bctx.shadowBlur = 0;
+  }
+
   function frame(now) {
     if (!t0) t0 = now;
     var t = Math.max(0, (now - t0) / 1000);
     render(t);
+    drawBolts(t);
     if (analyser) readAnalyser();
     if (t >= T.total * K) finish();
     else raf = requestAnimationFrame(frame);
@@ -575,6 +650,7 @@
     var wq = document.getElementById('welcome'); if (wq && !qs.has('welcome')) wq.style.display = 'none';
     var tq = parseFloat(qs.get('t'));
     render(tq);
+    drawBolts(tq);
     if (tq >= T.total * K) finish();
     return;
   }
