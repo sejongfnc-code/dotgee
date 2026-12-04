@@ -9,6 +9,7 @@
   <meta name="author" content="닷지스튜디오">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="intro.css">
 </head>
 <body>
   <header class="site-header">
@@ -33,10 +34,12 @@
 
   <main>
     <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-sweep" aria-hidden="true"></div>
       <div class="wrap">
-        <p class="kicker">Company</p>
-        <h1>일상에 도움이 되는<br>Android 앱을 만듭니다.</h1>
-        <p class="lead">닷지스튜디오(dotgee studio)는 경기도 수원시에 있는 1인 개인사업자입니다. 대표 홍상민이 앱을 직접 기획하고 개발합니다. 구글 광고를 봐야 하는 앱은 만들지 않겠습니다!!</p>
+        <p class="kicker" data-rise>Company</p>
+        <h1 data-rise>일상에 도움이 되는<br>Android 앱을 만듭니다.</h1>
+        <p class="lead" data-rise>닷지스튜디오(dotgee studio)는 경기도 수원시에 있는 1인 개인사업자입니다. 대표 홍상민이 앱을 직접 기획하고 개발합니다. 구글 광고를 봐야 하는 앱은 만들지 않겠습니다!!</p>
       </div>
     </section>
 
@@ -388,6 +391,195 @@
               </div>
             </dialog>
           </li>
+          <li class="app-card">
+            <button type="button" class="app-tile" data-app="translator" aria-haspopup="dialog" aria-controls="translator">
+              <img class="app-icon" src="icons/translator.png" width="80" height="80" alt="">
+              <span class="app-tile-text">
+                <span class="app-name">AI 공폰 통역기</span>
+                <span class="app-blurb">외국인 손님과 마주 보고 쓰는 매장용 음성 통역기. 언어를 미리 받아 두면 인터넷 없이도 번역해요.</span>
+                <span class="app-more">자세히 보기</span>
+              </span>
+            </button>
+            <dialog class="app-detail" id="translator" aria-labelledby="translator-title">
+              <div class="app-detail-bar">
+                <form method="dialog"><button type="submit" class="app-close" aria-label="닫기">닫기</button></form>
+              </div>
+              <div class="app-detail-head">
+                <img class="app-icon" src="icons/translator.png" width="72" height="72" alt="">
+                <div>
+                  <h3 id="translator-title">AI 공폰 통역기</h3>
+                  <p class="app-meta">com.smh.translator.mark2 · Google Play 출시</p>
+                </div>
+              </div>
+              <div class="app-detail-body">
+                <p>외국인 손님과 마주 보고 쓰는 매장용 음성 통역기. 언어를 미리 받아 두면 인터넷 없이도 번역해요.</p>
+                <p>자세한 개인정보 안내는 <a href="privacy.html#translator-mark2">개인정보처리방침의 AI 공폰 통역기 항목</a>을 봐 주세요.</p>
+                <p><a href="https://play.google.com/store/apps/details?id=com.smh.translator.mark2&hl=ko">Google Play에서 보기</a></p>
+              </div>
+            </dialog>
+          </li>
+          <li class="app-card">
+            <button type="button" class="app-tile" data-app="gongphonetalk" aria-haspopup="dialog" aria-controls="gongphonetalk">
+              <img class="app-icon" src="icons/gongphonetalk.png" width="80" height="80" alt="">
+              <span class="app-tile-text">
+                <span class="app-name">공폰톡</span>
+                <span class="app-blurb">공폰과 내 폰끼리 파일전송. 번호·로그인 없이 QR로 연결하고 암호화로 주고받으세요.</span>
+                <span class="app-more">자세히 보기</span>
+              </span>
+            </button>
+            <dialog class="app-detail" id="gongphonetalk" aria-labelledby="gongphonetalk-title">
+              <div class="app-detail-bar">
+                <form method="dialog"><button type="submit" class="app-close" aria-label="닫기">닫기</button></form>
+              </div>
+              <div class="app-detail-head">
+                <img class="app-icon" src="icons/gongphonetalk.png" width="72" height="72" alt="">
+                <div>
+                  <h3 id="gongphonetalk-title">공폰톡</h3>
+                  <p class="app-meta">com.smh.gongphonetalk · Google Play 출시</p>
+                </div>
+              </div>
+              <div class="app-detail-body">
+                <p>공폰과 내 폰끼리 파일전송. 번호·로그인 없이 QR로 연결하고 암호화로 주고받으세요.</p>
+                <p>자세한 개인정보 안내는 <a href="privacy.html#gongphonetalk">개인정보처리방침의 공폰톡 항목</a>을 봐 주세요.</p>
+                <p><a href="https://play.google.com/store/apps/details?id=com.smh.gongphonetalk&hl=ko">Google Play에서 보기</a></p>
+              </div>
+            </dialog>
+          </li>
+          <li class="app-card">
+            <button type="button" class="app-tile" data-app="idphoto" aria-haspopup="dialog" aria-controls="idphoto">
+              <img class="app-icon" src="icons/idphoto.png" width="80" height="80" alt="">
+              <span class="app-tile-text">
+                <span class="app-name">증명사진 1분 완성</span>
+                <span class="app-blurb">찍기만 하면 여권사진·주민등록증·운전면허증·반명함 증명사진 완성. 순백 배경 자동, 이력서·미국 비자 규격, 4×6 인화.</span>
+                <span class="app-more">자세히 보기</span>
+              </span>
+            </button>
+            <dialog class="app-detail" id="idphoto" aria-labelledby="idphoto-title">
+              <div class="app-detail-bar">
+                <form method="dialog"><button type="submit" class="app-close" aria-label="닫기">닫기</button></form>
+              </div>
+              <div class="app-detail-head">
+                <img class="app-icon" src="icons/idphoto.png" width="72" height="72" alt="">
+                <div>
+                  <h3 id="idphoto-title">증명사진 1분 완성</h3>
+                  <p class="app-meta">com.smh.idphoto · Google Play 출시</p>
+                </div>
+              </div>
+              <div class="app-detail-body">
+                <p>찍기만 하면 여권사진·주민등록증·운전면허증·반명함 증명사진 완성. 순백 배경 자동, 이력서·미국 비자 규격, 4×6 인화.</p>
+                <p>자세한 개인정보 안내는 <a href="privacy.html#idphoto">개인정보처리방침의 증명사진 항목</a>을 봐 주세요.</p>
+                <p><a href="https://play.google.com/store/apps/details?id=com.smh.idphoto&hl=ko">Google Play에서 보기</a></p>
+              </div>
+            </dialog>
+          </li>
+          <li class="app-card">
+            <button type="button" class="app-tile" data-app="alwaysmemory" aria-haspopup="dialog" aria-controls="alwaysmemory">
+              <img class="app-icon" src="icons/alwaysmemory.png" width="80" height="80" alt="">
+              <span class="app-tile-text">
+                <span class="app-name">24올메모리</span>
+                <span class="app-blurb">화면이 꺼져도 끊기지 않는 24시간 자동 녹음. 시간별로 정리하고 바로 다시 듣기.</span>
+                <span class="app-more">자세히 보기</span>
+              </span>
+            </button>
+            <dialog class="app-detail" id="alwaysmemory" aria-labelledby="alwaysmemory-title">
+              <div class="app-detail-bar">
+                <form method="dialog"><button type="submit" class="app-close" aria-label="닫기">닫기</button></form>
+              </div>
+              <div class="app-detail-head">
+                <img class="app-icon" src="icons/alwaysmemory.png" width="72" height="72" alt="">
+                <div>
+                  <h3 id="alwaysmemory-title">24올메모리</h3>
+                  <p class="app-meta">com.dotgee.alwaysmemory · Google Play 출시</p>
+                </div>
+              </div>
+              <div class="app-detail-body">
+                <p>화면이 꺼져도 끊기지 않는 24시간 자동 녹음. 시간별로 정리하고 바로 다시 듣기.</p>
+                <p>자세한 개인정보 안내는 <a href="privacy.html#alwaysmemory">개인정보처리방침의 24올메모리 항목</a>을 봐 주세요.</p>
+                <p><a href="https://play.google.com/store/apps/details?id=com.dotgee.alwaysmemory&hl=ko">Google Play에서 보기</a></p>
+              </div>
+            </dialog>
+          </li>
+          <li class="app-card">
+            <button type="button" class="app-tile" data-app="videolandscape" aria-haspopup="dialog" aria-controls="videolandscape">
+              <img class="app-icon" src="icons/videolandscape.png" width="80" height="80" alt="">
+              <span class="app-tile-text">
+                <span class="app-name">내가 정한 앱만 가로로보기</span>
+                <span class="app-blurb">자동 회전을 풀지 않아도 돼요. 세로 고정 그대로, 내가 정한 앱에서만 화면이 가로로 돌아가요.</span>
+                <span class="app-more">자세히 보기</span>
+              </span>
+            </button>
+            <dialog class="app-detail" id="videolandscape" aria-labelledby="videolandscape-title">
+              <div class="app-detail-bar">
+                <form method="dialog"><button type="submit" class="app-close" aria-label="닫기">닫기</button></form>
+              </div>
+              <div class="app-detail-head">
+                <img class="app-icon" src="icons/videolandscape.png" width="72" height="72" alt="">
+                <div>
+                  <h3 id="videolandscape-title">내가 정한 앱만 가로로보기</h3>
+                  <p class="app-meta">com.smh.videolandscape · Google Play 출시</p>
+                </div>
+              </div>
+              <div class="app-detail-body">
+                <p>자동 회전을 풀지 않아도 돼요. 세로 고정 그대로, 내가 정한 앱에서만 화면이 가로로 돌아가요.</p>
+                <p>자세한 개인정보 안내는 <a href="privacy.html#videolandscape">개인정보처리방침의 내가 정한 앱만 가로로보기 항목</a>을 봐 주세요.</p>
+                <p><a href="https://play.google.com/store/apps/details?id=com.smh.videolandscape&hl=ko">Google Play에서 보기</a></p>
+              </div>
+            </dialog>
+          </li>
+          <li class="app-card">
+            <button type="button" class="app-tile" data-app="easycapture" aria-haspopup="dialog" aria-controls="easycapture">
+              <img class="app-icon" src="icons/easycapture.png" width="80" height="80" alt="">
+              <span class="app-tile-text">
+                <span class="app-name">좌측캡쳐</span>
+                <span class="app-blurb">화면 왼쪽 끝을 오른쪽으로 쓱 당기면 바로 캡처. 당겨서 아래로 뒤로가기, 위로 플래시.</span>
+                <span class="app-more">자세히 보기</span>
+              </span>
+            </button>
+            <dialog class="app-detail" id="easycapture" aria-labelledby="easycapture-title">
+              <div class="app-detail-bar">
+                <form method="dialog"><button type="submit" class="app-close" aria-label="닫기">닫기</button></form>
+              </div>
+              <div class="app-detail-head">
+                <img class="app-icon" src="icons/easycapture.png" width="72" height="72" alt="">
+                <div>
+                  <h3 id="easycapture-title">좌측캡쳐</h3>
+                  <p class="app-meta">com.smh.easycapture · Google Play 출시</p>
+                </div>
+              </div>
+              <div class="app-detail-body">
+                <p>화면 왼쪽 끝을 오른쪽으로 쓱 당기면 바로 캡처. 당겨서 아래로 뒤로가기, 위로 플래시.</p>
+                <p>자세한 개인정보 안내는 <a href="privacy.html#easycapture">개인정보처리방침의 좌측캡쳐 항목</a>을 봐 주세요.</p>
+                <p><a href="https://play.google.com/store/apps/details?id=com.smh.easycapture&hl=ko">Google Play에서 보기</a></p>
+              </div>
+            </dialog>
+          </li>
+          <li class="app-card">
+            <button type="button" class="app-tile" data-app="timershot" aria-haspopup="dialog" aria-controls="timershot">
+              <img class="app-icon" src="icons/timershot.png" width="80" height="80" alt="">
+              <span class="app-tile-text">
+                <span class="app-name">타이머 스크린샷</span>
+                <span class="app-blurb">빠른 설정 타일을 톡! 3·2·1 뒤에 자동으로 찰칵. 한 손으로 영상을 누른 채 캡처해요.</span>
+                <span class="app-more">자세히 보기</span>
+              </span>
+            </button>
+            <dialog class="app-detail" id="timershot" aria-labelledby="timershot-title">
+              <div class="app-detail-bar">
+                <form method="dialog"><button type="submit" class="app-close" aria-label="닫기">닫기</button></form>
+              </div>
+              <div class="app-detail-head">
+                <img class="app-icon" src="icons/timershot.png" width="72" height="72" alt="">
+                <div>
+                  <h3 id="timershot-title">타이머 스크린샷</h3>
+                  <p class="app-meta">com.smh.timerscreenshot · Google Play 출시</p>
+                </div>
+              </div>
+              <div class="app-detail-body">
+                <p>빠른 설정 타일을 톡! 3·2·1 뒤에 자동으로 찰칵. 한 손으로 영상을 누른 채 캡처해요.</p>
+                <p>자세한 개인정보 안내는 <a href="timer-screenshot-privacy.html">타이머 스크린샷 개인정보처리방침</a>을 봐 주세요.</p>
+                <p><a href="https://play.google.com/store/apps/details?id=com.smh.timerscreenshot&hl=ko">Google Play에서 보기</a></p>
+              </div>
+            </dialog>
+          </li>
         </ul>
       </div>
     </section>
@@ -413,35 +605,11 @@
       <p class="copy">© 2026 닷지스튜디오. All rights reserved.</p>
     </div>
   </footer>
-  <script>
-    (function () {
-      var tiles = document.querySelectorAll(".app-tile");
-      function openApp(id) {
-        var dlg = document.getElementById(id);
-        if (dlg && typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
-      }
-      tiles.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var id = btn.getAttribute("data-app");
-          openApp(id);
-          if (id && history.replaceState) history.replaceState(null, "", "#" + id);
-        });
-      });
-      document.querySelectorAll("dialog.app-detail").forEach(function (dlg) {
-        dlg.addEventListener("click", function (e) {
-          if (e.target === dlg) dlg.close();
-        });
-        dlg.addEventListener("close", function () {
-          if (location.hash === "#" + dlg.id && history.replaceState) {
-            history.replaceState(null, "", location.pathname + location.search);
-          }
-        });
-      });
-      if (location.hash) {
-        var id = location.hash.slice(1);
-        if (document.getElementById(id)) openApp(id);
-      }
-    })();
-  </script>
+  <div id="intro" aria-hidden="true"><div id="world"></div></div>
+  <button id="sound-btn" type="button" aria-pressed="false" aria-label="소리 켜기">소리 켜기</button>
+  <button id="skip" type="button" aria-label="인트로 건너뛰기">건너뛰기</button>
+  <script src="apps-data.js"></script>
+  <script src="intro.js"></script>
+  <script src="app-layer.js"></script>
 </body>
 </html>
