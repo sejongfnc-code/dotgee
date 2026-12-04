@@ -3,15 +3,40 @@
 <head>
   <meta name="google-site-verification" content="E3oftEJjbxlI-cM-gYUNBp8SrS2b4kQBMHenlm23hL4" />
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>닷지스튜디오 | dotgee studio</title>
   <meta name="description" content="닷지스튜디오(dotgee studio)는 가족 안전 알림 앱과 생활 유틸리티 앱을 만드는 1인 개인사업자입니다.">
   <meta name="author" content="닷지스튜디오">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="intro.css?v=5">
+  <link rel="stylesheet" href="intro.css?v=6">
+  <style id="intro-fouc">
+    html:not(.ended):not(.no-intro){background:#000}
+    html:not(.ended):not(.no-intro),html:not(.ended):not(.no-intro) body{
+      overflow:hidden!important;overscroll-behavior:none;background:#000}
+    html:not(.ended):not(.no-intro):not(.intro-reveal) .site-header,
+    html:not(.ended):not(.no-intro):not(.intro-reveal) main,
+    html:not(.ended):not(.no-intro):not(.intro-reveal) .site-footer{opacity:0!important;visibility:hidden!important;pointer-events:none}
+    #intro-cover{display:none;position:fixed;inset:0;z-index:90;background:#000;
+      width:100vw;width:100dvw;height:100vh;height:100dvh;
+      min-height:100dvh;min-height:-webkit-fill-available}
+    html:not(.ended):not(.no-intro):not(.intro-reveal) #intro-cover{display:block}
+  </style>
+  <script>
+  (function(){
+    try{
+      var s=location.search||'';
+      var m=/[?&]intro=([^&]*)/.exec(s);
+      var force=!!(m && m[1]!=='0');
+      var freeze=/[?&]t=/.test(s);
+      if(!force && !freeze && sessionStorage.getItem('dotgee-intro-seen')==='1')
+        document.documentElement.classList.add('ended');
+    }catch(e){}
+  })();
+  </script>
 </head>
 <body>
+  <div id="intro-cover" aria-hidden="true"></div>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./">
@@ -605,18 +630,10 @@
       <p class="copy">© 2026 닷지스튜디오. All rights reserved.</p>
     </div>
   </footer>
-  <div id="intro" aria-hidden="true"><div id="world"></div>
-    <div id="start-hint">
-      <span class="start-dot" aria-hidden="true"></span>
-      <svg class="start-speaker" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-      </svg>
-      <span class="start-msg">화면을 터치하면 시작</span>
-    </div>
-  </div>
+  <div id="intro" aria-hidden="true"><div id="world"></div></div>
   <button id="sound-btn" type="button" aria-pressed="true" aria-label="소리 끄기">소리 끄기</button>
-  <script src="apps-data.js?v=5"></script>
-  <script src="intro.js?v=5"></script>
-  <script src="app-layer.js?v=5"></script>
+  <script src="apps-data.js?v=6"></script>
+  <script src="intro.js?v=6"></script>
+  <script src="app-layer.js?v=6"></script>
 </body>
 </html>
