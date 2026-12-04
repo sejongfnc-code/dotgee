@@ -1,8 +1,9 @@
 (function () {
   var apps = (window.DOTGEE_APPS || []).filter(function (a) { return a.show !== false; }).slice(0, 20);
   var phone = document.getElementById('phone'), intro = document.getElementById('intro'),
-      world = document.getElementById('world'), skip = document.getElementById('skip'),
-      soundBtn = document.getElementById('sound-btn');
+      world = document.getElementById('world'),
+      soundBtn = document.getElementById('sound-btn'),
+      startHint = document.getElementById('start-hint');
   var rises = [].slice.call(document.querySelectorAll('[data-rise]'));
 
   /* ~4 seconds total:
@@ -33,6 +34,7 @@
   function finish() {
     document.documentElement.classList.add('ended');
     document.documentElement.classList.remove('intro-playing');
+    document.documentElement.classList.remove('intro-waiting');
     if (raf) cancelAnimationFrame(raf);
     if (!qs.has('t')) markSeen();
   }
@@ -91,19 +93,21 @@
   order.forEach(function (n, k) { popTime[n] = T.popStart + k * T.popGap + (r() - 0.5) * 0.03; });
 
 
-  /* --- Sound: on by default. Try autoplay; if the browser blocks it, start on the first gesture, synced to intro time. --- */
+  /* Sound is on by default. On phones, wait for a tap, then resume AudioContext
+     and start the intro (animation + sfx) together in that same gesture. */
   var SOUND_RATES = [0.94,1.00,1.06,0.97,1.03,0.91,1.08,0.99,1.04,0.96,1.02,0.93,1.07,0.98,1.05,0.95,1.01,1.09,0.92,1.00];
-  var ASSET_V = '4';
+  var ASSET_V = '5';
   var soundOn = true, audioCtx = null, masterGain = null, buffers = {}, voices = [], loadPromise = null;
   var WHOOSH_DUR = 1.04;
-  var soundArmed = false, unlockEl = null, gestureBound = false;
-  /* 1-sample silent WAV — used for muted HTMLMediaElement autoplay / unlock. */
+  var soundArmed = false, unlockEl = null, htmlSfx = {}, sourcesStarted = 0, usedExt = '';
+  var playbackStarted = false, t0 = null;
   var SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
   function audioSupported() {
     return typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined';
   }
   function ctxRunning() { return !!(audioCtx && audioCtx.state === 'running'); }
+  function buffersReady() { return !!(buffers.pop && buffers.whoosh && buffers.tadum); }
   function ensureCtx() {
     if (audioCtx) return audioCtx;
     if (!audioSupported()) return null;
@@ -124,95 +128,123 @@
     } catch (e) {}
     return Promise.resolve(ctx.state === 'running');
   }
+  function decodeAb(ctx, ab) {
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      function ok(buf) { if (!settled) { settled = true; resolve(buf); } }
+      function fail(err) { if (!settled) { settled = true; reject(err || new Error('decode')); } }
+      try {
+        var p = ctx.decodeAudioData(ab.slice(0), ok, fail);
+        if (p && p.then) p.then(ok, fail);
+      } catch (e) { fail(e); }
+    });
+  }
+  function fetchDecode(ctx, name, ext) {
+    return fetch('sfx/' + name + '.' + ext + '?v=' + ASSET_V).then(function (r) {
+      if (!r.ok) throw new Error('sfx ' + name + ' ' + ext);
+      return r.arrayBuffer();
+    }).then(function (ab) { return decodeAb(ctx, ab); });
+  }
+  /* mp3 first (more reliable on phone Chrome); ogg is a fallback. */
   function loadBuffers() {
     if (loadPromise) return loadPromise;
     var ctx = ensureCtx();
     if (!ctx) { loadPromise = Promise.resolve(); return loadPromise; }
-    var preferOgg = document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"') !== '';
-    var ext = preferOgg ? 'ogg' : 'mp3';
     function one(name) {
-      return fetch('sfx/' + name + '.' + ext + '?v=' + ASSET_V).then(function (r) { return r.arrayBuffer(); })
-        .then(function (ab) { return ctx.decodeAudioData(ab.slice(0)); })
-        .then(function (buf) { buffers[name] = buf; });
+      return fetchDecode(ctx, name, 'mp3').then(function (buf) {
+        usedExt = usedExt || 'mp3';
+        buffers[name] = buf;
+      }).catch(function () {
+        return fetchDecode(ctx, name, 'ogg').then(function (buf) {
+          usedExt = usedExt || 'ogg';
+          buffers[name] = buf;
+        });
+      });
     }
     loadPromise = Promise.all([one('pop'), one('whoosh'), one('tadum')]).catch(function (err) { console.warn('sfx', err); });
+    preloadHtmlSfx();
     return loadPromise;
   }
-  function tryMutedMediaUnlock() {
-    try {
-      if (!unlockEl) {
-        unlockEl = document.createElement('audio');
-        unlockEl.preload = 'auto';
-        unlockEl.muted = true;
-        unlockEl.volume = 0;
-        unlockEl.loop = true;
-        unlockEl.setAttribute('playsinline', '');
-        unlockEl.setAttribute('webkit-playsinline', 'true');
-        unlockEl.src = SILENT_WAV;
-        unlockEl.style.cssText = 'position:fixed;width:0;height:0;opacity:0;pointer-events:none';
-        (document.body || document.documentElement).appendChild(unlockEl);
-      }
-      var p = unlockEl.play();
-      if (p && p.then) {
-        return p.then(function () {
-          /* Muted autoplay succeeded. Try unmute (may still be blocked), then re-mute the dummy. */
-          try { unlockEl.muted = false; unlockEl.volume = 0.01; } catch (e1) {}
-          try { unlockEl.muted = true; unlockEl.volume = 0; } catch (e2) {}
-          return resumeCtx();
-        }).catch(function () { return resumeCtx(); });
-      }
-    } catch (e) {}
-    return resumeCtx();
+  function preloadHtmlSfx() {
+    ['pop', 'whoosh', 'tadum'].forEach(function (name) {
+      if (htmlSfx[name]) return;
+      var a = document.createElement('audio');
+      a.preload = 'auto';
+      a.setAttribute('playsinline', '');
+      a.setAttribute('webkit-playsinline', 'true');
+      a.src = 'sfx/' + name + '.mp3?v=' + ASSET_V;
+      htmlSfx[name] = a;
+    });
   }
-  function trySilentWebAudioTick() {
-    if (!ctxRunning()) return;
-    try {
-      var buf = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
-      var src = audioCtx.createBufferSource();
-      src.buffer = buf;
-      src.connect(audioCtx.destination);
-      src.start(0);
-    } catch (e) {}
+  function ensureUnlockEl() {
+    if (unlockEl) return unlockEl;
+    unlockEl = document.createElement('audio');
+    unlockEl.preload = 'auto';
+    unlockEl.setAttribute('playsinline', '');
+    unlockEl.setAttribute('webkit-playsinline', 'true');
+    unlockEl.src = SILENT_WAV;
+    unlockEl.loop = true;
+    unlockEl.style.cssText = 'position:fixed;width:0;height:0;opacity:0;pointer-events:none';
+    (document.body || document.documentElement).appendChild(unlockEl);
+    return unlockEl;
   }
-  function tryAutoplayPolicy() {
+  /* Must be called synchronously inside a user-gesture handler. */
+  function unlockInGesture() {
+    var ctx = ensureCtx();
+    if (ctx && ctx.state !== 'running') {
+      try { ctx.resume(); } catch (e) {}
+    }
+    try {
+      var el = ensureUnlockEl();
+      el.muted = false;
+      el.volume = 0.01;
+      var p = el.play();
+      if (p && p.then) p.catch(function () {});
+    } catch (e1) {}
+    /* Prime real sfx elements so later HTML-audio fallback is allowed. */
+    Object.keys(htmlSfx).forEach(function (k) {
+      try {
+        var a = htmlSfx[k];
+        a.muted = true;
+        a.volume = 0;
+        var pp = a.play();
+        if (pp && pp.then) pp.then(function () { try { a.pause(); a.currentTime = 0; a.muted = false; a.volume = 1; } catch (e2) {} }).catch(function () {});
+      } catch (e3) {}
+    });
+    if (ctxRunning()) {
+      try {
+        var buf = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
+        var src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(audioCtx.destination);
+        src.start(0);
+      } catch (e4) {}
+    }
+    return ctxRunning();
+  }
+  function autoplayAllowed() {
+    if (ctxRunning()) return true;
     try {
       if (typeof navigator.getAutoplayPolicy === 'function') {
-        var policy = navigator.getAutoplayPolicy('audiocontext');
-        if (policy === 'allowed') return resumeCtx();
+        if (navigator.getAutoplayPolicy('audiocontext') === 'allowed') return true;
+        if (navigator.getAutoplayPolicy('mediaelement') === 'allowed') return true;
       }
     } catch (e) {}
-    return Promise.resolve(false);
-  }
-  function armSound() {
-    if (!soundOn || !ctxRunning() || !buffers.pop) return false;
-    if (document.documentElement.classList.contains('ended')) return false;
-    if (qs.has('t')) return false;
-    scheduleFrom(currentT());
-    soundArmed = true;
-    return true;
-  }
-  function kickSound() {
-    if (!soundOn) return Promise.resolve(false);
-    return loadBuffers().then(function () {
-      return tryAutoplayPolicy().then(function () { return tryMutedMediaUnlock(); }).then(function () {
-        trySilentWebAudioTick();
-        return resumeCtx();
-      }).then(function () { return armSound(); });
-    });
+    return false;
   }
   function stopVoices() {
     voices.forEach(function (s) { try { s.stop(); } catch (e) {} });
     voices = [];
   }
   function playBuf(name, when, rate, offset, gainVal) {
-    if (!audioCtx || !buffers[name] || !soundOn) return;
+    if (!audioCtx || !buffers[name] || !soundOn) return false;
     var buf = buffers[name];
     offset = offset || 0;
-    if (offset >= buf.duration - 0.02) return;
+    if (offset >= buf.duration - 0.02) return false;
     if (when < audioCtx.currentTime) {
       offset += audioCtx.currentTime - when;
       when = audioCtx.currentTime;
-      if (offset >= buf.duration - 0.02) return;
+      if (offset >= buf.duration - 0.02) return false;
     }
     var src = audioCtx.createBufferSource();
     src.buffer = buf;
@@ -220,22 +252,37 @@
     var g = audioCtx.createGain();
     g.gain.value = gainVal == null ? 1 : gainVal;
     src.connect(g); g.connect(masterGain);
-    try { src.start(when, offset); } catch (e) { return; }
+    try { src.start(when, offset); } catch (e) { return false; }
     voices.push(src);
+    sourcesStarted += 1;
+    return true;
   }
   function scheduleFrom(t) {
-    if (!soundOn || !audioCtx) return;
+    if (!soundOn || !audioCtx || !buffersReady()) return false;
+    if (document.documentElement.classList.contains('ended')) return false;
     stopVoices();
     var now = audioCtx.currentTime;
-    order.forEach(function (n, k) {
-      var pt = popTime[n];
-      if (pt >= t - 0.015) playBuf('pop', now + Math.max(0, pt - t), SOUND_RATES[k], 0, 0.72);
+    var n = 0;
+    order.forEach(function (idx, k) {
+      var pt = popTime[idx];
+      if (pt >= t - 0.015) { if (playBuf('pop', now + Math.max(0, pt - t), SOUND_RATES[k], 0, 0.72)) n++; }
     });
     if (t < T.zoomStart + WHOOSH_DUR) {
       var off = Math.max(0, t - T.zoomStart);
-      playBuf('whoosh', now + Math.max(0, T.zoomStart - t), 1, off, 1.05);
+      if (playBuf('whoosh', now + Math.max(0, T.zoomStart - t), 1, off, 1.05)) n++;
     }
-    if (t <= T.stingAt) playBuf('tadum', now + Math.max(0, T.stingAt - t), 1, 0, 1.0);
+    if (t <= T.stingAt) {
+      if (playBuf('tadum', now + Math.max(0, T.stingAt - t), 1, 0, 1.0)) n++;
+    }
+    if (n > 0) soundArmed = true;
+    return n > 0;
+  }
+  function armSound() {
+    if (!soundOn || !ctxRunning() || !buffersReady()) return false;
+    if (document.documentElement.classList.contains('ended')) return false;
+    if (qs.has('t')) return false;
+    if (!playbackStarted) return false;
+    return scheduleFrom(currentT());
   }
   function setSoundUi() {
     if (!soundBtn) return;
@@ -245,50 +292,85 @@
   }
   function currentT() {
     if (document.documentElement.classList.contains('ended')) return T.total;
-    if (typeof t0 === 'undefined' || t0 == null) return 0;
+    if (t0 == null) return 0;
     return (performance.now() - t0) / 1000;
   }
   function enableSound() {
     soundOn = true; setSoundUi();
-    kickSound();
+    if (playbackStarted) {
+      unlockInGesture();
+      resumeCtx().then(function () { armSound(); });
+    }
   }
   function disableSound() {
     soundOn = false; setSoundUi();
     stopVoices();
     soundArmed = false;
-    try { if (unlockEl) { unlockEl.pause(); } } catch (e) {}
+    try { if (unlockEl) unlockEl.pause(); } catch (e) {}
   }
   if (soundBtn) {
+    soundBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     soundBtn.addEventListener('click', function (e) {
       e.stopPropagation();
+      e.preventDefault();
       if (soundOn) disableSound(); else enableSound();
     });
   }
-  function onFirstGesture() {
-    if (!soundOn) return;
-    kickSound();
+
+  function hideHint() {
+    document.documentElement.classList.remove('intro-waiting');
   }
-  function bindGestures() {
-    if (gestureBound) return;
-    gestureBound = true;
-    var evs = ['pointerdown','pointerup','touchstart','touchend','mousedown','click','keydown','keyup','scroll','wheel'];
-    evs.forEach(function (ev) {
-      document.addEventListener(ev, onFirstGesture, { capture: true, passive: true });
+  function showHint() {
+    document.documentElement.classList.add('intro-waiting');
+  }
+  function beginPlayback() {
+    if (playbackStarted || document.documentElement.classList.contains('ended')) return;
+    playbackStarted = true;
+    hideHint();
+    t0 = performance.now();
+    if (soundOn && ctxRunning() && buffersReady()) scheduleFrom(0);
+    else if (soundOn) {
+      resumeCtx().then(function () { armSound(); });
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function onStartGesture(e) {
+    if (playbackStarted || document.documentElement.classList.contains('ended')) return;
+    if (e && soundBtn && soundBtn.contains(e.target)) return;
+    /* Unlock audio in this exact event — required by iOS Safari and Android Chrome. */
+    unlockInGesture();
+    if (buffersReady()) {
+      beginPlayback();
+    } else {
+      hideHint();
+      loadBuffers().then(function () {
+        resumeCtx().then(function () { beginPlayback(); });
+      });
+    }
+  }
+  function bindStartGestures() {
+    ['pointerdown', 'touchend', 'click'].forEach(function (ev) {
+      document.addEventListener(ev, onStartGesture, true);
     });
+    document.addEventListener('keydown', function (e) {
+      if (playbackStarted) return;
+      var k = e.key || e.code;
+      if (k === ' ' || k === 'Space' || k === 'Enter') onStartGesture(e);
+    }, true);
   }
-  function unbindGestures() {
-    /* keep listening: user may turn sound back on, or autoplay may succeed late */
-  }
+
   setSoundUi();
-  bindGestures();
-  kickSound();
   window.__introSound = function () {
     return {
       soundOn: soundOn,
       ctx: audioCtx ? audioCtx.state : 'none',
       armed: soundArmed,
+      started: playbackStarted,
+      waiting: document.documentElement.classList.contains('intro-waiting'),
+      sourcesStarted: sourcesStarted,
+      ext: usedExt,
       seen: alreadySeen(),
-      buffers: !!(buffers.pop && buffers.whoosh && buffers.tadum)
+      buffers: buffersReady()
     };
   };
 
@@ -391,43 +473,8 @@
       lead.style.opacity = pl;
       lead.style.transform = 'translateY(' + (14 * (1 - pl)) + 'px)';
     }
-
-    if (skip) skip.hidden = t >= T.riseStart;
   }
 
-  document.documentElement.classList.add('intro-playing');
-  layout();
-  addEventListener('resize', function () { layout(); if (qs.has('t')) render(parseFloat(qs.get('t'))); });
-  window.__render = render;
-  window.__layout = layout;
-
-  if (qs.has('t')) {
-    var tq = parseFloat(qs.get('t'));
-    render(tq);
-    if (tq >= T.total) finish();
-    return;
-  }
-  function endNow() {
-    render(T.total);
-    if (soundOn) {
-      var ctx = ensureCtx();
-      var sting = function () {
-        if (!soundOn || !audioCtx) return;
-        stopVoices();
-        playBuf('tadum', audioCtx.currentTime, 1, 0, 1.0);
-      };
-      if (ctx && ctx.state === 'running') sting();
-      else if (ctx && ctx.resume) {
-        try { var rp = ctx.resume(); if (rp && rp.then) rp.then(sting); else sting(); } catch (e) { sting(); }
-      }
-    }
-    finish();
-  }
-  if (skip) skip.addEventListener('click', endNow);
-  addEventListener('pageshow', function (e) {
-    if (e.persisted && !forceIntro && !qs.has('t')) endNow();
-  });
-  var t0;
   function frame(now) {
     if (!t0) t0 = now;
     var t = (now - t0) / 1000;
@@ -435,5 +482,47 @@
     if (t >= T.total) finish();
     else raf = requestAnimationFrame(frame);
   }
-  raf = requestAnimationFrame(frame);
+
+  document.documentElement.classList.add('intro-playing');
+  layout();
+  addEventListener('resize', function () { layout(); if (qs.has('t')) render(parseFloat(qs.get('t'))); });
+  window.__render = render;
+  window.__layout = layout;
+  window.__beginPlayback = beginPlayback;
+
+  if (qs.has('t')) {
+    var tq = parseFloat(qs.get('t'));
+    render(tq);
+    if (tq >= T.total) finish();
+    return;
+  }
+
+  addEventListener('pageshow', function (e) {
+    if (e.persisted && !forceIntro && !qs.has('t') && playbackStarted) {
+      render(T.total);
+      finish();
+    }
+  });
+
+  function isPhoneLike() {
+    var ua = navigator.userAgent || '';
+    return /Android|iPhone|iPad|iPod|SamsungBrowser|Mobile/i.test(ua);
+  }
+
+  showHint();
+  bindStartGestures();
+  /* Pre-decode mp3 now so a later tap can start Web Audio sources in the same turn. */
+  loadBuffers();
+  /* Phones (Samsung Internet, Android Chrome, iOS Safari) almost always block
+     unmuted autoplay — always wait for a tap so audio and animation start together.
+     Desktop may start immediately if the autoplay policy allows it. */
+  if (!isPhoneLike()) {
+    resumeCtx().then(function () {
+      if (playbackStarted) return;
+      if (autoplayAllowed() || ctxRunning()) {
+        if (buffersReady()) beginPlayback();
+        else loadBuffers().then(function () { if (!playbackStarted && (autoplayAllowed() || ctxRunning())) beginPlayback(); });
+      }
+    });
+  }
 })();

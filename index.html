@@ -9,7 +9,7 @@
   <meta name="author" content="닷지스튜디오">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="intro.css?v=4">
+  <link rel="stylesheet" href="intro.css?v=5">
 </head>
 <body>
   <header class="site-header">
@@ -605,11 +605,18 @@
       <p class="copy">© 2026 닷지스튜디오. All rights reserved.</p>
     </div>
   </footer>
-  <div id="intro" aria-hidden="true"><div id="world"></div></div>
+  <div id="intro" aria-hidden="true"><div id="world"></div>
+    <div id="start-hint">
+      <span class="start-dot" aria-hidden="true"></span>
+      <svg class="start-speaker" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+      </svg>
+      <span class="start-msg">화면을 터치하면 시작</span>
+    </div>
+  </div>
   <button id="sound-btn" type="button" aria-pressed="true" aria-label="소리 끄기">소리 끄기</button>
-  <button id="skip" type="button" aria-label="인트로 건너뛰기">건너뛰기</button>
-  <script src="apps-data.js?v=4"></script>
-  <script src="intro.js?v=4"></script>
-  <script src="app-layer.js?v=4"></script>
+  <script src="apps-data.js?v=5"></script>
+  <script src="intro.js?v=5"></script>
+  <script src="app-layer.js?v=5"></script>
 </body>
 </html>
