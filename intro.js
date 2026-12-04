@@ -27,7 +27,15 @@
   var reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var forceIntro = qs.has('intro') && qs.get('intro') !== '0';
   var raf;
-  function finish() { document.documentElement.classList.add('ended'); document.documentElement.classList.remove('intro-playing'); if (raf) cancelAnimationFrame(raf); }
+  var SEEN_KEY = 'dotgee-intro-seen';
+  function alreadySeen() { try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch (e) { return false; } }
+  function markSeen() { try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {} }
+  function finish() {
+    document.documentElement.classList.add('ended');
+    document.documentElement.classList.remove('intro-playing');
+    if (raf) cancelAnimationFrame(raf);
+    if (!qs.has('t')) markSeen();
+  }
   function navType() {
     try {
       var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
@@ -45,12 +53,12 @@
     var el = document.getElementById(id);
     return !!(el && el.classList && el.classList.contains('app-detail'));
   }
-  /* Fresh open of the homepage root always plays the intro.
+  /* Play the intro once per tab session when opening the homepage root.
      Do not skip just because the phone asks for reduced motion
      (Samsung 'animation off' / battery saver). Play a gentler cut instead.
-     Skip only on Back (including Back from the app layer / other pages)
-     or a deep-link to an app dialog, unless ?intro=1. */
-  if (!forceIntro && !qs.has('t') && (navType() === 'back_forward' || hashIsApp())) {
+     Do not replay after Back (app layer or other pages), a deep-link to an
+     app dialog, or a later open in the same session, unless ?intro=1. */
+  if (!forceIntro && !qs.has('t') && (navType() === 'back_forward' || hashIsApp() || alreadySeen())) {
     finish();
     return;
   }
@@ -83,27 +91,38 @@
   order.forEach(function (n, k) { popTime[n] = T.popStart + k * T.popGap + (r() - 0.5) * 0.03; });
 
 
-  /* --- Sound: ElevenLabs 뽕 / 슈욱 / 뚜옹, off until the user taps 소리 켜기 --- */
+  /* --- Sound: on by default. Try autoplay; if the browser blocks it, start on the first gesture, synced to intro time. --- */
   var SOUND_RATES = [0.94,1.00,1.06,0.97,1.03,0.91,1.08,0.99,1.04,0.96,1.02,0.93,1.07,0.98,1.05,0.95,1.01,1.09,0.92,1.00];
-  var soundOn = false, audioCtx = null, masterGain = null, buffers = {}, voices = [], loadPromise = null;
+  var ASSET_V = '3';
+  var soundOn = true, audioCtx = null, masterGain = null, buffers = {}, voices = [], loadPromise = null;
   var WHOOSH_DUR = 1.04;
+  var soundArmed = false, unlockEl = null, gestureBound = false;
+  /* 1-sample silent WAV — used for muted HTMLMediaElement autoplay / unlock. */
+  var SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
   function audioSupported() {
     return typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined';
   }
+  function ctxRunning() { return !!(audioCtx && audioCtx.state === 'running'); }
   function ensureCtx() {
     if (audioCtx) return audioCtx;
     if (!audioSupported()) return null;
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch (e) { return null; }
     masterGain = audioCtx.createGain();
     masterGain.gain.value = 0.7;
     masterGain.connect(audioCtx.destination);
     return audioCtx;
   }
-  function unlockCtx() {
+  function resumeCtx() {
     var ctx = ensureCtx();
-    if (ctx && ctx.state === 'suspended') ctx.resume();
-    return ctx;
+    if (!ctx) return Promise.resolve(false);
+    if (ctx.state === 'running') return Promise.resolve(true);
+    try {
+      var p = ctx.resume();
+      if (p && p.then) return p.then(function () { return ctx.state === 'running'; }).catch(function () { return false; });
+    } catch (e) {}
+    return Promise.resolve(ctx.state === 'running');
   }
   function loadBuffers() {
     if (loadPromise) return loadPromise;
@@ -112,12 +131,74 @@
     var preferOgg = document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"') !== '';
     var ext = preferOgg ? 'ogg' : 'mp3';
     function one(name) {
-      return fetch('sfx/' + name + '.' + ext + '?v=2').then(function (r) { return r.arrayBuffer(); })
+      return fetch('sfx/' + name + '.' + ext + '?v=' + ASSET_V).then(function (r) { return r.arrayBuffer(); })
         .then(function (ab) { return ctx.decodeAudioData(ab.slice(0)); })
         .then(function (buf) { buffers[name] = buf; });
     }
     loadPromise = Promise.all([one('pop'), one('whoosh'), one('tadum')]).catch(function (err) { console.warn('sfx', err); });
     return loadPromise;
+  }
+  function tryMutedMediaUnlock() {
+    try {
+      if (!unlockEl) {
+        unlockEl = document.createElement('audio');
+        unlockEl.preload = 'auto';
+        unlockEl.muted = true;
+        unlockEl.volume = 0;
+        unlockEl.loop = true;
+        unlockEl.setAttribute('playsinline', '');
+        unlockEl.setAttribute('webkit-playsinline', 'true');
+        unlockEl.src = SILENT_WAV;
+        unlockEl.style.cssText = 'position:fixed;width:0;height:0;opacity:0;pointer-events:none';
+        (document.body || document.documentElement).appendChild(unlockEl);
+      }
+      var p = unlockEl.play();
+      if (p && p.then) {
+        return p.then(function () {
+          /* Muted autoplay succeeded. Try unmute (may still be blocked), then re-mute the dummy. */
+          try { unlockEl.muted = false; unlockEl.volume = 0.01; } catch (e1) {}
+          try { unlockEl.muted = true; unlockEl.volume = 0; } catch (e2) {}
+          return resumeCtx();
+        }).catch(function () { return resumeCtx(); });
+      }
+    } catch (e) {}
+    return resumeCtx();
+  }
+  function trySilentWebAudioTick() {
+    if (!ctxRunning()) return;
+    try {
+      var buf = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
+      var src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(audioCtx.destination);
+      src.start(0);
+    } catch (e) {}
+  }
+  function tryAutoplayPolicy() {
+    try {
+      if (typeof navigator.getAutoplayPolicy === 'function') {
+        var policy = navigator.getAutoplayPolicy('audiocontext');
+        if (policy === 'allowed') return resumeCtx();
+      }
+    } catch (e) {}
+    return Promise.resolve(false);
+  }
+  function armSound() {
+    if (!soundOn || !ctxRunning() || !buffers.pop) return false;
+    if (document.documentElement.classList.contains('ended')) return false;
+    if (qs.has('t')) return false;
+    scheduleFrom(currentT());
+    soundArmed = true;
+    return true;
+  }
+  function kickSound() {
+    if (!soundOn) return Promise.resolve(false);
+    return loadBuffers().then(function () {
+      return tryAutoplayPolicy().then(function () { return tryMutedMediaUnlock(); }).then(function () {
+        trySilentWebAudioTick();
+        return resumeCtx();
+      }).then(function () { return armSound(); });
+    });
   }
   function stopVoices() {
     voices.forEach(function (s) { try { s.stop(); } catch (e) {} });
@@ -169,28 +250,53 @@
   }
   function enableSound() {
     soundOn = true; setSoundUi();
-    unlockCtx();
-    loadBuffers().then(function () { if (soundOn) scheduleFrom(currentT()); });
+    kickSound();
   }
-  function disableSound() { soundOn = false; setSoundUi(); stopVoices(); }
+  function disableSound() {
+    soundOn = false; setSoundUi();
+    stopVoices();
+    soundArmed = false;
+    try { if (unlockEl) { unlockEl.pause(); } } catch (e) {}
+  }
   if (soundBtn) {
     soundBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      unlockCtx();
       if (soundOn) disableSound(); else enableSound();
     });
   }
-  function firstUnlock() { unlockCtx(); loadBuffers(); }
-  ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
-    document.addEventListener(ev, firstUnlock, { passive: true, once: true });
-  });
-  loadBuffers();
+  function onFirstGesture() {
+    if (!soundOn) return;
+    kickSound();
+  }
+  function bindGestures() {
+    if (gestureBound) return;
+    gestureBound = true;
+    var evs = ['pointerdown','pointerup','touchstart','touchend','mousedown','click','keydown','keyup','scroll','wheel'];
+    evs.forEach(function (ev) {
+      document.addEventListener(ev, onFirstGesture, { capture: true, passive: true });
+    });
+  }
+  function unbindGestures() {
+    /* keep listening: user may turn sound back on, or autoplay may succeed late */
+  }
+  setSoundUi();
+  bindGestures();
+  kickSound();
+  window.__introSound = function () {
+    return {
+      soundOn: soundOn,
+      ctx: audioCtx ? audioCtx.state : 'none',
+      armed: soundArmed,
+      seen: alreadySeen(),
+      buffers: !!(buffers.pop && buffers.whoosh && buffers.tadum)
+    };
+  };
 
   var els = [];
   apps.forEach(function (a) {
     var d = document.createElement('div'); d.className = 'ico';
     var im = new Image();
-    im.src = 'img/' + a.id + '.webp?v=2';
+    im.src = 'img/' + a.id + '.webp?v=' + ASSET_V;
     im.alt = a.name || '';
     im.decoding = 'async';
     d.appendChild(im);
@@ -303,9 +409,17 @@
   }
   function endNow() {
     render(T.total);
-    if (soundOn && audioCtx) {
-      stopVoices();
-      playBuf('tadum', audioCtx.currentTime, 1, 0, 1.0);
+    if (soundOn) {
+      var ctx = ensureCtx();
+      var sting = function () {
+        if (!soundOn || !audioCtx) return;
+        stopVoices();
+        playBuf('tadum', audioCtx.currentTime, 1, 0, 1.0);
+      };
+      if (ctx && ctx.state === 'running') sting();
+      else if (ctx && ctx.resume) {
+        try { var rp = ctx.resume(); if (rp && rp.then) rp.then(sting); else sting(); } catch (e) { sting(); }
+      }
     }
     finish();
   }
