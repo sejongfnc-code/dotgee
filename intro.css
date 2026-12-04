@@ -62,3 +62,16 @@ html.ended .site-header,html.ended main,html.ended .site-footer{
   border:1px solid rgba(255,255,255,.18);pointer-events:none;white-space:pre-wrap;word-break:break-word}
 
 html.ended #intro,html.ended #intro-cover{display:none!important;pointer-events:none;opacity:0}
+
+/* Welcome screen (tap anywhere to start sound + intro) */
+#welcome{position:fixed;left:0;top:0;width:100vw;width:100dvw;height:100vh;height:100dvh;z-index:130;background:#000;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.1rem;
+  padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));box-sizing:border-box;cursor:pointer;
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;
+  word-break:keep-all;transition:opacity .25s ease}
+#welcome .w1{margin:0;font-size:clamp(1.35rem,6.2vw,2rem);font-weight:700;line-height:1.45;letter-spacing:-.02em}
+#welcome .w2{margin:0;font-size:clamp(1rem,4.3vw,1.25rem);line-height:1.6;color:#e9e9e9}
+#welcome .w-pill{display:inline-block;margin-top:1.6rem;background:#fff;color:#000;font-weight:700;font-size:clamp(1.1rem,5vw,1.4rem);
+  padding:.85rem 2.6rem;border-radius:999px;box-shadow:0 0 26px rgba(255,255,255,.28)}
+#welcome.gone{opacity:0;pointer-events:none}
+html.ended #welcome{display:none!important}

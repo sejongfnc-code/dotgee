@@ -91,12 +91,13 @@
      browser once the page has a user activation, and they are started straight from the gesture handler.
      Fallbacks: <video> element with an audio track, then Web Audio. No button or text is shown. */
   var SOUND_RATES = [0.94,1.00,1.06,0.97,1.03,0.91,1.08,0.99,1.04,0.96,1.02,0.93,1.07,0.98,1.05,0.95,1.01,1.09,0.92,1.00];
-  var ASSET_V = '9';
+  var ASSET_V = '10';
   var EXTS = ['wav', 'm4a', 'mp3', 'ogg'];
   var MIME = { wav: 'audio/wav', m4a: 'audio/mp4', mp3: 'audio/mpeg', ogg: 'audio/ogg' };
-  var DUR = { pop: 0.19, whoosh: 1.04, tadum: 1.49 };
-  var POOL_N = { pop: 10, whoosh: 2, tadum: 2 };
-  var htmlPool = { pop: [], whoosh: [], tadum: [] }, poolIdx = { pop: 0, whoosh: 0, tadum: 0 };
+  var DUR = { pop: 0.19, whoosh: 1.04, tadum: 1.49, zap: 0.75 };
+  var POOL_N = { pop: 10, whoosh: 2, tadum: 2, zap: 1 };
+  var htmlPool = { pop: [], whoosh: [], tadum: [], zap: [] }, poolIdx = { pop: 0, whoosh: 0, tadum: 0, zap: 0 };
+  var ZAP = 0.72; /* electric border before the icons start */
   var videoProto = {};
   var audioCtx = null, masterGain = null, analyser = null, buffers = {}, webVoices = [];
   var timers = [];
@@ -153,7 +154,7 @@
     return a;
   }
   function buildPools() {
-    ['pop', 'whoosh', 'tadum'].forEach(function (name) {
+    ['pop', 'whoosh', 'tadum', 'zap'].forEach(function (name) {
       for (var i = 0; i < POOL_N[name]; i++) htmlPool[name].push(makePoolEl(name));
       var v = document.createElement('video');
       v.preload = 'auto';
@@ -201,6 +202,7 @@
     if (blocked && !soundStarted && myGen === gen) {
       /* Autoplay is blocked: undo this attempt so the next real gesture can start everything again. */
       gen += 1; sessionActive = false; clearTimers(); dbg.rollback += 1;
+      if (audioCtx && audioCtx.state === 'running') scheduleWebFrom(currentT());
       return;
     }
     if (!blocked && myGen === gen) playVideo(name, 0, offset || 0, myGen);
@@ -549,7 +551,7 @@
 
   function frame(now) {
     if (!t0) t0 = now;
-    var t = (now - t0) / 1000;
+    var t = Math.max(0, (now - t0) / 1000);
     render(t);
     if (analyser) readAnalyser();
     if (t >= T.total * K) finish();
@@ -570,6 +572,7 @@
   window.__introTiming = { total: T.total * K, popGap: T.popGap * K, zoomStart: T.zoomStart * K, stingAt: T.stingAt * K, K: K, reduced: reduced };
 
   if (qs.has('t')) {
+    var wq = document.getElementById('welcome'); if (wq && !qs.has('welcome')) wq.style.display = 'none';
     var tq = parseFloat(qs.get('t'));
     render(tq);
     if (tq >= T.total * K) finish();
@@ -585,11 +588,92 @@
   autoplayPolicy();
   buildPools();
   loadWebBuffers();
-  bindGestures();
-  probeAutoplay();
-  raf = requestAnimationFrame(function (now) {
-    /* Start the picture, and in the same moment try to start the sound (works whenever autoplay with sound is allowed). */
-    frame(now);
-    scheduleHtmlFrom(0);
+  render(0);
+
+  /* ---- Welcome screen: the first tap anywhere starts sound + picture together, from 0 s ---- */
+  var welcome = document.getElementById('welcome');
+  var begun = false;
+  function begin(e) {
+    if (begun) return;
+    begun = true;
+    dbg.gesture = true; dbg.gestureType = (e && e.type) || 'yes';
+    setAudioSession();
+    var ctx = ensureCtx();
+    if (ctx && ctx.state !== 'running') { try { ctx.resume(); } catch (er) { note(er); } }
+    /* Inside the gesture, synchronously: zap now, every intro sound scheduled ZAP seconds later. */
+    t0 = performance.now() + ZAP * 1000;
+    scheduleHtmlFrom(-ZAP);
+    playHtml('zap', 0, 0, 1, gen);
+    if (welcome) welcome.classList.add('gone');
+    startZap();
+    raf = requestAnimationFrame(frame);
+  }
+  if (welcome) {
+    welcome.addEventListener('touchend', function (e) { begin(e); }, { passive: true });
+    welcome.addEventListener('click', begin);
+    intro.addEventListener('click', begin);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') begin(e);
   });
+
+  /* Electric spark running along the screen edge (~0.7 s), white core + sky-blue glow. */
+  function startZap() {
+    var cv = document.createElement('canvas');
+    cv.id = 'zapfx';
+    cv.setAttribute('aria-hidden', 'true');
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var W = (stage && stage.clientWidth) || innerWidth, H = (stage && stage.clientHeight) || innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:5';
+    intro.appendChild(cv);
+    var c2 = cv.getContext('2d');
+    c2.scale(dpr, dpr);
+    var ins = 4, per = 2 * (W + H - 4 * ins);
+    function ptAt(d) {
+      d = ((d % per) + per) % per;
+      var w = W - 2 * ins, h = H - 2 * ins;
+      if (d < w) return [ins + d, ins, 0, 1];
+      d -= w; if (d < h) return [W - ins, ins + d, -1, 0];
+      d -= h; if (d < w) return [W - ins - d, H - ins, 0, -1];
+      d -= w; return [ins, H - ins - d, 1, 0];
+    }
+    function bolt(from, len, jit, width, alpha) {
+      c2.beginPath();
+      for (var s = 0; s <= len; s += 9) {
+        var q = ptAt(from + s), j = (Math.random() * 2 - 1) * jit;
+        var x = q[0] + q[2] * j, y = q[1] + q[3] * j;
+        if (s === 0) c2.moveTo(x, y); else c2.lineTo(x, y);
+      }
+      c2.lineWidth = width;
+      c2.globalAlpha = alpha;
+      c2.stroke();
+    }
+    var startMs = performance.now(), DURMS = ZAP * 1000;
+    (function step(now) {
+      var k = (now - startMs) / DURMS;
+      c2.clearRect(0, 0, W, H);
+      if (k >= 1) { try { cv.remove(); } catch (e) {} return; }
+      var fade = k < 0.12 ? k / 0.12 : (k > 0.8 ? (1 - k) / 0.2 : 1);
+      var flick = 0.65 + Math.random() * 0.35;
+      c2.lineJoin = 'round'; c2.lineCap = 'round';
+      c2.shadowColor = '#5fd3ff'; c2.strokeStyle = '#7fdcff'; c2.shadowBlur = 22;
+      bolt(0, per, 3.5, 2.2, 0.35 * fade * flick);                       /* whole frame buzzing */
+      var head = k * per * 1.15;
+      c2.shadowBlur = 26; c2.strokeStyle = '#eafcff';
+      for (var r2 = 0; r2 < 2; r2++) {                                    /* two bright runners, opposite corners */
+        var base = head + r2 * per / 2;
+        bolt(base - per * 0.22, per * 0.22, 7, 3.0, 0.95 * fade * flick);
+        bolt(base - per * 0.12, per * 0.12, 11, 1.4, 0.8 * fade);
+        if (Math.random() < 0.55) {                                       /* small spark branch */
+          var q = ptAt(base), L = 10 + Math.random() * 22;
+          c2.beginPath(); c2.moveTo(q[0], q[1]);
+          c2.lineTo(q[0] + q[2] * L + (Math.random() - 0.5) * 14, q[1] + q[3] * L + (Math.random() - 0.5) * 14);
+          c2.lineWidth = 1.2; c2.globalAlpha = 0.9 * fade; c2.stroke();
+        }
+      }
+      c2.globalAlpha = 1;
+      requestAnimationFrame(step);
+    })(startMs);
+  }
 })();
