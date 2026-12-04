@@ -21,11 +21,46 @@
   var HOLE = { x: 120.5 / 256, y: 82.5 / 256, r: 9.5 / 256 };
   var CENTER_INDEX = 10; /* row 2, col 2 of a 4×5 grid — visual middle */
 
-  var qs = new URLSearchParams(location.search);
-  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var qs;
+  try { qs = new URLSearchParams(location.search); }
+  catch (e) { qs = { has: function (k) { return (location.search || '').indexOf(k) !== -1; }, get: function () { return null; } }; }
+  var reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var forceIntro = qs.has('intro') && qs.get('intro') !== '0';
   var raf;
   function finish() { document.documentElement.classList.add('ended'); document.documentElement.classList.remove('intro-playing'); if (raf) cancelAnimationFrame(raf); }
-  if (reduced && !qs.has('t')) { document.documentElement.classList.add('no-intro'); return; }
+  function navType() {
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type) return nav.type;
+    } catch (e) {}
+    if (performance.navigation) {
+      if (performance.navigation.type === 2) return 'back_forward';
+      if (performance.navigation.type === 1) return 'reload';
+    }
+    return 'navigate';
+  }
+  function hashIsApp() {
+    var id = (location.hash || '').replace(/^#/, '');
+    if (!id) return false;
+    var el = document.getElementById(id);
+    return !!(el && el.classList && el.classList.contains('app-detail'));
+  }
+  /* Fresh open of the homepage root always plays the intro.
+     Do not skip just because the phone asks for reduced motion
+     (Samsung 'animation off' / battery saver). Play a gentler cut instead.
+     Skip only on Back (including Back from the app layer / other pages)
+     or a deep-link to an app dialog, unless ?intro=1. */
+  if (!forceIntro && !qs.has('t') && (navType() === 'back_forward' || hashIsApp())) {
+    finish();
+    return;
+  }
+  if (reduced) {
+    T.popStart = .08; T.popGap = .030; T.popDur = .22;
+    T.zoomStart = .90; T.zoomEnd = 1.75;
+    T.veilStart = 1.62; T.veilEnd = 1.85;
+    T.riseStart = 1.82; T.riseGap = .12; T.riseDur = .36;
+    T.stingAt = 1.82; T.total = 2.90;
+  }
 
   function clamp(x) { return Math.max(0, Math.min(1, x)); }
   function easeOutBack(x) { var c1 = 1.32, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
@@ -77,7 +112,7 @@
     var preferOgg = document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"') !== '';
     var ext = preferOgg ? 'ogg' : 'mp3';
     function one(name) {
-      return fetch('sfx/' + name + '.' + ext).then(function (r) { return r.arrayBuffer(); })
+      return fetch('sfx/' + name + '.' + ext + '?v=2').then(function (r) { return r.arrayBuffer(); })
         .then(function (ab) { return ctx.decodeAudioData(ab.slice(0)); })
         .then(function (buf) { buffers[name] = buf; });
     }
@@ -108,7 +143,7 @@
     voices.push(src);
   }
   function scheduleFrom(t) {
-    if (!soundOn || !audioCtx || reduced) return;
+    if (!soundOn || !audioCtx) return;
     stopVoices();
     var now = audioCtx.currentTime;
     order.forEach(function (n, k) {
@@ -155,7 +190,7 @@
   apps.forEach(function (a) {
     var d = document.createElement('div'); d.className = 'ico';
     var im = new Image();
-    im.src = 'img/' + a.id + '.webp';
+    im.src = 'img/' + a.id + '.webp?v=2';
     im.alt = a.name || '';
     im.decoding = 'async';
     d.appendChild(im);
@@ -206,12 +241,12 @@
 
     els.forEach(function (d, i) {
       var p = clamp((t - popTime[i]) / T.popDur);
-      var sc = p > 0 ? easeOutBack(p) : 0;
+      var sc = p > 0 ? (reduced ? (1 - (1 - p) * (1 - p)) : easeOutBack(p)) : 0;
       var o = p > 0 ? Math.min(1, p * 5) : 0;
-      if (i !== target) o *= 1 - clamp((t - T.zoomStart) / 0.32);
+      if (i !== target) o *= 1 - clamp((t - T.zoomStart) / (reduced ? 0.22 : 0.32));
       d.style.opacity = o;
       d.style.transform = 'scale(' + sc + ')';
-      if (z > 0.02) d.style.boxShadow = 'none';
+      if (z > 0.02 || reduced) d.style.boxShadow = 'none';
     });
 
     intro.style.opacity = 1 - easeInOutCubic(clamp((t - T.veilStart) / (T.veilEnd - T.veilStart)));
@@ -222,25 +257,28 @@
     var kicker = rises[0], heading = rises[1], lead = rises[2];
     var g = 1 - Math.pow(1 - clamp((t - T.riseStart) / 0.95), 2);
     if (glow) {
-      glow.style.opacity = g * 0.95;
+      glow.style.opacity = g * (reduced ? 0.55 : 0.95);
       glow.style.transform = 'scale(' + (0.72 + 0.30 * g) + ')';
     }
     if (sweep) {
-      var sp = clamp((t - (T.riseStart + 0.12)) / 1.15);
-      var so = (sp > 0 && sp < 1) ? Math.sin(sp * Math.PI) * 0.55 : 0;
-      sweep.style.opacity = so;
-      sweep.style.transform = 'translateX(' + (-45 + sp * 165) + '%) skewX(-18deg)';
+      if (reduced) { sweep.style.opacity = 0; }
+      else {
+        var sp = clamp((t - (T.riseStart + 0.12)) / 1.15);
+        var so = (sp > 0 && sp < 1) ? Math.sin(sp * Math.PI) * 0.55 : 0;
+        sweep.style.opacity = so;
+        sweep.style.transform = 'translateX(' + (-45 + sp * 165) + '%) skewX(-18deg)';
+      }
     }
     if (kicker) {
-      var pk = 1 - Math.pow(1 - clamp((t - T.riseStart) / 0.55), 3);
+      var pk = 1 - Math.pow(1 - clamp((t - T.riseStart) / (reduced ? 0.40 : 0.55)), 3);
       kicker.style.opacity = pk;
-      kicker.style.transform = 'scale(' + (0.92 + 0.08 * pk) + ')';
-      kicker.style.boxShadow = pk > 0 ? '0 0 ' + (8 + 16 * pk) + 'px rgba(224,194,122,' + (0.28 * pk) + ')' : 'none';
+      kicker.style.transform = reduced ? 'none' : ('scale(' + (0.92 + 0.08 * pk) + ')');
+      kicker.style.boxShadow = (!reduced && pk > 0) ? '0 0 ' + (8 + 16 * pk) + 'px rgba(224,194,122,' + (0.28 * pk) + ')' : 'none';
     }
     if (heading) {
-      var ph = 1 - Math.pow(1 - clamp((t - (T.riseStart + 0.08)) / 0.95), 3);
+      var ph = 1 - Math.pow(1 - clamp((t - (T.riseStart + (reduced ? 0.04 : 0.08))) / (reduced ? 0.55 : 0.95)), 3);
       heading.style.opacity = ph;
-      heading.style.transform = 'scale(' + (0.92 + 0.08 * ph) + ') translateY(' + (10 * (1 - ph)) + 'px)';
+      heading.style.transform = reduced ? ('translateY(' + (6 * (1 - ph)) + 'px)') : ('scale(' + (0.92 + 0.08 * ph) + ') translateY(' + (10 * (1 - ph)) + 'px)');
     }
     if (lead) {
       var pl = 1 - Math.pow(1 - clamp((t - (T.riseStart + 0.48)) / 0.75), 3);
@@ -271,7 +309,10 @@
     }
     finish();
   }
-  skip.addEventListener('click', endNow);
+  if (skip) skip.addEventListener('click', endNow);
+  addEventListener('pageshow', function (e) {
+    if (e.persisted && !forceIntro && !qs.has('t')) endNow();
+  });
   var t0;
   function frame(now) {
     if (!t0) t0 = now;
