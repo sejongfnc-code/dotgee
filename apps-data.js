@@ -3,7 +3,7 @@
    바둑판은 처음 20개(show 인 것)만 사용합니다(휴대폰 4칸 x 5줄). */
 window.DOTGEE_APPS = [
   { id: "familysos",      name: "가족SOS",                 store: "live" },
-  { id: "matgo",          name: "1대1친구와 맞고 굴욕주기",           store: "ready" },
+  { id: "matgo",          name: "영선맞고 Young Sun Matgo",           store: "live" },
   { id: "matpoker",       name: "1대1친구와 포커 굴욕주기",         store: "ready" },
   { id: "madenglish",     name: "섹시한 막말영어쌤",       store: "ready" },
   { id: "camhole",        name: "카메라홀터치캡쳐",        store: "live" },
