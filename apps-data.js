@@ -2,14 +2,14 @@
    id = img/<id>.webp 파일 이름, show:false 로 두면 목록에만 있고 바둑판에는 안 나옵니다.
    바둑판은 처음 20개(show 인 것)만 사용합니다(휴대폰 4칸 x 5줄). */
 window.DOTGEE_APPS = [
-  { id: "familysos",      name: "가족SOS",                 store: "ready" },
+  { id: "familysos",      name: "가족SOS",                 store: "live" },
   { id: "matgo",          name: "1대1친구와 맞고 굴욕주기",           store: "ready" },
   { id: "matpoker",       name: "1대1친구와 포커 굴욕주기",         store: "ready" },
   { id: "madenglish",     name: "섹시한 막말영어쌤",       store: "ready" },
   { id: "camhole",        name: "카메라홀터치캡쳐",        store: "live" },
   { id: "gajjacall",      name: "가짜전화",                store: "live" },
   { id: "clapfind",       name: "박수 폰찾기",             store: "ready" },
-  { id: "todaymenu",      name: "오늘 뭐먹지",             store: "ready" },
+  { id: "todaymenu",      name: "오늘 뭐먹지",             store: "live" },
   { id: "photodiary",     name: "사진 한 장 일기",         store: "ready" },
   { id: "plantwater",     name: "물주기 알리미",           store: "ready" },
   { id: "translator",     name: "AI 공폰 통역기",          store: "live" },
