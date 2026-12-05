@@ -351,3 +351,40 @@ dialog.app-detail::backdrop {
   .app-name { font-size: 1.08rem; }
   nav a { font-size: 0.95rem; }
 }
+
+/* App detail dialog: combined preview image + 상세페이지 label (opens apps/<id>.html) */
+.app-preview {
+  display: block;
+  margin: 0 1.4rem 1.1rem;
+  text-decoration: none;
+  color: inherit;
+}
+.app-preview-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0 0 0.6rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent-hi), var(--accent));
+  color: #1B1408;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  box-shadow: 0 4px 12px rgba(122, 90, 34, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.app-preview:hover .app-preview-label,
+.app-preview:focus-visible .app-preview-label {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(122, 90, 34, 0.34);
+}
+.app-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
