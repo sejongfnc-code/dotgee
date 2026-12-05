@@ -8,8 +8,8 @@ window.DOTGEE_APPS = [
   { id: "madenglish",     name: "섹시한 막말영어쌤",       store: "ready" },
   { id: "camhole",        name: "카메라홀터치캡쳐",        store: "live" },
   { id: "gajjacall",      name: "가짜전화",                store: "live" },
-  { id: "clapfind",       name: "박수 폰찾기",             store: "ready" },
   { id: "todaymenu",      name: "오늘 뭐먹지",             store: "live" },
+  { id: "a4frame",        name: "액자 사진 만들기",       store: "live" },
   { id: "photodiary",     name: "사진 한 장 일기",         store: "ready" },
   { id: "plantwater",     name: "물주기 알리미",           store: "ready" },
   { id: "translator",     name: "AI 공폰 통역기",          store: "live" },
@@ -27,7 +27,7 @@ window.DOTGEE_APPS = [
   { id: "silverhome",     name: "실버폰메인화면",          show: false },
   { id: "newstyle",       name: "newstyle 키보드",         show: false },
   { id: "screenvideo",    name: "Screen Video Saver",      show: false },
-  { id: "a4frame",        name: "Frame Art Maker",         show: false },
+  { id: "clapfind",       name: "박수 폰찾기",             store: "ready", show: false },
   { id: "snaptrim",       name: "SnapTrim",                show: false }
 ];
 /* 인트로에서 마지막으로 줌인할 앱 id */
