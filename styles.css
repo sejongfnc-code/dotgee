@@ -138,9 +138,27 @@ h1 {
 }
 
 section { padding: 0.6rem 0 3rem; }
-#about, #business, #contact { padding-top: 2.6rem; }
-#apps { padding-top: 2.6rem; padding-bottom: 3.4rem; }
-#apps > .wrap { width: min(100% - 2.4rem, var(--max-wide)); }
+#about, #business {
+  background: #FFFFFF;
+  color: var(--ink);
+  padding-top: 2.6rem;
+  padding-bottom: 3.1rem;
+}
+#apps {
+  background: var(--hero);
+  color: var(--hero-ink);
+  padding-top: 2.8rem;
+  padding-bottom: 3.6rem;
+}
+#apps h2 { color: var(--hero-ink); }
+#apps > .wrap { width: min(100% - 2.4rem, 48rem); }
+#contact {
+  background: #FFFFFF;
+  color: var(--ink);
+  padding-top: 2.8rem;
+  padding-bottom: 3.6rem;
+}
+#contact > .wrap { width: min(100% - 2.4rem, 58rem); }
 
 h2 {
   margin: 0 0 1.25rem;
@@ -186,36 +204,34 @@ dl.info dt {
 dl.info dd { margin: 0; }
 .addr-en { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem; }
 
-/* App grid: short intro on the card, details in a dialog */
+/* App grid: 2 tiles per row (icon + name + 자세히 클릭). Details stay in the dialog. */
 .app-grid,
 .app-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.95rem;
-  grid-template-columns: 1fr;
-}
-@media (min-width: 720px) {
-  .app-grid, .app-list { grid-template-columns: 1fr 1fr; }
+  gap: 0.8rem;
+  grid-template-columns: 1fr 1fr;
 }
 
 .app-card { margin: 0; padding: 0; background: none; border: 0; }
 
 .app-tile {
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
   align-items: center;
+  gap: 0.55rem;
   width: 100%;
-  text-align: left;
-  background: var(--bg-card);
-  border: 1.5px solid var(--gold-line);
+  text-align: center;
+  background: #1A1E26;
+  border: 1px solid rgba(201, 164, 92, 0.3);
   border-radius: var(--radius);
-  padding: 1.05rem 1.15rem;
-  box-shadow: var(--shadow);
+  padding: 1.05rem 0.7rem 0.95rem;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
   cursor: pointer;
   font: inherit;
-  color: inherit;
+  color: var(--hero-ink);
   appearance: none;
   -webkit-appearance: none;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
@@ -224,7 +240,7 @@ dl.info dd { margin: 0; }
 .app-tile:focus-visible {
   transform: translateY(-2px);
   border-color: var(--accent);
-  box-shadow: var(--shadow-hover), 0 0 0 1px rgba(184, 146, 74, 0.28);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(184, 146, 74, 0.35);
 }
 .app-icon {
   width: 72px;
@@ -235,7 +251,52 @@ dl.info dd { margin: 0; }
   background: #ddd;
   box-shadow: 0 4px 12px rgba(14, 17, 22, 0.12);
 }
-.app-tile-text { min-width: 0; display: block; }
+.app-tile .app-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+}
+.app-tile-text {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+.app-tile .app-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  color: var(--hero-ink);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+}
+.app-tile .app-blurb { display: none; }
+.app-tile .app-more {
+  display: inline-block;
+  margin-top: 0.1rem;
+  padding: 0.45rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #C25100;
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  box-shadow: none;
+}
+
+/* Kept for any leftover markup; tiles hide blurbs and restyle the action. */
 .app-name {
   display: inline-block;
   max-width: 100%;
@@ -244,11 +305,6 @@ dl.info dd { margin: 0; }
   letter-spacing: -0.02em;
   line-height: 1.35;
   color: var(--ink);
-  border: 1px solid var(--accent);
-  border-radius: 8px;
-  padding: 0.08rem 0.48rem;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 .app-blurb {
   display: block;
@@ -325,7 +381,7 @@ dialog.app-detail::backdrop {
 }
 
 .site-footer {
-  margin-top: 0.5rem;
+  margin-top: 0;
   background: var(--footer);
   color: #D8D4CC;
   padding: 2.3rem 0 2.5rem;
@@ -348,7 +404,9 @@ dialog.app-detail::backdrop {
   body { font-size: 17px; }
   .hero { padding: 3.6rem 0 3.2rem; }
   .app-icon { width: 64px; height: 64px; border-radius: 16px; }
-  .app-name { font-size: 1.08rem; }
+  .app-tile .app-icon { width: 60px; height: 60px; border-radius: 15px; }
+  .app-tile .app-name { font-size: 0.9rem; }
+  .app-tile .app-more { font-size: 0.8rem; padding: 0.4rem 1.05rem; }
   nav a { font-size: 0.95rem; }
 }
 
@@ -388,3 +446,72 @@ dialog.app-detail::backdrop {
   border: 1px solid var(--line);
   background: var(--bg);
 }
+
+/* Contact / inquiry cards + short FAQ (site facts only) */
+.contact-lead { margin: 0 0 0.35rem; }
+.contact-email {
+  margin: 0 0 1.45rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+.contact-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+  margin: 0 0 1.6rem;
+}
+@media (min-width: 640px) {
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .contact-refund { grid-column: 1 / -1; }
+}
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.25rem 1.15rem;
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  min-height: 9.5rem;
+}
+a.contact-card:hover,
+a.contact-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+  color: inherit;
+}
+.contact-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.contact-card p { margin: 0; color: var(--muted); font-size: 0.98rem; line-height: 1.55; }
+.contact-card-action {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+.contact-refund { min-height: 0; }
+.contact-refund a { font-weight: 700; }
+.faq {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.3rem 1.2rem;
+  box-shadow: var(--shadow);
+}
+.faq h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+.faq dl { margin: 0; display: grid; gap: 0.95rem; }
+.faq dt { margin: 0; font-weight: 700; font-size: 1rem; }
+.faq dd { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.98rem; line-height: 1.6; }
