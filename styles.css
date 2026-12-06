@@ -215,6 +215,18 @@ dl.info dd { margin: 0; }
   grid-template-columns: 1fr 1fr;
 }
 
+.app-group-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+#apps .app-grid + .app-grid {
+  margin-top: 1.6rem;
+}
+
 .app-card { margin: 0; padding: 0; background: none; border: 0; }
 
 .app-tile {
