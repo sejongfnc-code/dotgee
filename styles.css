@@ -612,3 +612,54 @@ a.contact-card:focus-visible {
 @media (max-width: 520px) {
   #stats { padding-top: 2.2rem; padding-bottom: 1.6rem; }
 }
+
+/* Featured apps + paid/free group headings (2026-12-07) */
+.app-group-title-featured {
+  margin-top: 0.15rem;
+  font-size: 1.2rem;
+}
+#apps .app-group-title + .app-grid {
+  margin-top: 0;
+}
+#apps .app-grid + .app-group-title {
+  margin-top: 2rem;
+}
+.app-grid-featured .app-tile {
+  border-color: rgba(201, 164, 92, 0.7);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32), 0 0 28px rgba(184, 146, 74, 0.14);
+  padding: 1.15rem 0.7rem 1.05rem;
+}
+.app-grid-featured .app-tile .app-icon {
+  width: 76px;
+  height: 76px;
+}
+.app-flag {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 0.05rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(201, 164, 92, 0.18);
+  color: var(--accent-on-dark, #E8C989);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.app-flag-soon {
+  background: rgba(194, 81, 0, 0.22);
+  color: #FFD4B0;
+}
+@media (min-width: 900px) {
+  .app-grid-featured {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .app-group-title-featured { font-size: 1.08rem; }
+  .app-grid-featured .app-tile .app-icon {
+    width: 64px;
+    height: 64px;
+  }
+  .app-flag { font-size: 0.68rem; padding: 0.14rem 0.45rem; }
+}
