@@ -1,8 +1,29 @@
 {
-  "updated": "2026-12-07 03:55 KST",
-  "liveApps": 14,
-  "totalInstalls": null,
-  "storeVisitors28d": 37,
-  "installClicks28d": 14,
-  "perApp": []
+  "updated": "2026-12-07 15:45 KST",
+  "liveApps": 16,
+  "totalInstalls": 20,
+  "storeVisitors28d": 59,
+  "installClicks28d": 20,
+  "perApp": [
+    {
+      "name": "가짜전화",
+      "installs": 7
+    },
+    {
+      "name": "증명사진 1분 완성",
+      "installs": 6
+    },
+    {
+      "name": "세계 지역 실시간캠",
+      "installs": 4
+    },
+    {
+      "name": "24올메모리",
+      "installs": 2
+    },
+    {
+      "name": "카메라홀 터치캡쳐",
+      "installs": 1
+    }
+  ]
 }
