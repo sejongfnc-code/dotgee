@@ -18,8 +18,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="닷지스튜디오">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=16">
-  <link rel="stylesheet" href="intro.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="intro.css?v=13">
   <style id="intro-fouc">
     html:not(.ended):not(.no-intro){background:#000}
     html:not(.ended):not(.no-intro),html:not(.ended):not(.no-intro) body{
@@ -120,7 +120,7 @@
         <div class="stats-grid" id="stats-grid">
           <article class="stats-card stats-card--lead">
             <p class="stats-label">출시 앱</p>
-            <p class="stats-num"><span class="stats-n">14</span><span class="stats-unit">개</span></p>
+            <p class="stats-num"><span class="stats-n">19</span><span class="stats-unit">개</span></p>
           </article>
           <article class="stats-card">
             <p class="stats-label">최근 28일 스토어 방문</p>
@@ -175,6 +175,7 @@
             </dialog>
           </li>
         -->
+        <div class="app-paid-box">
         <h3 class="app-group-title app-group-title-featured">닷지스튜디오 대표 앱</h3>
         <ul class="app-grid app-grid-featured">
           <li class="app-card">
@@ -293,9 +294,6 @@
               </div>
             </dialog>
           </li>
-        </ul>
-        <h3 class="app-group-title">유료 앱</h3>
-        <ul class="app-grid">
           <li class="app-card">
             <button type="button" class="app-tile" data-app="familysos" aria-haspopup="dialog" aria-controls="familysos">
               <img class="app-icon" src="icons/familysos.png" width="80" height="80" alt="">
@@ -361,6 +359,9 @@
               </div>
             </dialog>
           </li>
+        </ul>
+        <h3 class="app-group-title">유료 앱</h3>
+        <ul class="app-grid">
           <li class="app-card">
             <button type="button" class="app-tile" data-app="madenglish" aria-haspopup="dialog" aria-controls="madenglish">
               <img class="app-icon" src="icons/madenglish.png" width="80" height="80" alt="">
@@ -518,6 +519,7 @@
             </dialog>
           </li>
         </ul>
+        </div>
         <h3 class="app-group-title">무료 앱</h3>
         <ul class="app-grid">
           <li class="app-card">
@@ -871,7 +873,7 @@
   </footer>
   <div id="welcome" role="button" tabindex="0" aria-label="클릭해서 시작">
     <p class="w1">닷지스튜디오(feat 닷지스칼프)에<br>오신 걸 환영합니다</p>
-    <p class="w2">두피문신하는 사장님이 운영하는 1인 앱제작소<br>닷지스튜디오가 궁금하시다면?!</p>
+    <p class="w2">1인 앱제작소<br>닷지스튜디오가 궁금하시다면?!</p>
     <span class="w-pill">클릭</span>
   </div>
   <div id="intro" aria-hidden="true"><div id="world"></div></div>
@@ -884,8 +886,8 @@
       caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
     }
   </script>
-  <script src="apps-data.js?v=12"></script>
-  <script src="intro.js?v=12"></script>
+  <script src="apps-data.js?v=13"></script>
+  <script src="intro.js?v=13"></script>
   <script src="app-layer.js?v=12"></script>
   <script src="stats.js?v=1"></script>
 </body>

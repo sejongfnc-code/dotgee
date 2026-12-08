@@ -424,7 +424,7 @@
       total: T.total * K, K: K, poolErrors: ['pop', 'whoosh', 'tadum'].map(function (n) { return htmlPool[n].map(function (a) { return a.error ? a.error.code : 0; }).join(''); }) };
   };
 
-  var els = [];
+  var els = [], labels = [];
   apps.forEach(function (a) {
     var d = document.createElement('div'); d.className = 'ico';
     var im = new Image();
@@ -434,6 +434,12 @@
     d.appendChild(im);
     world.appendChild(d);
     els.push(d);
+    /* App name under the icon (appears together with the icon when the lightning lands). */
+    var lb = document.createElement('div'); lb.className = 'ico-name';
+    lb.setAttribute('aria-hidden', 'true');
+    lb.textContent = a.label || a.name || '';
+    world.appendChild(lb);
+    labels.push(lb);
   });
 
   /* Vector copy of the camera hole (CSS circles). The bitmap is only used for the small, early part of the zoom;
@@ -461,18 +467,40 @@
     var padX = Math.max(10, Math.round(sw * 0.028));
     var gapX = Math.max(8, Math.round(sw * 0.022));
     size = Math.floor((sw - 2 * padX - (cols - 1) * gapX) / cols);
+    /* Rows hold the icon plus a two-line name label underneath (labelH). */
+    var labelGap = Math.max(4, Math.round(size * 0.06));
+    var labelFs = Math.max(10, Math.min(15, Math.round(size * 0.145)));
+    var labelH = Math.ceil(labelFs * 1.22 * 2);
+    var cellH = size + labelGap + labelH;
+    var gapY = Math.round(Math.min(size * 0.42, Math.max(gapX, (sh * 0.78 - rows * cellH) / (rows - 1))));
+    if (rows * cellH + (rows - 1) * gapY > sh - 24) {
+      /* Short screens: shrink the icons a little so every name still fits on screen. */
+      var shrink = (sh - 24 - (rows - 1) * gapX) / (rows * cellH);
+      if (shrink < 1) {
+        size = Math.floor(size * shrink);
+        labelGap = Math.max(3, Math.round(size * 0.06));
+        labelFs = Math.max(9, Math.min(15, Math.round(size * 0.145)));
+        labelH = Math.ceil(labelFs * 1.22 * 2);
+        cellH = size + labelGap + labelH;
+      }
+      gapY = gapX;
+    }
+    var gh = rows * cellH + (rows - 1) * gapY;
+    var oy = Math.floor((sh - gh) / 2);
     var gw = cols * size + (cols - 1) * gapX;
     var ox = Math.floor((sw - gw) / 2);
-    var gapY = Math.round(Math.min(size * 0.42, Math.max(gapX, (sh * 0.70 - rows * size) / (rows - 1))));
-    var gh = rows * size + (rows - 1) * gapY;
-    var oy = Math.floor((sh - gh) / 2);
-    if (oy < 48) { gapY = Math.max(gapX, gapY - (48 - oy) * 2 / (rows - 1)); gh = rows * size + (rows - 1) * gapY; oy = Math.floor((sh - gh) / 2); }
     els.forEach(function (d, i) {
       var c = i % cols, rr = Math.floor(i / cols);
-      var x = ox + c * (size + gapX), y = oy + rr * (size + gapY);
+      var x = ox + c * (size + gapX), y = oy + rr * (cellH + gapY);
       d.style.width = d.style.height = size + 'px';
       d.style.left = x + 'px'; d.style.top = y + 'px';
       pos[i] = [x, y];
+      var lb = labels[i], ls = lb.style;
+      ls.left = (x - gapX / 2) + 'px';
+      ls.top = (y + size + labelGap) + 'px';
+      ls.width = (size + gapX) + 'px';
+      ls.height = labelH + 'px';
+      ls.fontSize = labelFs + 'px';
     });
     var tx = pos[target][0], ty = pos[target][1];
     holeX = tx + HOLE.x * size;
@@ -512,6 +540,13 @@
       d.style.opacity = o;
       d.style.transform = 'scale(' + sc + ')';
       if (z > 0.02 || reduced) d.style.boxShadow = 'none';
+      /* Name label: pops in with its icon, fades out for every icon once the zoom starts. */
+      var lo = p > 0 ? Math.min(1, p * 5) : 0;
+      lo *= 1 - clamp((t - T.zoomStart) / (reduced ? 0.22 : 0.32));
+      if (labels[i]) {
+        labels[i].style.opacity = lo;
+        labels[i].style.transform = 'scale(' + sc + ')';
+      }
     });
 
     intro.style.opacity = 1 - easeInOutCubic(clamp((t - T.veilStart) / (T.veilEnd - T.veilStart)));

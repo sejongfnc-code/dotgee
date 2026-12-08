@@ -2,7 +2,7 @@
 (function () {
   var FALLBACK = {
     updated: "2026-12-07 03:55 KST",
-    liveApps: 14,
+    liveApps: 19,
     totalInstalls: null,
     storeVisitors28d: 37,
     installClicks28d: 14
