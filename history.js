@@ -1,5 +1,15 @@
 /* 닷지스튜디오 날짜별 판매 기록: sales-history.json을 읽어 하루씩 넘겨 보는 달력 뷰어. */
 (function () {
+  // 사장님 전용: ?me=KEY 로 한 번 들어오면 이 기기에서만 보임, ?me=off 로 끔
+  var OWNER_KEY = "e3cee38d";
+  try {
+    var q = new URLSearchParams(location.search).get("me");
+    if (q === OWNER_KEY) localStorage.setItem("dotgeeOwner", "1");
+    if (q === "off") localStorage.removeItem("dotgeeOwner");
+    if (localStorage.getItem("dotgeeOwner") !== "1") return;
+  } catch (e) { return; }
+  var sec = document.getElementById("history");
+  if (sec) { sec.hidden = false; sec.style.display = ""; }
   var root = document.getElementById("history");
   if (!root) return;
   var mount = document.getElementById("hist-mount");
