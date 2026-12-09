@@ -1,29 +1,114 @@
 {
-  "updated": "2026-12-09 18:19 KST",
+  "updated": "2026-12-09 21:39 KST",
   "liveApps": 20,
   "totalInstalls": 20,
-  "storeVisitors28d": 59,
-  "installClicks28d": 20,
+  "storeVisitors28d": 119,
+  "installClicks28d": 38,
   "perApp": [
     {
-      "name": "가짜전화",
-      "installs": 7
+      "name": "SnapTrim",
+      "visitors28d": 0,
+      "installClicks28d": 0
     },
     {
       "name": "증명사진 1분 완성",
-      "installs": 6
+      "installs": 6,
+      "visitors28d": 19,
+      "installClicks28d": 10
+    },
+    {
+      "name": "섹시한 막말영어쌤",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "인터넷 속도 상시 알리미",
+      "visitors28d": 0,
+      "installClicks28d": 0
     },
     {
       "name": "세계 지역 실시간캠",
-      "installs": 4
+      "installs": 4,
+      "visitors28d": 5,
+      "installClicks28d": 3
+    },
+    {
+      "name": "바이크 블랙박스",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "오프라인번역기",
+      "visitors28d": 5,
+      "installClicks28d": 0
+    },
+    {
+      "name": "공폰CCTV",
+      "visitors28d": 0,
+      "installClicks28d": 0
     },
     {
       "name": "24올메모리",
-      "installs": 2
+      "installs": 2,
+      "visitors28d": 11,
+      "installClicks28d": 2
+    },
+    {
+      "name": "좌측캡쳐",
+      "visitors28d": 3,
+      "installClicks28d": 1
     },
     {
       "name": "카메라홀 터치캡쳐",
-      "installs": 1
+      "installs": 1,
+      "visitors28d": 2,
+      "installClicks28d": 2
+    },
+    {
+      "name": "스크린샷 타이머",
+      "visitors28d": 14,
+      "installClicks28d": 5
+    },
+    {
+      "name": "액자 사진 만들기",
+      "visitors28d": 2,
+      "installClicks28d": 0
+    },
+    {
+      "name": "가족SOS",
+      "visitors28d": 1,
+      "installClicks28d": 0
+    },
+    {
+      "name": "공폰톡",
+      "visitors28d": 5,
+      "installClicks28d": 0
+    },
+    {
+      "name": "영선맞고",
+      "visitors28d": 3,
+      "installClicks28d": 0
+    },
+    {
+      "name": "가짜전화",
+      "installs": 7,
+      "visitors28d": 49,
+      "installClicks28d": 15
+    },
+    {
+      "name": "오늘 뭐먹지",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "가로보기",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "newstyle 키보드",
+      "visitors28d": 0,
+      "installClicks28d": 0
     }
   ]
 }
