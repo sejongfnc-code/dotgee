@@ -105,8 +105,8 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/matgo.png",
       "package_name": "com.smh.geumhakmatgo",
       "packageName": "com.smh.geumhakmatgo",
-      "hook": "심심할 때 맞고 한 판 어때요",
-      "subtitle": "컴퓨터와 바로 두거나, 방 코드로 친구와 맞붙어요"
+      "hook": "컴퓨터나 친구와 치는 고스톱 맞고",
+      "subtitle": "방 코드로 친구와 바로 한 판"
     },
     {
       "title": "섹시한 막말영어쌤",
@@ -119,8 +119,8 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/madenglish.png",
       "package_name": "com.smh.madenglish",
       "packageName": "com.smh.madenglish",
-      "hook": "영어 틀리면 쌤한테 혼난다면",
-      "subtitle": "따라 말하면 발음 점수를 받고, 통과해야 다음 문제로 가요"
+      "hook": "따라 말하면 발음 점수를 받는 영어 회화 앱",
+      "subtitle": "통과 점수를 넘어야 다음 문제로, 틀리면 쌤이 막말로 구박해요"
     },
     {
       "title": "카메라홀 터치캡쳐",
@@ -133,8 +133,8 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/camerahole-touch-capture.png",
       "package_name": "com.threefingercapture",
       "packageName": "com.threefingercapture",
-      "hook": "카메라 구멍을 톡 누르면 캡처된다면",
-      "subtitle": "앞카메라 구멍을 눌렀다 떼면 지금 화면이 스크린샷으로 저장돼요"
+      "hook": "앞카메라 구멍을 터치해 찍는 스크린샷 앱",
+      "subtitle": "카메라 구멍 자리를 눌렀다 떼면 지금 화면이 캡처돼요"
     },
     {
       "title": "가짜전화",
@@ -161,8 +161,8 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/todaymenu.png",
       "package_name": "com.smh.todaymenu",
       "packageName": "com.smh.todaymenu",
-      "hook": "오늘 뭐 먹을지 또 고민된다면",
-      "subtitle": "아침·점심·저녁 메뉴와 한 달 식단을 추천해 줘요"
+      "hook": "오늘 뭐 먹지?",
+      "subtitle": "매일 삼시세끼 뭐 먹을지 걱정인 분들 집중!!"
     },
     {
       "title": "증명사진 1분 완성",
@@ -175,8 +175,8 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/idphoto.png",
       "package_name": "com.smh.idphoto",
       "packageName": "com.smh.idphoto",
-      "hook": "증명사진 찍으러 사진관 가기 귀찮다면",
-      "subtitle": "집에서 찍기만 하면 여권·주민등록증 사진이 1분 만에 완성돼요"
+      "hook": "집에서 만드는 증명사진 앱",
+      "subtitle": "찍기만 하면 여권·주민등록증·면허증 사진이 1분 만에 완성돼요"
     },
     {
       "title": "가로보기",
@@ -189,7 +189,7 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/videolandscape.png",
       "package_name": "com.smh.videolandscape",
       "packageName": "com.smh.videolandscape",
-      "hook": "세로 고정인데 영상만 가로로 본다면",
+      "hook": "내가 원하는 앱만 가로보기 쌉가능",
       "subtitle": "자동 회전을 켜지 않아도 고른 앱만 눕히면 가로로 돌아가요"
     },
     {
@@ -203,8 +203,8 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/easycapture.png",
       "package_name": "com.smh.easycapture",
       "packageName": "com.smh.easycapture",
-      "hook": "버튼 두 개 누르기 번거롭다면",
-      "subtitle": "화면 왼쪽 끝을 쓱 당기면 스크린샷이 찍혀요"
+      "hook": "화면 왼쪽 끝을 당겨 찍는 스크린샷 앱",
+      "subtitle": "아래로 끌면 뒤로가기, 위로 끌면 플래시예요"
     },
     {
       "title": "스크린샷 타이머",
@@ -217,8 +217,8 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/timershot.png",
       "package_name": "com.smh.timerscreenshot",
       "packageName": "com.smh.timerscreenshot",
-      "hook": "확대한 화면을 그대로 캡처하고 싶다면",
-      "subtitle": "빠른 설정 타일을 누르고 3·2·1 동안 기다리면 그 화면이 찍혀요"
+      "hook": "타이머로 찍는 스크린샷 앱",
+      "subtitle": "빠른 설정 타일을 누르고 3·2·1이 지나면 확대 화면도 그대로 캡처돼요"
     },
     {
       "title": "액자 사진 만들기",
@@ -231,8 +231,8 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/a4frame.png",
       "package_name": "com.smh.a4frame.lite",
       "packageName": "com.smh.a4frame.lite",
-      "hook": "사진 한 장을 큰 액자로 만든다면",
-      "subtitle": "A4 여러 장에 나눠 인쇄해 접어 붙이면 큰 액자 그림이 돼요"
+      "hook": "사진을 A4 여러 장에 나눠 인쇄하는 액자 앱",
+      "subtitle": "가위 없이 번호대로 접어 붙이면 큰 액자 그림이 돼요"
     },
     {
       "title": "SnapTrim",
@@ -245,7 +245,7 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/snaptrim.png",
       "package_name": "com.dotgee.snaptrim",
       "packageName": "com.dotgee.snaptrim",
-      "hook": "인스타 캡처에서 하트·댓글이 사라진다면",
+      "hook": "SNS 캡쳐한 사진, 일괄로 깨끗하게 정리",
       "subtitle": "SNS 캡처 위 하트·댓글·아이디·버튼을 지워 사진만 남겨요"
     },
     {
@@ -259,8 +259,8 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/phonetempbar.png",
       "package_name": "com.smh.phonetempbar",
       "packageName": "com.smh.phonetempbar",
-      "hook": "지금 인터넷 속도가 궁금하다면",
-      "subtitle": "알림창을 내리면 1초마다 잰 인터넷 속도가 보여요"
+      "hook": "알림창에서 인터넷 속도를 보는 앱",
+      "subtitle": "1초마다 잰 인터넷 속도와 배터리 온도를 보여 줘요"
     },
     {
       "title": "세계 지역 실시간캠",
@@ -273,8 +273,8 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/kolivecam.png",
       "package_name": "com.smh.worldregioncam",
       "packageName": "com.smh.worldregioncam",
-      "hook": "지금 파리 거리는 어떤 모습일까요",
-      "subtitle": "지구본을 돌려 지역을 고르면 그곳 실시간 라이브캠이 재생돼요"
+      "hook": "세계 지역 실시간 라이브캠을 모아 보는 앱",
+      "subtitle": "지구본을 돌려 나라·도시·동네를 고르면 바로 재생돼요"
     },
     {
       "title": "newstyle 키보드",
@@ -287,8 +287,8 @@
       "media": "https://sejongfnc-code.github.io/dotgee/icons/newstyle.png",
       "package_name": "com.newstyle.keyboard",
       "packageName": "com.newstyle.keyboard",
-      "hook": "예전 15키 자판이 그립다면",
-      "subtitle": "익숙한 한글 15키 그대로, 한손 모드·상용구·음성 입력까지 돼요"
+      "hook": "익숙한 한글 15키 키보드 앱",
+      "subtitle": "한손 모드·상용구·음성 입력을 쓸 수 있어요"
     }
   ]
 }
