@@ -4,6 +4,10 @@
   "totalInstalls": 20,
   "storeVisitors28d": 119,
   "installClicks28d": 38,
+  "launchDate": "2026-12-04",
+  "visitorsSinceLaunch": 119,
+  "clicksSinceLaunch": 38,
+  "revenueSinceLaunch": 13860,
   "perApp": [
     {
       "name": "SnapTrim",

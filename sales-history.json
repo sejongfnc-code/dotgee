@@ -5,6 +5,7 @@
       "updated": "2026-12-08 22:14 KST",
       "liveApps": 19,
       "revenue28d": 13860,
+      "revenueSinceLaunch": 13860,
       "revenueByApp": [
         {
           "name": "24올메모리",
@@ -52,7 +53,10 @@
       "totalInstalls": 20,
       "storeVisitors28d": 119,
       "installClicks28d": 38,
+      "visitorsSinceLaunch": 119,
+      "clicksSinceLaunch": 38,
       "revenue28d": 13860,
+      "revenueSinceLaunch": 13860,
       "revenueByApp": [
         {
           "name": "24올메모리",

@@ -8,6 +8,36 @@
     installClicks28d: 14
   };
 
+
+  // "출시 N일째": 첫 앱 출시일(2026-12-04)을 1일째로, Asia/Seoul 날짜 기준 (오늘 - 출시일) + 1. 끝없이 늘어남(1,000일째 등, 천 단위 콤마).
+  var LAUNCH_DATE = "2026-12-04";
+  function seoulToday() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return o.year + "-" + o.month + "-" + o.day;
+    } catch (e) {
+      return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    }
+  }
+  function dayNumber(ymd) {
+    var a = /^(\d{4})-(\d{2})-(\d{2})/.exec(ymd || "");
+    var b = /^(\d{4})-(\d{2})-(\d{2})/.exec(LAUNCH_DATE);
+    if (!a || !b) return null;
+    var diff = (Date.UTC(+a[1], +a[2] - 1, +a[3]) - Date.UTC(+b[1], +b[2] - 1, +b[3])) / 86400000;
+    return Math.max(1, Math.round(diff) + 1);
+  }
+  function sinceLaunchLabel(suffix) {
+    var n = dayNumber(seoulToday());
+    return "출시 " + (n == null ? "" : n.toLocaleString("ko-KR")) + "일째 " + suffix;
+  }
+  // 출시 이후 누적 값이 있으면 그것을, 없으면 최근 28일 값을 씁니다(출시 28일 이내에는 둘이 같음).
+  function preferSince(since, window28) {
+    var n = Number(since);
+    return (since != null && since !== "" && isFinite(n)) ? n : window28;
+  }
+
   function fmt(n) {
     if (typeof n !== "number" || !isFinite(n)) return "0";
     return Math.round(n).toLocaleString("ko-KR");
@@ -82,8 +112,8 @@
         cards.push(card({ label: "누적 설치", value: total, unit: "회" }));
       }
     }
-    cards.push(card({ label: "최근 28일 스토어 방문", value: data.storeVisitors28d, unit: "명" }));
-    cards.push(card({ label: "최근 28일 설치 클릭", value: data.installClicks28d, unit: "회" }));
+    cards.push(card({ label: sinceLaunchLabel("스토어 방문"), value: preferSince(data.visitorsSinceLaunch, data.storeVisitors28d), unit: "명" }));
+    cards.push(card({ label: sinceLaunchLabel("설치 클릭"), value: preferSince(data.clicksSinceLaunch, data.installClicks28d), unit: "회" }));
     cards.forEach(function (c) { grid.appendChild(c); });
     if (updated) {
       updated.textContent = data.updated ? ("기준: " + data.updated) : "";
@@ -124,7 +154,9 @@
           liveApps: numOr(data && data.liveApps, FALLBACK.liveApps),
           totalInstalls: data ? data.totalInstalls : FALLBACK.totalInstalls,
           storeVisitors28d: numOr(data && data.storeVisitors28d, FALLBACK.storeVisitors28d),
-          installClicks28d: numOr(data && data.installClicks28d, FALLBACK.installClicks28d)
+          installClicks28d: numOr(data && data.installClicks28d, FALLBACK.installClicks28d),
+          visitorsSinceLaunch: data ? data.visitorsSinceLaunch : null,
+          clicksSinceLaunch: data ? data.clicksSinceLaunch : null
         });
       })
       .catch(function () { render(FALLBACK); });

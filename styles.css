@@ -138,7 +138,7 @@ h1 {
 }
 
 section { padding: 0.6rem 0 3rem; }
-#about, #business {
+#about {
   background: #FFFFFF;
   color: var(--ink);
   padding-top: 2.6rem;
@@ -918,4 +918,57 @@ a.contact-card:focus-visible {
   .hist-block { padding: 0.8rem 0.8rem 0.6rem; }
   .hist-date { font-size: 1rem; padding: 0.4rem 0.4rem; }
   .hist-cal { left: 0.6rem; right: 0.6rem; }
+}
+
+/* 사업자 정보: 맨 아래 footer 한 곳에 모음 (2026-12-10) */
+footer.site-footer#business {
+  background: var(--footer);
+  color: #D8D4CC;
+  padding: 2.4rem 0 2.6rem;
+  border-top: 1px solid var(--gold-line);
+}
+.footer-title { margin: 0 0 1rem; font-size: 1.08rem; color: var(--hero-ink); }
+.footer-title strong { color: var(--accent-hi); }
+dl.footer-biz {
+  margin: 0 0 1.1rem;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.55rem 1.1rem;
+  align-items: baseline;
+}
+dl.footer-biz dt {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--accent-on-dark);
+  white-space: nowrap;
+}
+dl.footer-biz dd { margin: 0; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.footer-addr-en { display: block; margin-top: 0.2rem; color: #A9A49B; font-size: 0.9rem; }
+@media (max-width: 420px) {
+  dl.footer-biz { grid-template-columns: 1fr; gap: 0.1rem; }
+  dl.footer-biz dd { margin-bottom: 0.55rem; }
+}
+
+/* 검은 구간 나누기: 어두운 섹션 사이에 크림 띠 + 금색 얇은 선 (2026-12-10) */
+#stats, #history { border-bottom: 1px solid var(--gold-line); }
+#history, #apps { border-top: 1px solid var(--gold-line); margin-top: 16px; }
+#apps > .wrap > .app-paid-box + .app-group-title,
+#apps > .wrap > .app-grid + .app-group-title {
+  position: relative;
+  margin-top: 3.4rem;
+  padding-top: 1.5rem;
+}
+#apps > .wrap > .app-paid-box + .app-group-title::before,
+#apps > .wrap > .app-grid + .app-group-title::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  top: 0;
+  height: 16px;
+  background: var(--bg);
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line);
 }

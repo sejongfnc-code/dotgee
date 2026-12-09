@@ -63,6 +63,24 @@
   }
   function isNum(v) { return typeof v === "number" && isFinite(v); }
   function fmt(n) { return Math.round(n).toLocaleString("ko-KR"); }
+  // "출시 N일째": 첫 앱 출시일(2026-12-04)을 1일째로, 그날 기록의 날짜(YYYY-MM-DD) 기준 (날짜 - 출시일) + 1. 끝없이 늘어남(천 단위 콤마).
+  var LAUNCH_DATE = "2026-12-04";
+  function launchDayNumber(ymd) {
+    var a = /^(\d{4})-(\d{2})-(\d{2})/.exec(ymd || "");
+    var b = /^(\d{4})-(\d{2})-(\d{2})/.exec(LAUNCH_DATE);
+    if (!a || !b) return null;
+    var diff = (Date.UTC(+a[1], +a[2] - 1, +a[3]) - Date.UTC(+b[1], +b[2] - 1, +b[3])) / 86400000;
+    return Math.max(1, Math.round(diff) + 1);
+  }
+  function sinceLaunchText(ymd) {
+    var n = launchDayNumber(ymd);
+    return "출시 " + (n == null ? "" : n.toLocaleString("ko-KR")) + "일째";
+  }
+  // 출시 이후 누적 값이 있으면 그것을, 없으면 최근 28일 값을 씁니다(출시 28일 이내에는 둘이 같음).
+  function preferSince(since, window28) {
+    return isNum(since) ? since : window28;
+  }
+
   function parseDate(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
     if (!m) return null;
@@ -140,14 +158,14 @@
     var grid = el("div", "stats-grid hist-grid");
     if (isNum(day.liveApps)) grid.appendChild(summaryCard("출시 앱", day.liveApps, "개"));
     if (isNum(day.totalInstalls)) grid.appendChild(summaryCard("누적 설치", day.totalInstalls, "회"));
-    if (isNum(day.storeVisitors28d)) grid.appendChild(summaryCard("최근 28일 스토어 방문", day.storeVisitors28d, "명"));
-    if (isNum(day.installClicks28d)) grid.appendChild(summaryCard("최근 28일 설치 클릭", day.installClicks28d, "회"));
-    if (isNum(day.revenue28d)) grid.appendChild(summaryCard("최근 28일 매출", day.revenue28d, "", "₩"));
+    if (isNum(preferSince(day.visitorsSinceLaunch, day.storeVisitors28d))) grid.appendChild(summaryCard(sinceLaunchText(day.date) + " 스토어 방문", preferSince(day.visitorsSinceLaunch, day.storeVisitors28d), "명"));
+    if (isNum(preferSince(day.clicksSinceLaunch, day.installClicks28d))) grid.appendChild(summaryCard(sinceLaunchText(day.date) + " 설치 클릭", preferSince(day.clicksSinceLaunch, day.installClicks28d), "회"));
+    if (isNum(preferSince(day.revenueSinceLaunch, day.revenue28d))) grid.appendChild(summaryCard(sinceLaunchText(day.date) + " 매출", preferSince(day.revenueSinceLaunch, day.revenue28d), "", "₩"));
     if (grid.children.length) { card.appendChild(grid); any = true; }
 
     var rev = Array.isArray(day.revenueByApp) ? day.revenueByApp.filter(function (r) { return r && r.name && isNum(r.krw); }) : [];
     if (rev.length) {
-      var rb = listBlock("앱별 매출 (최근 28일)");
+      var rb = listBlock("앱별 매출 (" + sinceLaunchText(day.date) + ")");
       var ul = el("ul", "hist-list");
       rev.forEach(function (r) {
         var li = el("li", "hist-row");
