@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><radialGradient id="g" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#C9962E"/></radialGradient><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4D27A"/><stop offset="1" stop-color="#B8862A"/></linearGradient></defs>
+<polygon points="98.00,50.00 94.22,54.98 96.80,60.68 92.00,64.70 93.25,70.83 87.68,73.68 87.53,79.93 81.47,81.47 79.93,87.53 73.68,87.68 70.83,93.25 64.70,92.00 60.68,96.80 54.98,94.22 50.00,98.00 45.02,94.22 39.32,96.80 35.30,92.00 29.17,93.25 26.32,87.68 20.07,87.53 18.53,81.47 12.47,79.93 12.32,73.68 6.75,70.83 8.00,64.70 3.20,60.68 5.78,54.98 2.00,50.00 5.78,45.02 3.20,39.32 8.00,35.30 6.75,29.17 12.32,26.32 12.47,20.07 18.53,18.53 20.07,12.47 26.32,12.32 29.17,6.75 35.30,8.00 39.32,3.20 45.02,5.78 50.00,2.00 54.98,5.78 60.68,3.20 64.70,8.00 70.83,6.75 73.68,12.32 79.93,12.47 81.47,18.53 87.53,20.07 87.68,26.32 93.25,29.17 92.00,35.30 96.80,39.32 94.22,45.02" fill="url(#r)" stroke="#8A6418" stroke-width="0.8"/>
+<circle cx="50" cy="50" r="39" fill="none" stroke="#FFF3CC" stroke-width="1.4"/>
+<circle cx="50" cy="50" r="34" fill="url(#g)"/>
+<polygon points="50,50 84.00,50.00 83.97,51.48" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 83.48,55.90 83.19,57.36" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 81.95,61.63 81.41,63.01" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 79.44,67.00 78.68,68.27" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 76.05,71.85 75.07,72.97" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 71.85,76.05 70.70,76.97" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 67.00,79.44 65.70,80.16" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 61.63,81.95 60.22,82.43" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 55.90,83.48 54.44,83.71" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 50.00,84.00 48.52,83.97" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 44.10,83.48 42.64,83.19" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 38.37,81.95 36.99,81.41" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 33.00,79.44 31.73,78.68" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 28.15,76.05 27.03,75.07" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 23.95,71.85 23.03,70.70" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 20.56,67.00 19.84,65.70" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 18.05,61.63 17.57,60.22" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 16.52,55.90 16.29,54.44" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 16.00,50.00 16.03,48.52" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 16.52,44.10 16.81,42.64" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 18.05,38.37 18.59,36.99" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 20.56,33.00 21.32,31.73" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 23.95,28.15 24.93,27.03" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 28.15,23.95 29.30,23.03" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 33.00,20.56 34.30,19.84" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 38.37,18.05 39.78,17.57" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 44.10,16.52 45.56,16.29" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 50.00,16.00 51.48,16.03" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 55.90,16.52 57.36,16.81" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 61.63,18.05 63.01,18.59" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 67.00,20.56 68.27,21.32" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 71.85,23.95 72.97,24.93" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 76.05,28.15 76.97,29.30" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 79.44,33.00 80.16,34.30" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 81.95,38.37 82.43,39.78" fill="#FFF6D6" opacity="0.55"/>
+<polygon points="50,50 83.48,44.10 83.71,45.56" fill="#FFF6D6" opacity="0.55"/>
+<circle cx="50" cy="50" r="34" fill="none" stroke="#8A6418" stroke-width="1"/>
+<text x="50" y="59" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-weight="900" font-size="25" fill="#3A2606" stroke="#FFF3CC" stroke-width="0.6" paint-order="stroke">대표</text>
+</svg>

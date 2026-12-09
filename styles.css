@@ -674,24 +674,24 @@ a.contact-card:focus-visible {
   padding-top: 1.45rem;
 }
 .app-grid-featured .app-card::before {
-  content: "대표";
+  content: "";
   position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
-  z-index: 2;
-  padding: 0.12rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  line-height: 1.35;
-  color: #1A1408;
-  background: linear-gradient(180deg, var(--accent-hi), var(--accent));
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  top: -0.55rem;
+  left: -0.55rem;
+  z-index: 3;
+  width: 3.4rem;
+  height: 3.4rem;
+  background: url("badge-featured.svg") center / contain no-repeat;
   pointer-events: none;
+  animation: featuredSun 2.4s ease-in-out infinite;
 }
+@keyframes featuredSun {
+  0%, 100% { transform: rotate(-6deg) scale(1); filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)) drop-shadow(0 0 2px rgba(255,214,90,.35)) brightness(1); }
+  50% { transform: rotate(6deg) scale(1.08); filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)) drop-shadow(0 0 12px rgba(255,214,90,.95)) brightness(1.18); }
+}
+@media (prefers-reduced-motion: reduce) { .app-grid-featured .app-card::before { animation: none; } }
 @media (max-width: 520px) {
-  .app-grid-featured .app-card::before { top: 0.4rem; left: 0.4rem; font-size: 0.64rem; }
+  .app-grid-featured .app-card::before { top: -0.45rem; left: -0.45rem; width: 3rem; height: 3rem; }
 }
 
 /* 닷지스튜디오 실적: 휴대폰에서도 한 줄에 2칸 */
