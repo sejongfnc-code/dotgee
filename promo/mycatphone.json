@@ -101,21 +101,6 @@
       "app_name": "바이크 블랙박스"
     },
     {
-      "title": "친구와 고스톱 맞고 한 판",
-      "package": "com.smh.geumhakmatgo",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/matgo.png",
-      "link_url": "https://play.google.com/store/apps/details?id=com.smh.geumhakmatgo",
-      "url": "https://play.google.com/store/apps/details?id=com.smh.geumhakmatgo",
-      "image": "https://sejongfnc-code.github.io/dotgee/icons/matgo.png",
-      "type": "image",
-      "media": "https://sejongfnc-code.github.io/dotgee/icons/matgo.png",
-      "package_name": "com.smh.geumhakmatgo",
-      "packageName": "com.smh.geumhakmatgo",
-      "hook": "컴퓨터나 친구와 치는 고스톱 맞고",
-      "subtitle": "방 코드로 친구와 바로 한 판",
-      "app_name": "영선맞고"
-    },
-    {
       "title": "막말로 혼내는 영어쌤",
       "package": "com.smh.madenglish",
       "image_url": "https://sejongfnc-code.github.io/dotgee/icons/madenglish.png",
