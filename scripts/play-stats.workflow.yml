@@ -1,0 +1,80 @@
+name: Play 실적 자동 갱신
+
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 매일 01:00 UTC = 한국시간 10:00 (깃허브 사정으로 몇 분~수십 분 늦을 수 있음)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true 면 계산만 하고 커밋하지 않음 (첫 확인용)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: play-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      PLAY_SA_JSON: ${{ secrets.PLAY_SA_JSON }}
+      PLAY_BUCKET: ${{ secrets.PLAY_BUCKET || vars.PLAY_BUCKET }}
+      PLAY_BUCKET_FIN: ${{ vars.PLAY_BUCKET_FIN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: 비밀값 확인 (없으면 조용히 종료)
+        id: gate
+        run: |
+          if [ -z "$PLAY_SA_JSON" ] || [ -z "$PLAY_BUCKET" ]; then
+            echo "PLAY_SA_JSON / PLAY_BUCKET 이 아직 설정되지 않아 건너뜁니다."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: 라이브러리 설치
+        if: steps.gate.outputs.run == 'true'
+        run: pip install --quiet google-auth requests
+
+      - name: stats.json 갱신
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python scripts/update_stats.py --dry-run
+          else
+            python scripts/update_stats.py
+          fi
+
+      - name: 변경 있으면 커밋·푸시
+        id: push
+        if: steps.gate.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          if git diff --quiet -- stats.json; then
+            echo "변경 없음"; exit 0
+          fi
+          git config user.name "dotgee-stats-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stats.json
+          git commit -m "stats.json 자동 갱신 (Play 일괄 보고서 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && echo "pushed=true" >> "$GITHUB_OUTPUT" && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: 깃허브 페이지 다시 빌드 요청 (푸시로 자동 시작 안 될 때 대비)
+        if: steps.push.outputs.pushed == 'true'
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

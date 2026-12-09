@@ -1,0 +1,18 @@
+{
+  "_설명": "패키지명 -> stats.json perApp 의 name. 모르는 패키지는 합계에는 들어가지만 앱별 칸은 갱신되지 않고 로그에 경고가 나옵니다. 새 앱이 생기면 한 줄 추가하세요.",
+  "com.dotgee.alwaysmemory": "24올메모리",
+  "com.threefingercapture": "카메라홀 터치캡쳐",
+  "com.smh.timerscreenshot": "스크린샷 타이머",
+  "com.smh.gajjacall": "가짜전화",
+  "com.smh.worldregioncam": "세계 지역 실시간캠",
+  "com.smh.idphoto": "증명사진 1분 완성",
+  "com.smh.videolandscape": "가로보기",
+  "com.smh.silverhome": "실버폰메인화면",
+  "com.smh.todaymenu": "오늘 뭐먹지",
+  "com.smh.geumhakmatgo": "영선맞고",
+  "com.smh.translator.mark2": "오프라인번역기",
+  "com.smh.gongphonetalk": "공폰톡",
+  "com.smh.easycapture": "좌측캡쳐",
+  "com.smh.a4frame.lite": "액자 사진 만들기",
+  "com.dotgee.familysos": "가족SOS"
+}
