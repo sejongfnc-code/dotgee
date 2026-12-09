@@ -1,15 +1,48 @@
 /* 닷지스튜디오 날짜별 판매 기록: sales-history.json을 읽어 하루씩 넘겨 보는 달력 뷰어. */
 (function () {
-  // 사장님 전용: ?me=KEY 로 한 번 들어오면 이 기기에서만 보임, ?me=off 로 끔
-  var OWNER_KEY = "e3cee38d";
-  try {
-    var q = new URLSearchParams(location.search).get("me");
-    if (q === OWNER_KEY) localStorage.setItem("dotgeeOwner", "1");
-    if (q === "off") localStorage.removeItem("dotgeeOwner");
-    if (localStorage.getItem("dotgeeOwner") !== "1") return;
-  } catch (e) { return; }
+  // 사장님 전용: "닷지스튜디오 실적" 제목 줄 오른쪽 빈 공간(안 보이는 버튼)을 7번 연속 누르면 열림.
+  // 닫으면 다시 7번 눌러야 열림.
   var sec = document.getElementById("history");
-  if (sec) { sec.hidden = false; sec.style.display = ""; }
+  var title = document.getElementById("stats-title");
+  if (sec && title) {
+    var hit = document.createElement("button");
+    hit.type = "button";
+    hit.setAttribute("aria-hidden", "true");
+    hit.tabIndex = -1;
+    hit.style.cssText = "position:absolute;top:0;bottom:0;right:0;left:0;opacity:0;background:transparent;border:0;padding:0;margin:0;cursor:default;-webkit-tap-highlight-color:transparent;";
+    var holder = document.createElement("span");
+    holder.style.cssText = "flex:1 1 auto;position:relative;align-self:stretch;min-height:1em;";
+    holder.appendChild(hit);
+    title.style.display = "flex";
+    title.style.alignItems = "center";
+    title.appendChild(holder);
+    var taps = 0, last = 0;
+    hit.addEventListener("click", function () {
+      var now = Date.now();
+      taps = (now - last < 1500) ? taps + 1 : 1;
+      last = now;
+      if (taps >= 7) {
+        taps = 0;
+        sec.hidden = false; sec.style.display = "";
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    var head = sec.querySelector("h2");
+    if (head) {
+      var close = document.createElement("button");
+      close.type = "button";
+      close.textContent = "닫기 ✕";
+      close.style.cssText = "margin-left:auto;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid rgba(212,175,55,.5);background:transparent;color:#d4af37;cursor:pointer;";
+      head.style.display = "flex";
+      head.style.alignItems = "center";
+      head.appendChild(close);
+      close.addEventListener("click", function () {
+        sec.hidden = true; sec.style.display = "none";
+        taps = 0; last = 0;
+        document.getElementById("stats").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
   var root = document.getElementById("history");
   if (!root) return;
   var mount = document.getElementById("hist-mount");
