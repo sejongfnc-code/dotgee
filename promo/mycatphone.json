@@ -1,9 +1,9 @@
 {
   "items": [
     {
-      "title": "공폰톡",
+      "title": "공폰과 서로 톡이 된다면",
       "package": "com.smh.gongphonetalk",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/media/gongphonetalk/banner-free.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.gongphonetalk.png",
       "image_free": "https://sejongfnc-code.github.io/dotgee/promo/media/gongphonetalk/banner-free.png",
       "image_lite": "https://sejongfnc-code.github.io/dotgee/promo/media/gongphonetalk/banner-lite.png",
       "image_paid": "https://sejongfnc-code.github.io/dotgee/promo/media/gongphonetalk/banner-paid.png",
@@ -17,12 +17,13 @@
       "package_name": "com.smh.gongphonetalk",
       "packageName": "com.smh.gongphonetalk",
       "hook": "공폰과 서로 톡이 된다면",
-      "subtitle": "공폰의 활용성이 올라가겠죠?"
+      "subtitle": "공폰의 활용성이 올라가겠죠?",
+      "app_name": "공폰톡"
     },
     {
-      "title": "AI 공폰 통역기",
+      "title": "놀고 있는 공폰, AI 번역기로 활용하세요",
       "package": "com.smh.translator.mark2",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/media/translator/banner-free.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.translator.mark2.png",
       "image_free": "https://sejongfnc-code.github.io/dotgee/promo/media/translator/banner-free.png",
       "image_lite": "https://sejongfnc-code.github.io/dotgee/promo/media/translator/banner-lite.png",
       "image_paid": "https://sejongfnc-code.github.io/dotgee/promo/media/translator/banner-paid.png",
@@ -36,12 +37,13 @@
       "package_name": "com.smh.translator.mark2",
       "packageName": "com.smh.translator.mark2",
       "hook": "놀고 있는 공폰, AI 번역기로 활용하세요",
-      "subtitle": "일반 통역은 와이파이 없이 가능합니다"
+      "subtitle": "일반 통역은 와이파이 없이 가능합니다",
+      "app_name": "AI 공폰 통역기"
     },
     {
-      "title": "공폰CCTV",
+      "title": "남는 공폰이 완벽한 우리집 CCTV로 변신",
       "package": "com.gongpon.cctv",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/cctv.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.gongpon.cctv.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.gongpon.cctv",
       "url": "https://play.google.com/store/apps/details?id=com.gongpon.cctv",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/cctv.png",
@@ -50,12 +52,13 @@
       "package_name": "com.gongpon.cctv",
       "packageName": "com.gongpon.cctv",
       "hook": "남는 공폰이 완벽한 우리집 CCTV로 변신",
-      "subtitle": "화면이 꺼져 있어도 24시간 녹화, 영상은 내 구글 드라이브에 저장"
+      "subtitle": "화면이 꺼져 있어도 24시간 녹화, 영상은 내 구글 드라이브에 저장",
+      "app_name": "공폰CCTV"
     },
     {
-      "title": "가족SOS",
+      "title": "나의 위험을 가족들이 먼저 알 수 있다면, 결과는 달라집니다",
       "package": "com.dotgee.familysos",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/familysos.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.dotgee.familysos.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.dotgee.familysos",
       "url": "https://play.google.com/store/apps/details?id=com.dotgee.familysos",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/familysos.png",
@@ -64,12 +67,13 @@
       "package_name": "com.dotgee.familysos",
       "packageName": "com.dotgee.familysos",
       "hook": "나의 위험을 가족들이 먼저 알 수 있다면, 결과는 달라집니다",
-      "subtitle": "나의 위험을 영상·소리·위치까지 전달해요"
+      "subtitle": "나의 위험을 영상·소리·위치까지 전달해요",
+      "app_name": "가족SOS"
     },
     {
-      "title": "24올메모리",
+      "title": "24시간 완벽하게 녹음되는 앱",
       "package": "com.dotgee.alwaysmemory",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/alwaysmemory.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.dotgee.alwaysmemory.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.dotgee.alwaysmemory",
       "url": "https://play.google.com/store/apps/details?id=com.dotgee.alwaysmemory",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/alwaysmemory.png",
@@ -78,12 +82,13 @@
       "package_name": "com.dotgee.alwaysmemory",
       "packageName": "com.dotgee.alwaysmemory",
       "hook": "24시간 완벽하게 녹음되는 앱",
-      "subtitle": "화면이 꺼져도 녹음이 이어지고, 시간별로 다시 들어요"
+      "subtitle": "화면이 꺼져도 녹음이 이어지고, 시간별로 다시 들어요",
+      "app_name": "24올메모리"
     },
     {
-      "title": "바이크 블랙박스",
+      "title": "완벽한 오토바이 자전거 공폰 블랙박스",
       "package": "com.smh.bikedualcam",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/bikedualcam.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.bikedualcam.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.smh.bikedualcam",
       "url": "https://play.google.com/store/apps/details?id=com.smh.bikedualcam",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/bikedualcam.png",
@@ -92,12 +97,13 @@
       "package_name": "com.smh.bikedualcam",
       "packageName": "com.smh.bikedualcam",
       "hook": "완벽한 오토바이 자전거 공폰 블랙박스",
-      "subtitle": "앞뒤 카메라를 동시에 녹화하고, 충격 영상은 따로 보관해요"
+      "subtitle": "앞뒤 카메라를 동시에 녹화하고, 충격 영상은 따로 보관해요",
+      "app_name": "바이크 블랙박스"
     },
     {
-      "title": "영선맞고",
+      "title": "컴퓨터나 친구와 치는 고스톱 맞고",
       "package": "com.smh.geumhakmatgo",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/matgo.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.geumhakmatgo.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.smh.geumhakmatgo",
       "url": "https://play.google.com/store/apps/details?id=com.smh.geumhakmatgo",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/matgo.png",
@@ -106,12 +112,13 @@
       "package_name": "com.smh.geumhakmatgo",
       "packageName": "com.smh.geumhakmatgo",
       "hook": "컴퓨터나 친구와 치는 고스톱 맞고",
-      "subtitle": "방 코드로 친구와 바로 한 판"
+      "subtitle": "방 코드로 친구와 바로 한 판",
+      "app_name": "영선맞고"
     },
     {
-      "title": "섹시한 막말영어쌤",
+      "title": "따라 말하면 발음 점수를 받는 영어 회화 앱",
       "package": "com.smh.madenglish",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/madenglish.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.madenglish.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.smh.madenglish",
       "url": "https://play.google.com/store/apps/details?id=com.smh.madenglish",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/madenglish.png",
@@ -120,12 +127,13 @@
       "package_name": "com.smh.madenglish",
       "packageName": "com.smh.madenglish",
       "hook": "따라 말하면 발음 점수를 받는 영어 회화 앱",
-      "subtitle": "통과 점수를 넘어야 다음 문제로, 틀리면 쌤이 막말로 구박해요"
+      "subtitle": "통과 점수를 넘어야 다음 문제로, 틀리면 쌤이 막말로 구박해요",
+      "app_name": "섹시한 막말영어쌤"
     },
     {
-      "title": "카메라홀 터치캡쳐",
+      "title": "앞카메라 구멍을 터치해 찍는 스크린샷 앱",
       "package": "com.threefingercapture",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/camerahole-touch-capture.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.threefingercapture.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.threefingercapture",
       "url": "https://play.google.com/store/apps/details?id=com.threefingercapture",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/camerahole-touch-capture.png",
@@ -134,12 +142,13 @@
       "package_name": "com.threefingercapture",
       "packageName": "com.threefingercapture",
       "hook": "앞카메라 구멍을 터치해 찍는 스크린샷 앱",
-      "subtitle": "카메라 구멍 자리를 눌렀다 떼면 지금 화면이 캡처돼요"
+      "subtitle": "카메라 구멍 자리를 눌렀다 떼면 지금 화면이 캡처돼요",
+      "app_name": "카메라홀 터치캡쳐"
     },
     {
-      "title": "가짜전화",
+      "title": "간혹 벗어나고 싶은 상황",
       "package": "com.smh.gajjacall",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/gajjacall.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.gajjacall.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.smh.gajjacall",
       "url": "https://play.google.com/store/apps/details?id=com.smh.gajjacall",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/gajjacall.png",
@@ -148,12 +157,13 @@
       "package_name": "com.smh.gajjacall",
       "packageName": "com.smh.gajjacall",
       "hook": "간혹 벗어나고 싶은 상황",
-      "subtitle": "가짜전화로 해결하세요"
+      "subtitle": "가짜전화로 해결하세요",
+      "app_name": "가짜전화"
     },
     {
-      "title": "오늘 뭐먹지",
+      "title": "오늘 뭐 먹지?",
       "package": "com.smh.todaymenu",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/todaymenu.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.todaymenu.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.smh.todaymenu",
       "url": "https://play.google.com/store/apps/details?id=com.smh.todaymenu",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/todaymenu.png",
@@ -162,12 +172,13 @@
       "package_name": "com.smh.todaymenu",
       "packageName": "com.smh.todaymenu",
       "hook": "오늘 뭐 먹지?",
-      "subtitle": "매일 삼시세끼 뭐 먹을지 걱정인 분들 집중!!"
+      "subtitle": "매일 삼시세끼 뭐 먹을지 걱정인 분들 집중!!",
+      "app_name": "오늘 뭐먹지"
     },
     {
-      "title": "증명사진 1분 완성",
+      "title": "집에서 만드는 증명사진 앱",
       "package": "com.smh.idphoto",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/idphoto.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.idphoto.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.smh.idphoto",
       "url": "https://play.google.com/store/apps/details?id=com.smh.idphoto",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/idphoto.png",
@@ -176,12 +187,13 @@
       "package_name": "com.smh.idphoto",
       "packageName": "com.smh.idphoto",
       "hook": "집에서 만드는 증명사진 앱",
-      "subtitle": "찍기만 하면 여권·주민등록증·면허증 사진이 1분 만에 완성돼요"
+      "subtitle": "찍기만 하면 여권·주민등록증·면허증 사진이 1분 만에 완성돼요",
+      "app_name": "증명사진 1분 완성"
     },
     {
-      "title": "가로보기",
+      "title": "내가 원하는 앱만 가로보기 쌉가능",
       "package": "com.smh.videolandscape",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/videolandscape.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.videolandscape.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.smh.videolandscape",
       "url": "https://play.google.com/store/apps/details?id=com.smh.videolandscape",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/videolandscape.png",
@@ -190,12 +202,13 @@
       "package_name": "com.smh.videolandscape",
       "packageName": "com.smh.videolandscape",
       "hook": "내가 원하는 앱만 가로보기 쌉가능",
-      "subtitle": "자동 회전을 켜지 않아도 고른 앱만 눕히면 가로로 돌아가요"
+      "subtitle": "자동 회전을 켜지 않아도 고른 앱만 눕히면 가로로 돌아가요",
+      "app_name": "가로보기"
     },
     {
-      "title": "좌측캡쳐",
+      "title": "화면 왼쪽 끝을 당겨 찍는 스크린샷 앱",
       "package": "com.smh.easycapture",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/easycapture.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.easycapture.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.smh.easycapture",
       "url": "https://play.google.com/store/apps/details?id=com.smh.easycapture",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/easycapture.png",
@@ -204,12 +217,13 @@
       "package_name": "com.smh.easycapture",
       "packageName": "com.smh.easycapture",
       "hook": "화면 왼쪽 끝을 당겨 찍는 스크린샷 앱",
-      "subtitle": "아래로 끌면 뒤로가기, 위로 끌면 플래시예요"
+      "subtitle": "아래로 끌면 뒤로가기, 위로 끌면 플래시예요",
+      "app_name": "좌측캡쳐"
     },
     {
-      "title": "스크린샷 타이머",
+      "title": "타이머로 찍는 스크린샷 앱",
       "package": "com.smh.timerscreenshot",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/timershot.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.timerscreenshot.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.smh.timerscreenshot",
       "url": "https://play.google.com/store/apps/details?id=com.smh.timerscreenshot",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/timershot.png",
@@ -218,12 +232,13 @@
       "package_name": "com.smh.timerscreenshot",
       "packageName": "com.smh.timerscreenshot",
       "hook": "타이머로 찍는 스크린샷 앱",
-      "subtitle": "빠른 설정 타일을 누르고 3·2·1이 지나면 확대 화면도 그대로 캡처돼요"
+      "subtitle": "빠른 설정 타일을 누르고 3·2·1이 지나면 확대 화면도 그대로 캡처돼요",
+      "app_name": "스크린샷 타이머"
     },
     {
-      "title": "액자 사진 만들기",
+      "title": "사진을 A4 여러 장에 나눠 인쇄하는 액자 앱",
       "package": "com.smh.a4frame.lite",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/a4frame.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.a4frame.lite.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.smh.a4frame.lite",
       "url": "https://play.google.com/store/apps/details?id=com.smh.a4frame.lite",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/a4frame.png",
@@ -232,12 +247,13 @@
       "package_name": "com.smh.a4frame.lite",
       "packageName": "com.smh.a4frame.lite",
       "hook": "사진을 A4 여러 장에 나눠 인쇄하는 액자 앱",
-      "subtitle": "가위 없이 번호대로 접어 붙이면 큰 액자 그림이 돼요"
+      "subtitle": "가위 없이 번호대로 접어 붙이면 큰 액자 그림이 돼요",
+      "app_name": "액자 사진 만들기"
     },
     {
-      "title": "SnapTrim",
+      "title": "SNS 캡쳐한 사진, 일괄로 깨끗하게 정리",
       "package": "com.dotgee.snaptrim",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/snaptrim.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.dotgee.snaptrim.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.dotgee.snaptrim",
       "url": "https://play.google.com/store/apps/details?id=com.dotgee.snaptrim",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/snaptrim.png",
@@ -246,12 +262,13 @@
       "package_name": "com.dotgee.snaptrim",
       "packageName": "com.dotgee.snaptrim",
       "hook": "SNS 캡쳐한 사진, 일괄로 깨끗하게 정리",
-      "subtitle": "SNS 캡처 위 하트·댓글·아이디·버튼을 지워 사진만 남겨요"
+      "subtitle": "SNS 캡처 위 하트·댓글·아이디·버튼을 지워 사진만 남겨요",
+      "app_name": "SnapTrim"
     },
     {
-      "title": "인터넷 속도 상시 알리미",
+      "title": "알림창에서 인터넷 속도를 보는 앱",
       "package": "com.smh.phonetempbar",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/phonetempbar.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.phonetempbar.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.smh.phonetempbar",
       "url": "https://play.google.com/store/apps/details?id=com.smh.phonetempbar",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/phonetempbar.png",
@@ -260,12 +277,13 @@
       "package_name": "com.smh.phonetempbar",
       "packageName": "com.smh.phonetempbar",
       "hook": "알림창에서 인터넷 속도를 보는 앱",
-      "subtitle": "1초마다 잰 인터넷 속도와 배터리 온도를 보여 줘요"
+      "subtitle": "1초마다 잰 인터넷 속도와 배터리 온도를 보여 줘요",
+      "app_name": "인터넷 속도 상시 알리미"
     },
     {
-      "title": "세계 지역 실시간캠",
+      "title": "세계 지역 실시간 라이브캠을 모아 보는 앱",
       "package": "com.smh.worldregioncam",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/kolivecam.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.smh.worldregioncam.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.smh.worldregioncam",
       "url": "https://play.google.com/store/apps/details?id=com.smh.worldregioncam",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/kolivecam.png",
@@ -274,12 +292,13 @@
       "package_name": "com.smh.worldregioncam",
       "packageName": "com.smh.worldregioncam",
       "hook": "세계 지역 실시간 라이브캠을 모아 보는 앱",
-      "subtitle": "지구본을 돌려 나라·도시·동네를 고르면 바로 재생돼요"
+      "subtitle": "지구본을 돌려 나라·도시·동네를 고르면 바로 재생돼요",
+      "app_name": "세계 지역 실시간캠"
     },
     {
-      "title": "newstyle 키보드",
+      "title": "익숙한 한글 15키 키보드 앱",
       "package": "com.newstyle.keyboard",
-      "image_url": "https://sejongfnc-code.github.io/dotgee/icons/newstyle.png",
+      "image_url": "https://sejongfnc-code.github.io/dotgee/promo/banners/com.newstyle.keyboard.png",
       "link_url": "https://play.google.com/store/apps/details?id=com.newstyle.keyboard",
       "url": "https://play.google.com/store/apps/details?id=com.newstyle.keyboard",
       "image": "https://sejongfnc-code.github.io/dotgee/icons/newstyle.png",
@@ -288,7 +307,8 @@
       "package_name": "com.newstyle.keyboard",
       "packageName": "com.newstyle.keyboard",
       "hook": "익숙한 한글 15키 키보드 앱",
-      "subtitle": "한손 모드·상용구·음성 입력을 쓸 수 있어요"
+      "subtitle": "한손 모드·상용구·음성 입력을 쓸 수 있어요",
+      "app_name": "newstyle 키보드"
     }
   ]
 }
