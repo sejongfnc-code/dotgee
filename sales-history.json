@@ -1,0 +1,109 @@
+{
+  "days": [
+    {
+      "date": "2026-12-08",
+      "updated": "2026-12-08 22:14 KST",
+      "liveApps": 19,
+      "revenue28d": 13860,
+      "revenueByApp": [
+        {
+          "name": "24올메모리",
+          "krw": 12870
+        },
+        {
+          "name": "가짜전화",
+          "krw": 990
+        }
+      ],
+      "acquisitions": [
+        {
+          "name": "24올메모리",
+          "total": 2
+        },
+        {
+          "name": "카메라홀 터치캡쳐",
+          "total": 1
+        },
+        {
+          "name": "스크린샷 타이머",
+          "total": 4
+        },
+        {
+          "name": "가짜전화",
+          "total": 16
+        },
+        {
+          "name": "세계 지역 실시간캠",
+          "total": 4
+        },
+        {
+          "name": "증명사진 1분 완성",
+          "total": 8
+        }
+      ],
+      "alerts": [
+        "newstyle 키보드(심각): 3월 8일까지 조치 — 앱이 삭제되지 않도록 정책 위반 수정하기"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "updated": "2026-12-09 22:27 KST",
+      "liveApps": 20,
+      "totalInstalls": 20,
+      "storeVisitors28d": 119,
+      "installClicks28d": 38,
+      "revenue28d": 13860,
+      "revenueByApp": [
+        {
+          "name": "24올메모리",
+          "krw": 12870
+        },
+        {
+          "name": "가짜전화",
+          "krw": 990
+        }
+      ],
+      "acquisitions": [
+        {
+          "name": "24올메모리",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "카메라홀 터치캡쳐",
+          "total": 1,
+          "change": 0
+        },
+        {
+          "name": "스크린샷 타이머",
+          "total": 7,
+          "change": 3
+        },
+        {
+          "name": "가짜전화",
+          "total": 18,
+          "change": 2
+        },
+        {
+          "name": "세계 지역 실시간캠",
+          "total": 5,
+          "change": 1
+        },
+        {
+          "name": "증명사진 1분 완성",
+          "total": 8,
+          "change": 0
+        },
+        {
+          "name": "가로보기",
+          "total": 1,
+          "change": 1
+        }
+      ],
+      "alerts": [
+        "바이크 블랙박스: 사용 중인 SDK 버전이 오래됨",
+        "앱 20개: 앱 업데이트가 게시되었습니다"
+      ]
+    }
+  ]
+}
