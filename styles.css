@@ -843,6 +843,27 @@ a.contact-card:focus-visible {
 }
 .hist-alerts li:first-child { border-top: 0; }
 .hist-alerts li::before { content: "•"; position: absolute; left: 0.1rem; color: var(--accent-hi); }
+/* 숨김 기록: 앱별 획득만 2열(반반)로, 글자 약간 작게 */
+.hist-acq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.9rem;
+}
+.hist-acq-grid .hist-row {
+  font-size: 13.5px;
+  gap: 0.4rem;
+  padding: 0.38rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.hist-acq-grid .hist-row:nth-child(-n+2) { border-top: 0; }
+.hist-acq-grid .hist-name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+}
+.hist-acq-grid .hist-change { margin-left: 0.3rem; font-size: 12px; }
 .hist-updated { margin-top: 0.8rem; }
 .hist-empty { margin: 1rem 0; text-align: center; color: var(--hero-muted); }
 .hist-hint { margin: 0.8rem 0 0; text-align: center; font-size: 0.82rem; color: var(--hero-muted); word-break: keep-all; }

@@ -16,6 +16,7 @@ import argparse, csv, datetime as dt, io, json, os, re, sys, urllib.parse, zipfi
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATS = os.path.join(ROOT, "stats.json")
+HISTORY = os.path.join(ROOT, "sales-history.json")
 APPS = os.path.join(ROOT, "scripts", "play_apps.json")
 KST = dt.timezone(dt.timedelta(hours=9))
 REVENUE_COL = os.environ.get("PLAY_REVENUE_COLUMN", "charged amount")  # 또는 "item price"
@@ -109,7 +110,9 @@ def main():
     a = ap.parse_args()
 
     stats = json.load(open(STATS, encoding="utf-8"))
-    apps = {k: v for k, v in json.load(open(APPS, encoding="utf-8")).items() if not k.startswith("_")}
+    apps_raw = json.load(open(APPS, encoding="utf-8"))
+    hidden = set(apps_raw.get("_released_false") or [])   # 스토어 출시 목록에 없는 패키지
+    apps = {k: v for k, v in apps_raw.items() if not k.startswith("_") and isinstance(v, str)}
     launch = dt.date.fromisoformat(stats.get("launchDate") or "2026-12-04")
     today = dt.date.fromisoformat(a.today) if a.today else dt.datetime.now(KST).date()
 
@@ -181,7 +184,7 @@ def main():
     v28, c28 = tot(vis, w0), tot(acq, w0)
     vL, cL = tot(vis, L), tot(acq, L)
 
-    new = dict(stats)
+    new = json.loads(json.dumps(stats))   # 깊은 복사: 앱별 항목을 고쳐도 원본과 비교 가능
     old = lambda k: int(stats.get(k) or 0)
     new["storeVisitors28d"], new["installClicks28d"] = v28, c28
     new["visitorsSinceLaunch"] = max(old("visitorsSinceLaunch"), vL)   # 누적은 절대 줄지 않게
@@ -194,30 +197,108 @@ def main():
     new["dataThrough"] = through.isoformat()  # 보고서가 며칠 늦으므로 '이 날짜까지' 표시용
     new["updated"] = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
 
-    # 앱별 (기존 구조 유지, 있는 항목만 갱신)
-    byname = {x["name"]: x for x in new.get("perApp", [])}
+    # 앱별: 스토어 보고서(또는 매핑 파일)에 있는 모든 패키지를 perApp 에 넣음.
+    # 매핑이 없으면 패키지명을 이름으로 넣어서, 새 앱도 홈피 '앱별 획득'에 자동으로 나오게 함.
+    per_app = list(new.get("perApp", []))
+    # 예전에 패키지명으로 들어간 앱에 나중에 이름을 매핑하면 그 이름으로 바꿈(값 유지)
+    for x in per_app:
+        if x.get("name") in apps and apps[x["name"]] != x["name"]:
+            x["name"] = apps[x["name"]]
+    byname = {x["name"]: x for x in per_app}
     unm = []
-    for p in sorted(set(vis) | set(inst_total) | set(inst_daily)):
-        nm = apps.get(p)
-        if not nm or nm not in byname:
-            if sum(vis.get(p, {}).values()) or sum(acq.get(p, {}).values()): unm.append(p)
-            continue
-        e = byname[nm]
-        e["visitors28d"] = int(round(sum(v for d, v in vis.get(p, {}).items() if d >= w0)))
-        e["installClicks28d"] = int(round(sum(v for d, v in acq.get(p, {}).items() if d >= w0)))
+    report_pkgs = sorted((set(pk) | set(vis) | set(inst_total) | set(inst_daily) | set(apps)) - hidden)
+    for p in report_pkgs:
+        nm = apps.get(p) or p
+        if not apps.get(p) and nm not in byname: unm.append(p)
+        e = byname.get(nm)
+        if e is None:
+            e = {"name": nm, "visitors28d": 0, "installClicks28d": 0}
+            per_app.append(e); byname[nm] = e
+        if p in vis or p in acq:
+            e["visitors28d"] = int(round(sum(v for d, v in vis.get(p, {}).items() if d >= w0)))
+            e["installClicks28d"] = int(round(sum(v for d, v in acq.get(p, {}).items() if d >= w0)))
         if p in inst_total: e["installs"] = max(int(e.get("installs") or 0), int(max(inst_total[p].items())[1]))
+    new["perApp"] = per_app
     # 필드 순서 유지하며 저장
     print("방문 28일 %s -> %s | 클릭 28일 %s -> %s | 누적 방문 %s 클릭 %s 매출 %s | 보고서 기준일 %s"
           % (stats.get("storeVisitors28d"), v28, stats.get("installClicks28d"), c28, new["visitorsSinceLaunch"], new["clicksSinceLaunch"], new.get("revenueSinceLaunch"), through))
-    if unm: print("경고: 앱 이름 매핑이 없는 패키지(합계에는 포함):", ", ".join(unm), "-> scripts/play_apps.json 에 추가하세요")
+    if unm: print("참고: 이름 매핑이 없어 패키지명으로 넣은 앱:", ", ".join(unm), "-> 보기 좋은 이름은 scripts/play_apps.json 에 추가")
     if other_cur: print("참고: KRW 외 통화 매출은 합산 제외:", ", ".join(sorted(other_cur)))
 
     same = {k: v for k, v in new.items() if k != "updated"} == {k: v for k, v in stats.items() if k != "updated"}
-    if same: print("숫자 변화 없음 -> 파일을 쓰지 않음"); return 0
-    if a.dry_run: print("dry-run: 쓰지 않음"); return 0
-    with open(STATS, "w", encoding="utf-8") as f:
-        json.dump(new, f, ensure_ascii=False, indent=2); f.write("\n")
-    print("stats.json 갱신됨"); return 0
+    if a.dry_run:
+        print("dry-run: stats.json 쓰지 않음" + ("" if not same else " (숫자 변화 없음)"))
+    elif same:
+        print("숫자 변화 없음 -> stats.json 을 쓰지 않음")
+    else:
+        with open(STATS, "w", encoding="utf-8") as f:
+            json.dump(new, f, ensure_ascii=False, indent=2); f.write("\n")
+        print("stats.json 갱신됨")
+
+    # ---------- sales-history.json 하루 기록 ----------
+    hist_changed = update_history(new, apps, hidden, report_pkgs, acq, L, today, a.dry_run)
+    return 0
+
+# ---------- 날짜별 기록 (sales-history.json) ----------
+def update_history(stats_new, apps, hidden, pkgs, acq, L, today, dry_run):
+    """오늘(KST) 날짜 기록을 sales-history.json 에 덧붙이거나 같은 날짜가 있으면 갱신.
+    acquisitions = 스토어 실적 보고서의 앱별 '획득'(출시일 이후 누적). change = 이전 날짜 기록 대비 증감."""
+    try:
+        hist = json.load(open(HISTORY, encoding="utf-8"))
+    except FileNotFoundError:
+        hist = {"days": []}
+    days = [d for d in hist.get("days", []) if isinstance(d, dict) and d.get("date")]
+    D = today.isoformat()
+    cur = next((d for d in days if d["date"] == D), None)
+    prev_days = sorted([d for d in days if d["date"] < D], key=lambda d: d["date"])
+    prev = prev_days[-1] if prev_days else None
+    prev_acq = {}
+    for r in (prev or {}).get("acquisitions", []):
+        if isinstance(r, dict) and r.get("name"):
+            nm = apps.get(r["name"], r["name"])   # 패키지명으로 기록된 앱도 매핑된 이름으로
+            prev_acq[nm] = prev_acq.get(nm, 0) + int(r.get("total") or 0)
+
+    rows = {}
+    for p in pkgs:
+        nm = apps.get(p) or p
+        tot = int(round(sum(v for d, v in acq.get(p, {}).items() if L <= d <= D)))
+        rows[nm] = rows.get(nm, 0) + tot
+    # 이전 기록에만 있는 앱도 빠지지 않게 (출시 목록에서 뺀 앱은 제외)
+    hidden_names = {apps.get(p, p) for p in hidden}
+    for nm in prev_acq:
+        if nm not in hidden_names: rows.setdefault(nm, 0)
+    acq_list = [{"name": nm, "total": t, "change": t - prev_acq.get(nm, 0)} for nm, t in rows.items()]
+    acq_list.sort(key=lambda r: (-r["total"], r["name"]))
+
+    entry = dict(cur) if cur else {}
+    entry["date"] = D
+    entry["updated"] = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    for k in ("liveApps", "totalInstalls", "storeVisitors28d", "installClicks28d",
+              "visitorsSinceLaunch", "clicksSinceLaunch", "revenueSinceLaunch"):
+        if k in stats_new: entry[k] = stats_new[k]
+    if "revenueSinceLaunch" in stats_new: entry.setdefault("revenue28d", stats_new["revenueSinceLaunch"])
+    entry["acquisitions"] = acq_list
+    # 키 순서: date, updated 먼저
+    order = ["date", "updated"]
+    entry = {**{k: entry[k] for k in order}, **{k: v for k, v in entry.items() if k not in order}}
+
+    if cur is not None:
+        strip = lambda d: {k: v for k, v in d.items() if k != "updated"}
+        if strip(cur) == strip(entry):
+            print("sales-history.json: %s 기록 변화 없음" % D); return False
+        days[days.index(cur)] = entry
+        msg = "갱신"
+    else:
+        days.append(entry); msg = "추가"
+    days.sort(key=lambda d: d["date"])
+    hist["days"] = days
+    if dry_run:
+        print("dry-run: sales-history.json %s 기록 %s 예정 (앱 %d개)" % (D, msg, len(acq_list))); return False
+    with open(HISTORY, "w", encoding="utf-8") as f:
+        json.dump(hist, f, ensure_ascii=False, indent=2); f.write("\n")
+    print("sales-history.json %s 기록 %s (앱 %d개)" % (D, msg, len(acq_list)))
+    return True
+
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -151,6 +151,33 @@
     return b;
   }
 
+  /* 앱별 획득: 출시된 앱 전부를 보여 줌.
+     앱 목록 = stats.json perApp 이름 ∪ 그날 기록 acquisitions 이름 ∪ scripts/play_apps.json 이름 (하드코딩 없음).
+     그날 기록에 값이 없는 앱은 0회(±0). 정렬: 획득 많은 순, 같으면 이름순. */
+  var appCatalog = [];
+  function addNames(list) {
+    list.forEach(function (n) {
+      if (typeof n === "string" && n.trim() && appCatalog.indexOf(n.trim()) < 0) appCatalog.push(n.trim());
+    });
+  }
+  function acquisitionsForDay(day) {
+    var have = {};
+    (Array.isArray(day.acquisitions) ? day.acquisitions : []).forEach(function (r) {
+      if (r && typeof r.name === "string" && r.name.trim() && isNum(r.total)) have[r.name.trim()] = r;
+    });
+    var names = appCatalog.slice();
+    Object.keys(have).forEach(function (n) { if (names.indexOf(n) < 0) names.push(n); });
+    var rows = names.map(function (n) {
+      var r = have[n];
+      return { name: n, total: r ? r.total : 0, change: (r && isNum(r.change)) ? r.change : 0 };
+    });
+    rows.sort(function (a, b) {
+      if (b.total !== a.total) return b.total - a.total;
+      return a.name.localeCompare(b.name, "ko");
+    });
+    return rows;
+  }
+
   function buildCard(day) {
     var card = el("div", "hist-card");
     var any = false;
@@ -178,19 +205,20 @@
       any = true;
     }
 
-    var acq = Array.isArray(day.acquisitions) ? day.acquisitions.filter(function (r) { return r && r.name && isNum(r.total); }) : [];
-    if (acq.length) {
-      var ab = listBlock("앱별 획득 (최근 28일)");
-      var ul2 = el("ul", "hist-list");
-      acq.forEach(function (r) {
+    var acqRows = acquisitionsForDay(day);
+    if (acqRows.length) {
+      var ab = listBlock("앱별 획득 (" + sinceLaunchText(day.date) + ")");
+      var ul2 = el("ul", "hist-list hist-acq-grid");
+      acqRows.forEach(function (r) {
         var li = el("li", "hist-row");
-        li.appendChild(el("span", "hist-name", r.name));
+        var nm = el("span", "hist-name", r.name);
+        nm.title = r.name;
+        li.appendChild(nm);
         var v = el("span", "hist-val", fmt(r.total) + "회");
-        if (isNum(r.change)) {
-          var cls = r.change > 0 ? " hist-up" : (r.change < 0 ? " hist-down" : " hist-flat");
-          var txt = r.change > 0 ? ("+" + fmt(r.change)) : (r.change < 0 ? ("−" + fmt(-r.change)) : "±0");
-          v.appendChild(el("span", "hist-change" + cls, txt));
-        }
+        var ch = isNum(r.change) ? r.change : 0;
+        var cls = ch > 0 ? " hist-up" : (ch < 0 ? " hist-down" : " hist-flat");
+        var txt = ch > 0 ? ("+" + fmt(ch)) : (ch < 0 ? ("−" + fmt(-ch)) : "±0");
+        v.appendChild(el("span", "hist-change" + cls, txt));
         li.appendChild(v);
         ul2.appendChild(li);
       });
@@ -380,18 +408,26 @@
     dateBtn.disabled = true;
   }
 
-  fetch("sales-history.json?t=" + Date.now(), { cache: "no-store" })
-    .then(function (r) {
-      if (!r.ok) throw new Error("http " + r.status);
-      return r.json();
-    })
-    .then(function (data) {
+  function getJson(url) {
+    return fetch(url + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .catch(function () { return null; });
+  }
+  Promise.all([
+    getJson("sales-history.json"),
+    getJson("stats.json"),
+    getJson("scripts/play_apps.json")
+  ]).then(function (res) {
+      var data = res[0], stats = res[1], map = res[2];
+      if (!data) { fail("판매 기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."); return; }
+      if (stats && Array.isArray(stats.perApp)) addNames(stats.perApp.map(function (x) { return x && x.name; }));
+      if (map && typeof map === "object") var hidden = Array.isArray(map._released_false) ? map._released_false : [];
+      addNames(Object.keys(map).filter(function (k) { return k.charAt(0) !== "_" && hidden.indexOf(k) < 0; }).map(function (k) { return map[k]; }));
       var list = data && Array.isArray(data.days) ? data.days : [];
       days = list.filter(function (d) { return d && parseDate(d.date); })
         .sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
       if (!days.length) { fail("아직 쌓인 기록이 없어요."); return; }
       if (days.length < 2) hint.hidden = true;
       show(days.length - 1, 0);
-    })
-    .catch(function () { fail("판매 기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."); });
+    });
 })();

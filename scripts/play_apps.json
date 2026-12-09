@@ -1,5 +1,5 @@
 {
-  "_설명": "패키지명 -> stats.json perApp 의 name. 모르는 패키지는 합계에는 들어가지만 앱별 칸은 갱신되지 않고 로그에 경고가 나옵니다. 새 앱이 생기면 한 줄 추가하세요.",
+  "_설명": "패키지명 -> stats.json perApp 의 name (홈피 앱 카드 이름 기준). 여기 없는 패키지가 스토어 보고서에 나오면 패키지명 그대로 stats.json perApp 과 sales-history.json 앱별 획득에 자동으로 추가됩니다. 보기 좋은 이름으로 바꾸려면 여기에 한 줄 추가하고 stats.json 의 패키지명을 그 이름으로 바꾸세요. com.smh.silverhome 은 스토어 출시 20개에 없어서 앱별 획득 목록에는 표시하지 않습니다(released:false).",
   "com.dotgee.alwaysmemory": "24올메모리",
   "com.threefingercapture": "카메라홀 터치캡쳐",
   "com.smh.timerscreenshot": "스크린샷 타이머",
@@ -14,5 +14,14 @@
   "com.smh.gongphonetalk": "공폰톡",
   "com.smh.easycapture": "좌측캡쳐",
   "com.smh.a4frame.lite": "액자 사진 만들기",
-  "com.dotgee.familysos": "가족SOS"
+  "com.dotgee.familysos": "가족SOS",
+  "com.smh.bikedualcam": "바이크 블랙박스",
+  "com.smh.madenglish": "섹시한 막말영어쌤",
+  "com.dotgee.snaptrim": "SnapTrim",
+  "com.smh.phonetempbar": "인터넷 속도 상시 알리미",
+  "com.newstyle.keyboard": "newstyle 키보드",
+  "com.gongpon.cctv": "공폰CCTV",
+  "_released_false": [
+    "com.smh.silverhome"
+  ]
 }

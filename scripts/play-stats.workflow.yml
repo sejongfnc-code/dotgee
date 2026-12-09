@@ -49,7 +49,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: pip install --quiet google-auth requests
 
-      - name: stats.json 갱신
+      - name: stats.json · sales-history.json 갱신
         if: steps.gate.outputs.run == 'true'
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
@@ -62,13 +62,13 @@ jobs:
         id: push
         if: steps.gate.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
         run: |
-          if git diff --quiet -- stats.json; then
+          if git diff --quiet -- stats.json sales-history.json; then
             echo "변경 없음"; exit 0
           fi
           git config user.name "dotgee-stats-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add stats.json
-          git commit -m "stats.json 자동 갱신 (Play 일괄 보고서 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST)"
+          git add stats.json sales-history.json
+          git commit -m "stats.json · sales-history.json 자동 갱신 (Play 일괄 보고서 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST)"
           for i in 1 2 3; do
             git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && echo "pushed=true" >> "$GITHUB_OUTPUT" && exit 0
             sleep 5
