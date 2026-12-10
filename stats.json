@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-10 18:22 KST",
-  "liveApps": 20,
+  "updated": "2026-12-10 19:21 KST",
+  "liveApps": 21,
   "totalInstalls": 20,
   "storeVisitors28d": 157,
   "installClicks28d": 43,
@@ -111,6 +111,11 @@
     },
     {
       "name": "newstyle 키보드",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "식물 물주기 알리미",
       "visitors28d": 0,
       "installClicks28d": 0
     }
