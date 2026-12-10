@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-09 21:39 KST",
+  "updated": "2026-12-10 18:22 KST",
   "liveApps": 20,
   "totalInstalls": 20,
-  "storeVisitors28d": 119,
-  "installClicks28d": 38,
+  "storeVisitors28d": 157,
+  "installClicks28d": 43,
   "launchDate": "2026-12-04",
-  "visitorsSinceLaunch": 119,
-  "clicksSinceLaunch": 38,
+  "visitorsSinceLaunch": 157,
+  "clicksSinceLaunch": 43,
   "revenueSinceLaunch": 13860,
   "perApp": [
     {
@@ -17,7 +17,7 @@
     {
       "name": "증명사진 1분 완성",
       "installs": 6,
-      "visitors28d": 19,
+      "visitors28d": 25,
       "installClicks28d": 10
     },
     {
@@ -38,12 +38,12 @@
     },
     {
       "name": "바이크 블랙박스",
-      "visitors28d": 0,
+      "visitors28d": 1,
       "installClicks28d": 0
     },
     {
       "name": "오프라인번역기",
-      "visitors28d": 5,
+      "visitors28d": 7,
       "installClicks28d": 0
     },
     {
@@ -54,7 +54,7 @@
     {
       "name": "24올메모리",
       "installs": 2,
-      "visitors28d": 11,
+      "visitors28d": 13,
       "installClicks28d": 2
     },
     {
@@ -65,13 +65,13 @@
     {
       "name": "카메라홀 터치캡쳐",
       "installs": 1,
-      "visitors28d": 2,
+      "visitors28d": 4,
       "installClicks28d": 2
     },
     {
       "name": "스크린샷 타이머",
-      "visitors28d": 14,
-      "installClicks28d": 5
+      "visitors28d": 25,
+      "installClicks28d": 8
     },
     {
       "name": "액자 사진 만들기",
@@ -85,7 +85,7 @@
     },
     {
       "name": "공폰톡",
-      "visitors28d": 5,
+      "visitors28d": 6,
       "installClicks28d": 0
     },
     {
@@ -96,18 +96,18 @@
     {
       "name": "가짜전화",
       "installs": 7,
-      "visitors28d": 49,
-      "installClicks28d": 15
+      "visitors28d": 59,
+      "installClicks28d": 16
     },
     {
       "name": "오늘 뭐먹지",
-      "visitors28d": 0,
+      "visitors28d": 2,
       "installClicks28d": 0
     },
     {
       "name": "가로보기",
-      "visitors28d": 0,
-      "installClicks28d": 0
+      "visitors28d": 1,
+      "installClicks28d": 1
     },
     {
       "name": "newstyle 키보드",
