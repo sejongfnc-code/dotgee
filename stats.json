@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-10 19:21 KST",
-  "liveApps": 21,
+  "updated": "2026-12-11 02:19 KST",
+  "liveApps": 22,
   "totalInstalls": 20,
   "storeVisitors28d": 157,
   "installClicks28d": 43,
@@ -116,6 +116,11 @@
     },
     {
       "name": "식물 물주기 알리미",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "사진 한 장 일기",
       "visitors28d": 0,
       "installClicks28d": 0
     }
