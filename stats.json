@@ -1,28 +1,28 @@
 {
-  "updated": "2026-12-11 17:16 KST",
+  "updated": "2026-12-12 22:10 KST",
   "liveApps": 22,
   "totalInstalls": 20,
-  "storeVisitors28d": 195,
-  "installClicks28d": 51,
+  "storeVisitors28d": 234,
+  "installClicks28d": 58,
   "launchDate": "2026-12-04",
-  "visitorsSinceLaunch": 195,
-  "clicksSinceLaunch": 51,
+  "visitorsSinceLaunch": 234,
+  "clicksSinceLaunch": 58,
   "revenueSinceLaunch": 13860,
   "perApp": [
     {
       "name": "SnapTrim",
-      "visitors28d": 0,
+      "visitors28d": 1,
       "installClicks28d": 0
     },
     {
       "name": "증명사진 1분 완성",
       "installs": 6,
-      "visitors28d": 30,
-      "installClicks28d": 13
+      "visitors28d": 31,
+      "installClicks28d": 14
     },
     {
       "name": "섹시한 막말영어쌤",
-      "visitors28d": 4,
+      "visitors28d": 7,
       "installClicks28d": 0
     },
     {
@@ -33,29 +33,29 @@
     {
       "name": "세계 지역 실시간캠",
       "installs": 4,
-      "visitors28d": 5,
+      "visitors28d": 6,
       "installClicks28d": 3
     },
     {
       "name": "바이크 블랙박스",
-      "visitors28d": 2,
+      "visitors28d": 4,
       "installClicks28d": 0
     },
     {
       "name": "오프라인번역기",
-      "visitors28d": 8,
+      "visitors28d": 9,
       "installClicks28d": 0
     },
     {
       "name": "공폰CCTV",
-      "visitors28d": 3,
+      "visitors28d": 4,
       "installClicks28d": 0
     },
     {
       "name": "24올메모리",
       "installs": 2,
-      "visitors28d": 13,
-      "installClicks28d": 2
+      "visitors28d": 18,
+      "installClicks28d": 3
     },
     {
       "name": "좌측캡쳐",
@@ -65,7 +65,7 @@
     {
       "name": "카메라홀 터치캡쳐",
       "installs": 1,
-      "visitors28d": 5,
+      "visitors28d": 9,
       "installClicks28d": 3
     },
     {
@@ -75,18 +75,18 @@
     },
     {
       "name": "액자 사진 만들기",
-      "visitors28d": 2,
+      "visitors28d": 3,
       "installClicks28d": 0
     },
     {
       "name": "가족SOS",
-      "visitors28d": 1,
+      "visitors28d": 2,
       "installClicks28d": 0
     },
     {
       "name": "공폰톡",
-      "visitors28d": 6,
-      "installClicks28d": 0
+      "visitors28d": 10,
+      "installClicks28d": 1
     },
     {
       "name": "영선맞고",
@@ -96,12 +96,12 @@
     {
       "name": "가짜전화",
       "installs": 7,
-      "visitors28d": 75,
-      "installClicks28d": 20
+      "visitors28d": 87,
+      "installClicks28d": 24
     },
     {
       "name": "오늘 뭐먹지",
-      "visitors28d": 3,
+      "visitors28d": 4,
       "installClicks28d": 0
     },
     {
@@ -111,7 +111,7 @@
     },
     {
       "name": "newstyle 키보드",
-      "visitors28d": 0,
+      "visitors28d": 1,
       "installClicks28d": 0
     },
     {
