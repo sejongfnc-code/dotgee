@@ -169,8 +169,8 @@
       ]
     },
     {
-      "date": "2026-12-12",
-      "updated": "2026-12-12 02:41 KST",
+      "date": "2026-12-11",
+      "updated": "2026-12-11 17:16 KST",
       "liveApps": 22,
       "totalInstalls": 20,
       "storeVisitors28d": 195,
@@ -196,6 +196,62 @@
           "name": "증명사진 1분 완성",
           "total": 13,
           "change": 2
+        },
+        {
+          "name": "스크린샷 타이머",
+          "total": 7,
+          "change": 0
+        },
+        {
+          "name": "세계 지역 실시간캠",
+          "total": 5,
+          "change": 0
+        },
+        {
+          "name": "24올메모리",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "카메라홀 터치캡쳐",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "가로보기",
+          "total": 1,
+          "change": 0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "updated": "2026-12-12 02:41 KST",
+      "liveApps": 22,
+      "totalInstalls": 20,
+      "storeVisitors28d": 195,
+      "installClicks28d": 51,
+      "revenue28d": 13860,
+      "revenueByApp": [
+        {
+          "name": "24올메모리",
+          "krw": 12870
+        },
+        {
+          "name": "가짜전화",
+          "krw": 990
+        }
+      ],
+      "acquisitions": [
+        {
+          "name": "가짜전화",
+          "total": 26,
+          "change": 0
+        },
+        {
+          "name": "증명사진 1분 완성",
+          "total": 13,
+          "change": 0
         },
         {
           "name": "스크린샷 타이머",
