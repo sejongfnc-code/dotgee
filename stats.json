@@ -55,7 +55,8 @@
       "name": "24올메모리",
       "installs": 2,
       "visitors28d": 20,
-      "installClicks28d": 3
+      "installClicks28d": 3,
+      "purchases": 5
     },
     {
       "name": "좌측캡쳐",
@@ -97,7 +98,8 @@
       "name": "가짜전화",
       "installs": 7,
       "visitors28d": 103,
-      "installClicks28d": 29
+      "installClicks28d": 29,
+      "purchases": 1
     },
     {
       "name": "오늘 뭐먹지",

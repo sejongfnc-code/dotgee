@@ -63,6 +63,11 @@
   }
   function isNum(v) { return typeof v === "number" && isFinite(v); }
   function fmt(n) { return Math.round(n).toLocaleString("ko-KR"); }
+  // 비율: 정수면 소수점 없이, 아니면 소수 한 자리
+  function pct(x) {
+    var v = Math.round(x * 1000) / 10;
+    return (v === Math.round(v) ? String(Math.round(v)) : v.toFixed(1)) + "%";
+  }
   // "출시 N일째": 첫 앱 출시일(2026-12-04)을 1일째로, 그날 기록의 날짜(YYYY-MM-DD) 기준 (날짜 - 출시일) + 1. 끝없이 늘어남(천 단위 콤마).
   var LAUNCH_DATE = "2026-12-04";
   function launchDayNumber(ymd) {
@@ -155,6 +160,7 @@
      앱 목록 = stats.json perApp 이름 ∪ 그날 기록 acquisitions 이름 ∪ scripts/play_apps.json 이름 (하드코딩 없음).
      그날 기록에 값이 없는 앱은 0회(±0). 정렬: 획득 많은 순, 같으면 이름순. */
   var appCatalog = [];
+  var perAppStats = {}; // stats.json perApp 이름 -> {visitors28d, installClicks28d, purchases}
   function addNames(list) {
     list.forEach(function (n) {
       if (typeof n === "string" && n.trim() && appCatalog.indexOf(n.trim()) < 0) appCatalog.push(n.trim());
@@ -208,17 +214,31 @@
     var acqRows = acquisitionsForDay(day);
     if (acqRows.length) {
       var ab = listBlock("앱별 획득 (" + sinceLaunchText(day.date) + ")");
+      ab.appendChild(el("p", "hist-acq-legend", "클릭률 = 스토어 방문 중 설치 버튼 누른 비율 · 구입전환율 = 설치(획득) 중 구매 비율"));
       var ul2 = el("ul", "hist-list hist-acq-grid");
       acqRows.forEach(function (r) {
         var li = el("li", "hist-row");
         var nm = el("span", "hist-name", r.name);
         nm.title = r.name;
         li.appendChild(nm);
-        var v = el("span", "hist-val", fmt(r.total) + "회");
+        var v = el("span", "hist-val");
+        var acq = el("span", "hist-acq", fmt(r.total) + "회");
         var ch = isNum(r.change) ? r.change : 0;
         var cls = ch > 0 ? " hist-up" : (ch < 0 ? " hist-down" : " hist-flat");
         var txt = ch > 0 ? ("+" + fmt(ch)) : (ch < 0 ? ("−" + fmt(-ch)) : "±0");
-        v.appendChild(el("span", "hist-change" + cls, txt));
+        acq.appendChild(el("span", "hist-change" + cls, txt));
+        v.appendChild(acq);
+        var st = perAppStats[r.name] || {};
+        // 클릭률 = 설치 클릭 ÷ 스토어 방문 (방문 0 또는 없음 → '-')
+        var ctr = "-";
+        if (isNum(st.visitors28d) && st.visitors28d > 0 && isNum(st.installClicks28d)) ctr = pct(st.installClicks28d / st.visitors28d);
+        // 구입전환율 = 구매 건수 ÷ 획득 (purchases 없음 → '-')
+        var conv = "-";
+        if (isNum(st.purchases)) conv = r.total > 0 ? pct(st.purchases / r.total) : (st.purchases === 0 ? "0%" : "-");
+        v.appendChild(el("span", "hist-sep", "·"));
+        v.appendChild(el("span", "hist-rate", "클릭률 " + ctr));
+        v.appendChild(el("span", "hist-sep", "·"));
+        v.appendChild(el("span", "hist-rate", "구입 " + conv));
         li.appendChild(v);
         ul2.appendChild(li);
       });
@@ -420,7 +440,10 @@
   ]).then(function (res) {
       var data = res[0], stats = res[1], map = res[2];
       if (!data) { fail("판매 기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."); return; }
-      if (stats && Array.isArray(stats.perApp)) addNames(stats.perApp.map(function (x) { return x && x.name; }));
+      if (stats && Array.isArray(stats.perApp)) {
+        addNames(stats.perApp.map(function (x) { return x && x.name; }));
+        stats.perApp.forEach(function (x) { if (x && typeof x.name === "string") perAppStats[x.name.trim()] = x; });
+      }
       if (map && typeof map === "object") var hidden = Array.isArray(map._released_false) ? map._released_false : [];
       addNames(Object.keys(map).filter(function (k) { return k.charAt(0) !== "_" && hidden.indexOf(k) < 0; }).map(function (k) { return map[k]; }));
       var list = data && Array.isArray(data.days) ? data.days : [];
