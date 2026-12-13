@@ -232,9 +232,9 @@
         // 클릭률 = 설치 클릭 ÷ 스토어 방문 (방문 0 또는 없음 → '-')
         var ctr = "-";
         if (isNum(st.visitors28d) && st.visitors28d > 0 && isNum(st.installClicks28d)) ctr = pct(st.installClicks28d / st.visitors28d);
-        // 구입전환율 = 구매 건수 ÷ 획득 (purchases 없음 → '-')
+        // 구입전환율 = 구매 건수 ÷ 획득 (purchases 없음, 또는 구매 > 획득(100% 초과) → '-')
         var conv = "-";
-        if (isNum(st.purchases)) conv = r.total > 0 ? pct(st.purchases / r.total) : (st.purchases === 0 ? "0%" : "-");
+        if (isNum(st.purchases) && st.purchases <= r.total) conv = r.total > 0 ? pct(st.purchases / r.total) : "0%";
         v.appendChild(el("span", "hist-sep", "·"));
         v.appendChild(el("span", "hist-rate", "클릭률 " + ctr));
         v.appendChild(el("span", "hist-sep", "·"));
