@@ -286,7 +286,7 @@
     },
     {
       "date": "2026-12-13",
-      "updated": "2026-12-13 03:10 KST",
+      "updated": "2026-12-13 14:30 KST",
       "liveApps": 22,
       "totalInstalls": 20,
       "storeVisitors28d": 234,
@@ -305,13 +305,18 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 30,
-          "change": 4
+          "total": 33,
+          "change": 3
         },
         {
           "name": "증명사진 1분 완성",
-          "total": 13,
-          "change": 0
+          "total": 15,
+          "change": 2
+        },
+        {
+          "name": "카메라홀 터치캡쳐",
+          "total": 3,
+          "change": 1
         },
         {
           "name": "스크린샷 타이머",
@@ -329,15 +334,13 @@
           "change": 0
         },
         {
-          "name": "카메라홀 터치캡쳐",
-          "total": 2,
-          "change": 0
-        },
-        {
           "name": "가로보기",
           "total": 1,
           "change": 0
         }
+      ],
+      "alerts": [
+        "뉴스타일로 키보드: 앱의 최근 정책 위반이 해결됨"
       ]
     }
   ]
