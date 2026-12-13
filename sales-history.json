@@ -342,6 +342,62 @@
       "alerts": [
         "뉴스타일로 키보드: 앱의 최근 정책 위반이 해결됨"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "updated": "2026-12-14 02:32 KST",
+      "liveApps": 22,
+      "totalInstalls": 20,
+      "storeVisitors28d": 265,
+      "installClicks28d": 65,
+      "revenue28d": 13860,
+      "revenueByApp": [
+        {
+          "name": "24올메모리",
+          "krw": 12870
+        },
+        {
+          "name": "가짜전화",
+          "krw": 990
+        }
+      ],
+      "acquisitions": [
+        {
+          "name": "가짜전화",
+          "total": 33,
+          "change": 0
+        },
+        {
+          "name": "증명사진 1분 완성",
+          "total": 15,
+          "change": 0
+        },
+        {
+          "name": "스크린샷 타이머",
+          "total": 7,
+          "change": 0
+        },
+        {
+          "name": "세계 지역 실시간캠",
+          "total": 5,
+          "change": 0
+        },
+        {
+          "name": "카메라홀 터치캡쳐",
+          "total": 3,
+          "change": 0
+        },
+        {
+          "name": "24올메모리",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "가로보기",
+          "total": 1,
+          "change": 0
+        }
+      ]
     }
   ]
 }
