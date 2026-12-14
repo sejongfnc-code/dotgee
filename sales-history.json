@@ -32,6 +32,13 @@
           "total": 1,
           "change": 1
         }
+      ],
+      "revenueSinceLaunch": 12870,
+      "revenueByApp": [
+        {
+          "name": "24올메모리",
+          "krw": 12870
+        }
       ]
     },
     {
