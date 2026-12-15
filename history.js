@@ -447,7 +447,12 @@
       if (map && typeof map === "object") var hidden = Array.isArray(map._released_false) ? map._released_false : [];
       addNames(Object.keys(map).filter(function (k) { return k.charAt(0) !== "_" && hidden.indexOf(k) < 0; }).map(function (k) { return map[k]; }));
       var list = data && Array.isArray(data.days) ? data.days : [];
-      days = list.filter(function (d) { return d && parseDate(d.date); })
+      // 대표님 지시(261215 09:32): 날짜별 기록은 매일 날짜를 보여 주지 않고,
+      // 구글 플레이 콘솔 데이터가 새로 반영된 날(구글 집계 기준)만 달력과 넘기기 목록에 둔다.
+      days = list.filter(function (d) {
+          if (!d || !parseDate(d.date)) return false;
+          return typeof d.updated === "string" && d.updated.indexOf("구글 집계") >= 0;
+        })
         .sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
       if (!days.length) { fail("아직 쌓인 기록이 없어요."); return; }
       if (days.length < 2) hint.hidden = true;
