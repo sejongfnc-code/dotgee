@@ -223,7 +223,7 @@
     },
     {
       "date": "2026-12-16",
-      "updated": "2026-12-16 02:30 KST",
+      "updated": "2026-12-16 14:30 KST",
       "liveApps": 22,
       "totalInstalls": 20,
       "storeVisitors28d": 258,
@@ -242,13 +242,13 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 42,
-          "change": 0
+          "total": 52,
+          "change": 10
         },
         {
           "name": "증명사진 1분 완성",
-          "total": 17,
-          "change": 0
+          "total": 18,
+          "change": 1
         },
         {
           "name": "스크린샷 타이머",
@@ -257,8 +257,8 @@
         },
         {
           "name": "카메라홀 터치캡쳐",
-          "total": 6,
-          "change": 0
+          "total": 7,
+          "change": 1
         },
         {
           "name": "세계 지역 실시간캠",
@@ -275,10 +275,6 @@
           "total": 1,
           "change": 0
         }
-      ],
-      "alerts": [
-        "12/15 전기통신사업법 시정명령 공지 (심각)",
-        "12/15 Google Play 정책 및 요구사항 변경사항 검토 안내"
       ]
     }
   ]
