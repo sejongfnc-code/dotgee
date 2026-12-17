@@ -353,7 +353,7 @@
     },
     {
       "date": "2026-12-17",
-      "updated": "2026-12-17 14:23 KST",
+      "updated": "2026-12-17 19:25 KST",
       "liveApps": 22,
       "totalInstalls": 20,
       "storeVisitors28d": 348,
@@ -372,8 +372,8 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 53,
-          "change": 1
+          "total": 54,
+          "change": 2
         },
         {
           "name": "증명사진 1분 완성",
