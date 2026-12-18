@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-14 (구글 집계 기준, 2~3일 늦게 반영)",
+  "updated": "2026-12-15 (구글 집계 기준, 2~3일 늦게 반영)",
   "liveApps": 22,
   "totalInstalls": 20,
-  "storeVisitors28d": 436,
-  "installClicks28d": 102,
+  "storeVisitors28d": 476,
+  "installClicks28d": 105,
   "launchDate": "2026-12-04",
-  "visitorsSinceLaunch": 436,
-  "clicksSinceLaunch": 102,
+  "visitorsSinceLaunch": 476,
+  "clicksSinceLaunch": 105,
   "revenueSinceLaunch": 13860,
   "perApp": [
     {
@@ -17,8 +17,8 @@
     {
       "name": "증명사진 1분 완성",
       "installs": 6,
-      "visitors28d": 53,
-      "installClicks28d": 22
+      "visitors28d": 55,
+      "installClicks28d": 23
     },
     {
       "name": "섹시한 막말영어쌤",
@@ -27,7 +27,7 @@
     },
     {
       "name": "인터넷 속도 상시 알리미",
-      "visitors28d": 2,
+      "visitors28d": 3,
       "installClicks28d": 0
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "name": "오프라인번역기",
-      "visitors28d": 11,
+      "visitors28d": 12,
       "installClicks28d": 0
     },
     {
@@ -54,7 +54,7 @@
     {
       "name": "24올메모리",
       "installs": 2,
-      "visitors28d": 32,
+      "visitors28d": 36,
       "installClicks28d": 3,
       "purchases": 5
     },
@@ -66,7 +66,7 @@
     {
       "name": "카메라홀 터치캡쳐",
       "installs": 1,
-      "visitors28d": 17,
+      "visitors28d": 18,
       "installClicks28d": 7
     },
     {
@@ -91,14 +91,14 @@
     },
     {
       "name": "영선맞고",
-      "visitors28d": 53,
+      "visitors28d": 71,
       "installClicks28d": 2
     },
     {
       "name": "가짜전화",
       "installs": 7,
-      "visitors28d": 161,
-      "installClicks28d": 52,
+      "visitors28d": 174,
+      "installClicks28d": 54,
       "purchases": 1
     },
     {
