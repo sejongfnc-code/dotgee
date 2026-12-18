@@ -235,8 +235,8 @@
       "date": "2026-12-14",
       "updated": "2026-12-14 (구글 집계 기준, 2~3일 늦게 반영)",
       "liveApps": 22,
-      "visitorsSinceLaunch": 399,
-      "clicksSinceLaunch": 88,
+      "visitorsSinceLaunch": 436,
+      "clicksSinceLaunch": 102,
       "revenueSinceLaunch": 13860,
       "revenueByApp": [
         {
@@ -251,13 +251,13 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 49,
-          "change": 8
+          "total": 52,
+          "change": 11
         },
         {
           "name": "증명사진 1분 완성",
-          "total": 17,
-          "change": 2
+          "total": 22,
+          "change": 7
         },
         {
           "name": "스크린샷 타이머",
@@ -266,8 +266,8 @@
         },
         {
           "name": "카메라홀 터치캡쳐",
-          "total": 6,
-          "change": 1
+          "total": 7,
+          "change": 2
         },
         {
           "name": "영선맞고",
@@ -276,8 +276,8 @@
         },
         {
           "name": "24올메모리",
-          "total": 1,
-          "change": 0
+          "total": 3,
+          "change": 2
         },
         {
           "name": "가로보기",
@@ -286,8 +286,8 @@
         },
         {
           "name": "세계 지역 실시간캠",
-          "total": 1,
-          "change": 0
+          "total": 4,
+          "change": 3
         },
         {
           "name": "좌측캡쳐",
