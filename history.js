@@ -270,7 +270,9 @@
     idx = newIdx;
     var day = days[idx];
     dateText.textContent = label(day.date);
-    pos.textContent = (idx + 1) + " / " + days.length + "일";
+    // 대표님 지시(261219): 기록 순번/개수(예: 5 / 7일) 대신 실제 출시 몇 일째인지와 실제 개시일(2026-12-04)을 표시.
+    var dn = launchDayNumber(day.date);
+    pos.textContent = (dn == null ? "" : dn.toLocaleString("ko-KR") + "일째 · ") + LAUNCH_DATE + " 개시";
     prevBtn.disabled = idx <= 0;
     nextBtn.disabled = idx >= days.length - 1;
     var card = buildCard(day);
