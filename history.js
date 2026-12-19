@@ -77,6 +77,22 @@
     var diff = (Date.UTC(+a[1], +a[2] - 1, +a[3]) - Date.UTC(+b[1], +b[2] - 1, +b[3])) / 86400000;
     return Math.max(1, Math.round(diff) + 1);
   }
+  // 오늘 날짜(YYYY-MM-DD, 한국시간 Asia/Seoul 기준)
+  function seoulToday() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return o.year + "-" + o.month + "-" + o.day;
+    } catch (e) {
+      return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    }
+  }
+  // 개시일을 "12/4"처럼 월/일(앞자리 0 없이)로
+  function launchShortText() {
+    var b = /^(\d{4})-(\d{2})-(\d{2})/.exec(LAUNCH_DATE);
+    return b ? (+b[2]) + "/" + (+b[3]) : LAUNCH_DATE;
+  }
   function sinceLaunchText(ymd) {
     var n = launchDayNumber(ymd);
     return "출시 " + (n == null ? "" : n.toLocaleString("ko-KR")) + "일째";
@@ -270,9 +286,12 @@
     idx = newIdx;
     var day = days[idx];
     dateText.textContent = label(day.date);
-    // 대표님 지시(261219): 기록 순번/개수(예: 5 / 7일) 대신 실제 출시 몇 일째인지와 실제 개시일(2026-12-04)을 표시.
+    // 대표님 지시(261219 20시): "N / M일 (12/4 개시)" — N = 선택한 날짜가 개시일(2026-12-04)로부터 몇 일째인지,
+    // M = 개시일로부터 오늘(한국시간)까지 총 몇 일째인지(선택 날짜가 오늘보다 뒤면 N 이상으로). 기록 순번/개수는 쓰지 않음.
     var dn = launchDayNumber(day.date);
-    pos.textContent = (dn == null ? "" : dn.toLocaleString("ko-KR") + "일째 · ") + LAUNCH_DATE + " 개시";
+    var tn = launchDayNumber(seoulToday());
+    var total = Math.max(tn == null ? 1 : tn, dn == null ? 1 : dn);
+    pos.textContent = (dn == null ? "" : dn.toLocaleString("ko-KR") + " / ") + total.toLocaleString("ko-KR") + "일 (" + launchShortText() + " 개시)";
     prevBtn.disabled = idx <= 0;
     nextBtn.disabled = idx >= days.length - 1;
     var card = buildCard(day);
