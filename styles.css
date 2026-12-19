@@ -1020,3 +1020,29 @@ dl.footer-biz dd { margin: 0; line-height: 1.55; word-break: keep-all; overflow-
   border-top: 1px solid var(--gold-line);
   border-bottom: 1px solid var(--gold-line);
 }
+
+/* 앱별 홍보 영상(유튜브 쇼츠) + 공식 유튜브 채널 링크 (2026-12-20) */
+.promo-video-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  margin: 0 0 0.9rem; padding: 0.55rem 1.05rem;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: #ff0033; color: #fff; font: inherit; font-weight: 700; font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+.promo-video-btn:hover, .promo-video-btn:focus-visible { background: #d9002b; }
+.promo-video-btn .pv-play { font-size: 0.9em; }
+dialog.promo-video-dialog {
+  padding: 0; border: 0; border-radius: 16px; background: #111; color: #fff;
+  width: min(92vw, calc(86vh * 9 / 16), 420px); max-width: 92vw; max-height: 96vh;
+  overflow: hidden;
+}
+dialog.promo-video-dialog::backdrop { background: rgba(0,0,0,.78); }
+.promo-video-dialog .pv-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem .7rem; }
+.promo-video-dialog .pv-title { font-size: .95rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.promo-video-dialog .pv-close { border: 0; border-radius: 999px; padding: .3rem .8rem; background: #333; color: #fff; font: inherit; cursor: pointer; }
+.promo-video-dialog .pv-frame { position: relative; width: 100%; aspect-ratio: 9 / 16; background: #000; }
+.promo-video-dialog .pv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.promo-video-dialog .pv-foot { padding: .5rem .7rem .7rem; text-align: center; font-size: .92rem; }
+.promo-video-dialog .pv-foot a { color: #fff; text-decoration: underline; }
+.footer-youtube { margin: .6rem 0 0; }
+
