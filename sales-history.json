@@ -680,11 +680,11 @@
     },
     {
       "date": "2026-12-19",
-      "updated": "2026-12-19 02:20 KST",
+      "updated": "2026-12-19 14:23 KST",
       "liveApps": 22,
       "totalInstalls": 20,
-      "storeVisitors28d": 476,
-      "installClicks28d": 105,
+      "storeVisitors28d": 507,
+      "installClicks28d": 98,
       "revenue28d": 13860,
       "revenueByApp": [
         {
@@ -699,13 +699,13 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 62,
-          "change": 0
+          "total": 67,
+          "change": 5
         },
         {
           "name": "증명사진 1분 완성",
-          "total": 21,
-          "change": 0
+          "total": 22,
+          "change": 1
         },
         {
           "name": "스크린샷 타이머",
