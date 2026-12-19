@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-15 (구글 집계 기준, 2~3일 늦게 반영)",
+  "updated": "2026-12-16 (구글 집계 기준, 2~3일 늦게 반영)",
   "liveApps": 22,
   "totalInstalls": 20,
-  "storeVisitors28d": 476,
-  "installClicks28d": 105,
+  "storeVisitors28d": 507,
+  "installClicks28d": 98,
   "launchDate": "2026-12-04",
-  "visitorsSinceLaunch": 476,
-  "clicksSinceLaunch": 105,
+  "visitorsSinceLaunch": 507,
+  "clicksSinceLaunch": 98,
   "revenueSinceLaunch": 13860,
   "perApp": [
     {
       "name": "SnapTrim",
-      "visitors28d": 3,
-      "installClicks28d": 0
+      "visitors28d": 5,
+      "installClicks28d": 1
     },
     {
       "name": "증명사진 1분 완성",
       "installs": 6,
-      "visitors28d": 55,
-      "installClicks28d": 23
+      "visitors28d": 48,
+      "installClicks28d": 19
     },
     {
       "name": "섹시한 막말영어쌤",
@@ -27,23 +27,23 @@
     },
     {
       "name": "인터넷 속도 상시 알리미",
-      "visitors28d": 3,
+      "visitors28d": 4,
       "installClicks28d": 0
     },
     {
       "name": "세계 지역 실시간캠",
       "installs": 4,
-      "visitors28d": 8,
-      "installClicks28d": 4
+      "visitors28d": 3,
+      "installClicks28d": 1
     },
     {
       "name": "바이크 블랙박스",
-      "visitors28d": 13,
+      "visitors28d": 15,
       "installClicks28d": 0
     },
     {
       "name": "오프라인번역기",
-      "visitors28d": 12,
+      "visitors28d": 10,
       "installClicks28d": 0
     },
     {
@@ -54,20 +54,20 @@
     {
       "name": "24올메모리",
       "installs": 2,
-      "visitors28d": 36,
-      "installClicks28d": 3,
+      "visitors28d": 33,
+      "installClicks28d": 1,
       "purchases": 5
     },
     {
       "name": "좌측캡쳐",
-      "visitors28d": 6,
+      "visitors28d": 5,
       "installClicks28d": 1
     },
     {
       "name": "카메라홀 터치캡쳐",
       "installs": 1,
-      "visitors28d": 18,
-      "installClicks28d": 7
+      "visitors28d": 19,
+      "installClicks28d": 6
     },
     {
       "name": "스크린샷 타이머",
@@ -86,19 +86,19 @@
     },
     {
       "name": "공폰톡",
-      "visitors28d": 12,
+      "visitors28d": 9,
       "installClicks28d": 1
     },
     {
       "name": "영선맞고",
-      "visitors28d": 71,
+      "visitors28d": 105,
       "installClicks28d": 2
     },
     {
       "name": "가짜전화",
       "installs": 7,
-      "visitors28d": 174,
-      "installClicks28d": 54,
+      "visitors28d": 185,
+      "installClicks28d": 56,
       "purchases": 1
     },
     {
@@ -108,7 +108,7 @@
     },
     {
       "name": "가로보기",
-      "visitors28d": 1,
+      "visitors28d": 2,
       "installClicks28d": 1
     },
     {
