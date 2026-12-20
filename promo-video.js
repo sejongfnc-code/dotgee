@@ -5,7 +5,8 @@
     cctv:        { id: "1eDCl_qLTIw", name: "공폰CCTV" },
     gajjacall:   { id: "2M56X4MNeOA", name: "가짜전화" },
     idphoto:     { id: "gBMvE4LmiXw", name: "증명사진 1분 완성" },
-    mypetsphone: { id: "F3vQtbOrxRw", name: "마이펫'S 폰" }
+    mypetsphone: { id: "F3vQtbOrxRw", name: "마이펫'S 폰" },
+    translator:  { id: "arloKH_RpqQ", name: "오프라인번역기" }
   };
 
   var dlg = document.createElement("dialog");
