@@ -736,7 +736,7 @@
     },
     {
       "date": "2026-12-20",
-      "updated": "2026-12-20 02:21 KST",
+      "updated": "2026-12-20 14:24 KST",
       "liveApps": 22,
       "totalInstalls": 20,
       "storeVisitors28d": 507,
@@ -755,13 +755,13 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 68,
-          "change": 0
+          "total": 75,
+          "change": 7
         },
         {
           "name": "증명사진 1분 완성",
-          "total": 22,
-          "change": 0
+          "total": 25,
+          "change": 3
         },
         {
           "name": "스크린샷 타이머",
@@ -775,8 +775,8 @@
         },
         {
           "name": "세계 지역 실시간캠",
-          "total": 6,
-          "change": 0
+          "total": 7,
+          "change": 1
         },
         {
           "name": "24올메모리",
@@ -790,7 +790,7 @@
         }
       ],
       "alerts": [
-        "12/20 앱 4개: 앱 업데이트가 게시되었습니다"
+        "12/20 앱 5개: 앱 업데이트가 게시되었습니다"
       ]
     }
   ]
