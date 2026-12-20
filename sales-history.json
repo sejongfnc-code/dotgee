@@ -571,8 +571,8 @@
       "updated": "2026-12-17 19:25 KST",
       "liveApps": 22,
       "totalInstalls": 20,
-      "storeVisitors28d": 348,
-      "installClicks28d": 77,
+      "storeVisitors28d": 547,
+      "installClicks28d": 106,
       "revenue28d": 13860,
       "revenueByApp": [
         {
@@ -620,7 +620,9 @@
           "total": 1,
           "change": 0
         }
-      ]
+      ],
+      "visitorsSinceLaunch": 547,
+      "clicksSinceLaunch": 106
     },
     {
       "date": "2026-12-18",
@@ -739,8 +741,8 @@
       "updated": "2026-12-20 14:24 KST",
       "liveApps": 22,
       "totalInstalls": 20,
-      "storeVisitors28d": 507,
-      "installClicks28d": 98,
+      "storeVisitors28d": 547,
+      "installClicks28d": 106,
       "revenue28d": 13860,
       "revenueByApp": [
         {
