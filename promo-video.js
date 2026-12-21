@@ -6,6 +6,7 @@
     gajjacall:   { id: "2M56X4MNeOA", name: "가짜전화" },
     idphoto:     { id: "gBMvE4LmiXw", name: "증명사진 1분 완성" },
     mypetsphone: { id: "fgl63SNVtrk", name: "마이펫폰[냥폰]" },
+    mypetsphonedog: { mp4: "videos/mypetsphonedog-promo.mp4", name: "마이펫폰[멍폰]" },
     timershot:   { id: "N3EqOLo1CMo", name: "스크린샷 타이머" },
     translator:  { id: "arloKH_RpqQ", name: "오프라인번역기" }
   };
@@ -32,15 +33,34 @@
     var v = VIDEOS[appId];
     if (!v) return;
     dlg.querySelector(".pv-title").textContent = v.name + " 홍보 영상";
-    dlg.querySelector(".pv-yt").href = "https://youtube.com/shorts/" + v.id;
-    var f = document.createElement("iframe");
-    f.src = "https://www.youtube.com/embed/" + v.id + "?autoplay=1&rel=0&playsinline=1";
-    f.title = v.name + " 홍보 영상";
-    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    f.allowFullscreen = true;
-    f.referrerPolicy = "strict-origin-when-cross-origin";
     frame.innerHTML = "";
-    frame.appendChild(f);
+    var foot = dlg.querySelector(".pv-foot");
+    if (v.mp4) {
+      /* 유튜브 공개 전 영상: 홈피에 올린 mp4 파일을 세로(9:16) 모달에서 바로 재생 (2026-12-21) */
+      foot.style.display = "none";
+      var vd = document.createElement("video");
+      vd.src = v.mp4;
+      vd.controls = true;
+      vd.autoplay = true;
+      vd.playsInline = true;
+      vd.setAttribute("playsinline", "");
+      vd.setAttribute("preload", "auto");
+      vd.title = v.name + " 홍보 영상";
+      vd.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;";
+      frame.appendChild(vd);
+      var pr = vd.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    } else {
+      foot.style.display = "";
+      dlg.querySelector(".pv-yt").href = "https://youtube.com/shorts/" + v.id;
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube.com/embed/" + v.id + "?autoplay=1&rel=0&playsinline=1";
+      f.title = v.name + " 홍보 영상";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.appendChild(f);
+    }
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
