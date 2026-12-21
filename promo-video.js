@@ -3,6 +3,7 @@
   var VIDEOS = {
     bikedualcam: { id: "kRgt5FDO7Hw", name: "바이크 블랙박스" },
     cctv:        { id: "1eDCl_qLTIw", name: "공폰CCTV" },
+    familysos:   { mp4: "videos/familysos-promo.mp4", name: "가족에게 SOS" },
     gajjacall:   { id: "2M56X4MNeOA", name: "가짜전화" },
     idphoto:     { id: "gBMvE4LmiXw", name: "증명사진 1분 완성" },
     mypetsphone: { id: "fgl63SNVtrk", name: "마이펫폰[냥폰]" },
