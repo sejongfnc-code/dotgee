@@ -1,44 +1,44 @@
 {
-  "updated": "2026-12-17 (구글 집계 기준, 2~3일 늦게 반영)",
-  "liveApps": 22,
+  "updated": "2026-12-18 (구글 집계 기준, 2~3일 늦게 반영)",
+  "liveApps": 24,
   "totalInstalls": 20,
-  "storeVisitors28d": 547,
-  "installClicks28d": 106,
+  "storeVisitors28d": 603,
+  "installClicks28d": 116,
   "launchDate": "2026-12-04",
-  "visitorsSinceLaunch": 547,
-  "clicksSinceLaunch": 106,
+  "visitorsSinceLaunch": 603,
+  "clicksSinceLaunch": 116,
   "revenueSinceLaunch": 13860,
   "perApp": [
     {
       "name": "SnapTrim",
-      "visitors28d": 5,
+      "visitors28d": 6,
       "installClicks28d": 1
     },
     {
       "name": "증명사진 1분 완성",
       "installs": 6,
-      "visitors28d": 50,
-      "installClicks28d": 20
+      "visitors28d": 54,
+      "installClicks28d": 23
     },
     {
       "name": "섹시한 막말영어쌤",
-      "visitors28d": 11,
+      "visitors28d": 12,
       "installClicks28d": 0
     },
     {
       "name": "인터넷 속도 상시 알리미",
-      "visitors28d": 4,
+      "visitors28d": 6,
       "installClicks28d": 0
     },
     {
       "name": "세계 지역 실시간캠",
       "installs": 4,
-      "visitors28d": 3,
-      "installClicks28d": 1
+      "visitors28d": 5,
+      "installClicks28d": 2
     },
     {
       "name": "바이크 블랙박스",
-      "visitors28d": 15,
+      "visitors28d": 18,
       "installClicks28d": 0
     },
     {
@@ -48,7 +48,7 @@
     },
     {
       "name": "공폰CCTV",
-      "visitors28d": 13,
+      "visitors28d": 16,
       "installClicks28d": 1
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "name": "좌측캡쳐",
-      "visitors28d": 5,
+      "visitors28d": 6,
       "installClicks28d": 1
     },
     {
@@ -71,17 +71,17 @@
     },
     {
       "name": "스크린샷 타이머",
-      "visitors28d": 29,
+      "visitors28d": 30,
       "installClicks28d": 9
     },
     {
       "name": "액자 사진 만들기",
-      "visitors28d": 4,
+      "visitors28d": 5,
       "installClicks28d": 0
     },
     {
       "name": "가족SOS",
-      "visitors28d": 16,
+      "visitors28d": 31,
       "installClicks28d": 0
     },
     {
@@ -97,8 +97,8 @@
     {
       "name": "가짜전화",
       "installs": 7,
-      "visitors28d": 199,
-      "installClicks28d": 62,
+      "visitors28d": 220,
+      "installClicks28d": 68,
       "purchases": 1
     },
     {
@@ -123,6 +123,16 @@
     },
     {
       "name": "사진 한 장 일기",
+      "visitors28d": 1,
+      "installClicks28d": 0
+    },
+    {
+      "name": "마이펫폰[멍폰]",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "마이펫폰[냥폰]",
       "visitors28d": 0,
       "installClicks28d": 0
     }
