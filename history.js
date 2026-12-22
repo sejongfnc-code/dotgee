@@ -88,10 +88,10 @@
       return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
     }
   }
-  // 개시일을 "12/4"처럼 월/일(앞자리 0 없이)로
+  // 개시일을 "261204"처럼 YYMMDD 형식으로
   function launchShortText() {
     var b = /^(\d{4})-(\d{2})-(\d{2})/.exec(LAUNCH_DATE);
-    return b ? (+b[2]) + "/" + (+b[3]) : LAUNCH_DATE;
+    return b ? b[1].slice(-2) + b[2] + b[3] : LAUNCH_DATE;
   }
   function sinceLaunchText(ymd) {
     var n = launchDayNumber(ymd);
