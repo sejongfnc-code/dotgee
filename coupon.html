@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>유료앱 무료 체험 쿠폰 이벤트 — 닷지스튜디오</title>
+  <meta name="description" content="닷지스튜디오 유료앱 공폰CCTV, 바이크 블랙박스, 24올메모리 무료 체험 쿠폰 이벤트. 12월 테스트 선착순 30명, 1인 1코드.">
+  <meta name="author" content="닷지스튜디오">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://sejongfnc-code.github.io/dotgee/coupon.html">
+  <meta name="theme-color" content="#0E1116">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=24">
+  <style>
+    .cp-hero h1 { margin-bottom: 0.6rem; }
+    .cp-hero .lead { color: var(--hero-muted); }
+    .cp-section { padding-top: 2rem; }
+    .cp-grid { display: grid; gap: 1.2rem; }
+    .cp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.3rem 1.2rem 1.4rem;
+    }
+    .cp-head { display: flex; gap: 0.9rem; align-items: center; }
+    .cp-icon { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+    .cp-name { margin: 0 0 0.2rem; font-size: 1.3rem; }
+    .cp-desc { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+    .cp-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0 0.5rem; }
+    .cp-badge {
+      display: inline-block; padding: 0.25rem 0.7rem; border-radius: 999px;
+      border: 1px solid var(--gold-line); color: var(--accent-strong);
+      background: rgba(184, 146, 74, 0.08); font-size: 0.82rem; font-weight: 600;
+    }
+    .cp-badge--exp { color: var(--muted); border-color: var(--line); background: transparent; }
+    .cp-store { margin: 0.3rem 0 0.4rem; font-size: 0.95rem; }
+    .cp-note { margin: 0.2rem 0 0.9rem; font-size: 0.88rem; color: var(--muted); }
+    .cp-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0.7rem 1.2rem; border-radius: 12px;
+      font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer;
+      text-decoration: none; border: 1px solid transparent; text-align: center;
+    }
+    .cp-btn--gold {
+      background: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 55%, var(--accent-lo) 100%);
+      color: #1B1408; border-color: var(--accent-lo);
+    }
+    .cp-btn--dark { background: var(--hero); color: var(--hero-ink); border-color: var(--hero); }
+    .cp-btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+    .cp-get { width: 100%; }
+    .cp-result { margin-top: 0.4rem; }
+    .cp-label { margin: 0.6rem 0 0.3rem; font-size: 0.85rem; color: var(--muted); }
+    .cp-code {
+      margin: 0 0 0.8rem; padding: 0.9rem 0.6rem; text-align: center;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: clamp(1.15rem, 5.2vw, 1.7rem); font-weight: 700; letter-spacing: 0.08em;
+      color: var(--ink); background: #FFF; border: 2px dashed var(--accent);
+      border-radius: var(--radius-sm); word-break: break-all; user-select: all;
+    }
+    .cp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .cp-copy-msg { min-height: 1.3em; margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--accent-strong); font-weight: 600; }
+    .cp-retry-wrap { margin-top: 0.3rem; display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; }
+    .cp-retry {
+      background: none; border: 0; padding: 0.3rem 0; font: inherit; font-size: 0.85rem;
+      color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+    }
+    .cp-retry[disabled] { opacity: 0.5; cursor: default; text-decoration: none; }
+    .cp-retry-left { font-size: 0.8rem; color: var(--muted); }
+    .cp-guide {
+      margin-top: 1.6rem; background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 1.2rem 1.2rem 0.6rem;
+    }
+    .cp-guide h2 { margin-top: 0; font-size: 1.2rem; }
+    .cp-guide ol { padding-left: 1.3rem; line-height: 1.7; }
+    .cp-guide .cp-small { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+    @media (max-width: 420px) {
+      .cp-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <svg class="mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+          <rect width="36" height="36" rx="8" fill="#171A20"/>
+          <circle cx="11" cy="18" r="3.2" fill="#D4B36A"/>
+          <circle cx="18" cy="18" r="3.2" fill="#C9A45C" opacity=".85"/>
+          <circle cx="25" cy="18" r="3.2" fill="#B8924A" opacity=".7"/>
+        </svg>
+        <span class="brand-name"><strong>닷지스튜디오</strong><span>dotgee studio</span></span>
+      </a>
+      <nav aria-label="바로가기">
+        <a href="./">홈</a>
+        <a href="coupon.html" aria-current="page">🎁 무료 쿠폰</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero cp-hero">
+      <div class="wrap">
+        <p class="kicker">Coupon Event</p>
+        <h1>유료앱 무료 체험 쿠폰 이벤트</h1>
+        <p class="lead">공폰CCTV · 바이크 블랙박스 · 24올메모리<br>12월 테스트 선착순 30명, 1인 1코드로 무료 체험 쿠폰을 드립니다.</p>
+      </div>
+    </section>
+
+    <section class="cp-section">
+      <div class="wrap">
+        <div class="cp-grid">
+        <article class="cp-card" data-app="cctv" id="cctv">
+          <div class="cp-head">
+            <img class="cp-icon" src="icons/cctv.png" width="64" height="64" alt="공폰CCTV 아이콘" loading="lazy">
+            <div>
+              <h2 class="cp-name">공폰CCTV</h2>
+              <p class="cp-desc">안 쓰는 휴대폰을 24시간 녹화 CCTV로. 영상은 내 구글 드라이브에만 저장돼요.</p>
+            </div>
+          </div>
+          <div class="cp-badges">
+            <span class="cp-badge">12월 테스트 선착순 30명 · 1인 1코드</span>
+            <span class="cp-badge cp-badge--exp">2027.06.30까지</span>
+          </div>
+          <p class="cp-store"><a href="https://play.google.com/store/apps/details?id=com.gongpon.cctv&hl=ko" target="_blank" rel="noopener">Google Play에서 공폰CCTV 받기 ›</a></p>
+          <p class="cp-note">공폰CCTV 쿠폰은 구글 시작 시간(12/25 오후 4시경, 한국 시간) 이후부터 등록됩니다.</p>
+          <div class="cp-issue">
+            <button type="button" class="cp-btn cp-btn--gold cp-get">내 쿠폰 발급받기</button>
+          </div>
+          <div class="cp-result" hidden>
+            <p class="cp-label">내 쿠폰 코드</p>
+            <p class="cp-code" aria-live="polite"></p>
+            <div class="cp-actions">
+              <button type="button" class="cp-btn cp-btn--dark cp-copy">코드 복사</button>
+              <a class="cp-btn cp-btn--gold cp-redeem" href="#" target="_blank" rel="noopener">구글 플레이에서 바로 등록</a>
+            </div>
+            <p class="cp-copy-msg" role="status" aria-live="polite"></p>
+            <div class="cp-retry-wrap">
+              <button type="button" class="cp-retry">이미 사용된 코드라면 다른 코드 받기</button>
+              <span class="cp-retry-left"></span>
+            </div>
+          </div>
+        </article>
+        <article class="cp-card" data-app="bike" id="bike">
+          <div class="cp-head">
+            <img class="cp-icon" src="icons/bikedualcam.png" width="64" height="64" alt="바이크 블랙박스 아이콘" loading="lazy">
+            <div>
+              <h2 class="cp-name">바이크 블랙박스</h2>
+              <p class="cp-desc">폰 한 대로 앞·뒤 카메라 동시 녹화. 충격 영상 보관, 속도·시간 표시, 화면 꺼져도 녹화.</p>
+            </div>
+          </div>
+          <div class="cp-badges">
+            <span class="cp-badge">12월 테스트 선착순 30명 · 1인 1코드</span>
+            <span class="cp-badge cp-badge--exp">2027.06.30까지</span>
+          </div>
+          <p class="cp-store"><a href="https://play.google.com/store/apps/details?id=com.smh.bikedualcam&hl=ko" target="_blank" rel="noopener">Google Play에서 바이크 블랙박스 받기 ›</a></p>
+          <p class="cp-note">바이크 블랙박스 쿠폰은 지금 바로 등록할 수 있습니다.</p>
+          <div class="cp-issue">
+            <button type="button" class="cp-btn cp-btn--gold cp-get">내 쿠폰 발급받기</button>
+          </div>
+          <div class="cp-result" hidden>
+            <p class="cp-label">내 쿠폰 코드</p>
+            <p class="cp-code" aria-live="polite"></p>
+            <div class="cp-actions">
+              <button type="button" class="cp-btn cp-btn--dark cp-copy">코드 복사</button>
+              <a class="cp-btn cp-btn--gold cp-redeem" href="#" target="_blank" rel="noopener">구글 플레이에서 바로 등록</a>
+            </div>
+            <p class="cp-copy-msg" role="status" aria-live="polite"></p>
+            <div class="cp-retry-wrap">
+              <button type="button" class="cp-retry">이미 사용된 코드라면 다른 코드 받기</button>
+              <span class="cp-retry-left"></span>
+            </div>
+          </div>
+        </article>
+        <article class="cp-card" data-app="memory" id="memory">
+          <div class="cp-head">
+            <img class="cp-icon" src="icons/alwaysmemory.png" width="64" height="64" alt="24올메모리 아이콘" loading="lazy">
+            <div>
+              <h2 class="cp-name">24올메모리</h2>
+              <p class="cp-desc">화면이 꺼져도 끊기지 않는 24시간 자동 녹음. 시간별로 정리하고 바로 다시 듣기.</p>
+            </div>
+          </div>
+          <div class="cp-badges">
+            <span class="cp-badge">12월 테스트 선착순 30명 · 1인 1코드</span>
+            <span class="cp-badge cp-badge--exp">2027.06.30까지</span>
+          </div>
+          <p class="cp-store"><a href="https://play.google.com/store/apps/details?id=com.dotgee.alwaysmemory&hl=ko" target="_blank" rel="noopener">Google Play에서 24올메모리 받기 ›</a></p>
+          <p class="cp-note">24올메모리 쿠폰은 구글 시작 시간(12/24 오후 5시, 한국 시간) 이후부터 등록됩니다.</p>
+          <div class="cp-issue">
+            <button type="button" class="cp-btn cp-btn--gold cp-get">내 쿠폰 발급받기</button>
+          </div>
+          <div class="cp-result" hidden>
+            <p class="cp-label">내 쿠폰 코드</p>
+            <p class="cp-code" aria-live="polite"></p>
+            <div class="cp-actions">
+              <button type="button" class="cp-btn cp-btn--dark cp-copy">코드 복사</button>
+              <a class="cp-btn cp-btn--gold cp-redeem" href="#" target="_blank" rel="noopener">구글 플레이에서 바로 등록</a>
+            </div>
+            <p class="cp-copy-msg" role="status" aria-live="polite"></p>
+            <div class="cp-retry-wrap">
+              <button type="button" class="cp-retry">이미 사용된 코드라면 다른 코드 받기</button>
+              <span class="cp-retry-left"></span>
+            </div>
+          </div>
+        </article>
+        </div>
+
+        <div class="cp-guide">
+          <h2>쿠폰 등록 방법</h2>
+          <ol>
+            <li>위에서 앱별로 <strong>내 쿠폰 발급받기</strong>를 누르고 <strong>코드 복사</strong>를 누릅니다.</li>
+            <li><strong>구글 플레이에서 바로 등록</strong> 버튼을 누르면 코드가 입력된 등록 화면이 열립니다.</li>
+            <li>또는 Play 스토어 앱에서 <strong>우측 상단 프로필 → 결제 및 정기 결제 → 코드 사용</strong>을 누르고 코드를 붙여 넣습니다.</li>
+            <li>해당 앱을 설치한 뒤 쿠폰으로 받은 기능을 사용해 보세요.</li>
+          </ol>
+          <p class="cp-small">이 쿠폰은 무료 테스트 쿠폰입니다. 다른 사람에게 팔거나 재판매하지 말아 주세요.<br>
+          쿠폰은 이 브라우저에 저장되어, 다시 방문해도 같은 코드가 보입니다.<br>
+          12/24에 공폰CCTV·24올메모리 코드가 “아직 사용할 수 없음”으로 나오면, 구글의 미국 태평양 시간 기준 시작 시간이 열리는 때(12/24 오후 5시 ~ 12/25 오후, 한국 시간)부터 등록됩니다.<br>
+          코드가 이미 사용되었다고 나오면 “이미 사용된 코드라면 다른 코드 받기”를 눌러 주세요(앱별 최대 3번).<br>
+          문제가 있으면 <a href="mailto:hsm20001026@gmail.com">hsm20001026@gmail.com</a>으로 알려 주세요.</p>
+        </div>
+        <noscript><p>쿠폰 발급은 자바스크립트가 켜져 있어야 합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <strong>닷지스튜디오</strong> (dotgee studio)
+      <span>대표 홍상민 · 사업자등록번호 758-20-02177 · 통신판매업 신고번호 제 2026-수원팔달-0897 호</span>
+      <span>경기도 수원시 팔달구 권광로175번길 97, 201호 (인계동, 홈앤씨네), 16490</span>
+      <span>이메일 <a href="mailto:hsm20001026@gmail.com">hsm20001026@gmail.com</a></span>
+      <span><a href="./">홈</a> · <a href="coupon.html">🎁 무료 쿠폰</a> · <a href="privacy.html">개인정보처리방침</a></span>
+      <p class="copy">© 2026 닷지스튜디오. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var CODES = {"cctv": ["VH78AP3MNBQ1V5JY9LEVTHS", "275UR8B78LAA645JY770FJ2", "GRH69GVY7RSFSLGRC6MANTA", "9FLAQC6QY8GY1HKTXY69PSC", "4K5ZPMHTXXJGAKLSKWTB3XW", "48DBTB3F5E2S8XE28ESPM12", "SPLUQJLW7UR7NS17ZQ3B0KW", "VJDZQC5CC9C9YYGNMU8LQWC", "L8M8PFMXQN3BC91CXMCV3K5", "16THXATDLX5DLFV2DL8XFF2", "L0HZ1S3H09B6HCQQ5XCBTTJ", "UMA5NS3NZ8E610LEA3TASKH", "68HSMA3PHP3EGGSAKERGH0J", "BKSYZ1WHKYZLBXNDE93F4RQ", "Q85NZEGAEHNGR2PN53ADXFW", "DCXC3SYNZSD0HEQECM01QGG", "AUUG803X46UT245CUJVK3M9", "CVNS7PY8B113YNAL474YHW3", "WH9X88WB6RTFDXX94RKLWDL", "6EJGTTVKFQ5CV750TNFFGF7", "90EKL4YU61T0902YFN0M02D", "5ZVY2AMGL2CYCK0UZ8DVPTL", "22BLC7YXV000DD1VUVSRVC7", "68Q1AM59NR8BC5CLNTGHTUE", "YAUCDYCX6MBNYX4MQ8KGWF4", "GAVGNAD53FT5N5KAN016HXL", "81ZD9AUKPV2S90DJLAZPHN2", "9XGDEW314LRZW4CUS4Z0797", "LVKYCT9JDD0BJQ2PZ83AJXA", "JM87HGJX7BKY923XAUD83DV"], "bike": ["N4XTJRU0NNJ09HW5RKJEYGP", "M7XUG848ARTC64ZB95DNXCE", "5WEBDR3WGWM18LCJPHHZBW8", "0GT4R4Z7VCKCB1GHMPQ3UFF", "PWQ7GJA9VDXEFRLHG6E5UBA", "ZTWV7L55MS6209YTB6HK2SW", "LT0CKTWJUWEXK83U86KCT0W", "N9Q92J0GCFBXWSZBXPL7DTT", "BNVJRCDFQ0R84FHEA9F2Q16", "UGJLAJTREUACMM6PLXA6FZR", "YZVH74UQKHE0P1QH67V4TV8", "3P6T4XRQD3RKGKNGGQ8S3CR", "JUEHCSF0CXJRYSHVCZB0YS9", "QEL19KZHT6UZLMP1NC6P91S", "JCXKCRV3DP87ECMJPZ6F6KP", "AZR70XKPXKYD4C7YY9UUJ13", "D4EZSBX0BWNA7W79N99GW9Y", "VAXDBFWA575DT2E875B3NTJ", "X1SBYH6FVAWCKENJQEAZX91", "L7PW1XG31GXCHKDPYVPBYWG", "6D41M05JBK16VESXQTYJN6F", "PRKSN6PCRX2H7E5DARCTJPM", "2G7KC89AF51BHE5L4WCHWF3", "CS1YAHNK7J65L7TTBDYLKKM", "LQA5XE3PB15P2RLGLJA0MYA", "6VQJG6Q4UGDY4BFRSKDGF33", "80L7YTFZFDET1ZDJK3L4H5R", "Y3D8LHGC8EYG5ZNRXRDE0MW", "A3V2NYQ6HU2QSSR7QAHXKP9", "M1P638BH4ZXDU1AREVKY17P"], "memory": ["ELA640WL1CLNZN1Q78UZDF9", "RHR1K2M3J379BE9Z5XEHHRB", "YJDVFKE7SLG30TBL6BAUHLM", "PE3HBA0N1XBAYVJHET89LVD", "T27JACXCWZ4N81BJGQLKLVK", "TS0NQS7045A4KRB31XK20K5", "1XRFTMPH3FQFA79Y6H9LREL", "XEJW1Y4J8AXG3GYZY5G5L2Q", "5XHQGHDWFWDG86AKW192DUP", "CWMK6N72ADY4E0B0JDUR5NN", "WN5SQJ9T98VD2PNMGJQUBWT", "ZZB224RW4SU5CSR2AT69EH1", "2PP51HKCCET11TEMZ1676XZ", "219S6130MQMM960P7RKU2SU", "BZK3HTRP0ZYBNRPXJ48T8G3", "WRTQ5LQN5529BET6T1GK6DA", "PXHG3D21S7FT0TCQH1R6GEW", "G35EHSC4RRTAX7HBX211ULS", "JY4NG45TUQPVCSGKQCCDY7F", "S4PX6MV4XR1YNNHFDXE34WS", "7HY555Y1W528L1K38SNELUP", "2JFEUXF97XGPQRX2BTNAWMF", "A1JZP0GNGSXVBR1XHVHHVR7", "8HKR7TYDKL1BHNPMDY3NWGU", "12EZM6N3PJLUWELPVUQN90F", "YFDNKGCF2VWYNRUWVQUGAV7", "5ZMSTPC02A8FWN7E0EZVJ5E", "1CX08ZUP1AFN7LPXF5375F3", "FSTSMY01MP7Z3G5NMBVMCVN", "68GUH3KR36BNSCJUUVSTND6"]};
+    var MAX_RETRY = 3;
+    var KEY = function (app) { return 'dotgee-coupon-v1-' + app; };
+
+    function randInt(n) {
+      if (window.crypto && window.crypto.getRandomValues) {
+        var a = new Uint32Array(1), limit = Math.floor(4294967296 / n) * n;
+        do { window.crypto.getRandomValues(a); } while (a[0] >= limit);
+        return a[0] % n;
+      }
+      return Math.floor(Math.random() * n);
+    }
+    function shuffled(list) {
+      var a = list.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = randInt(i + 1), t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    function load(app) {
+      try {
+        var s = JSON.parse(localStorage.getItem(KEY(app)) || 'null');
+        if (s && Array.isArray(s.order) && s.order.length && typeof s.pos === 'number' &&
+            s.order.every(function (c) { return CODES[app].indexOf(c) >= 0; })) {
+          s.retries = s.retries || 0;
+          s.pos = Math.min(Math.max(0, s.pos), s.order.length - 1);
+          return s;
+        }
+      } catch (e) {}
+      return null;
+    }
+    function save(app, s) {
+      try { localStorage.setItem(KEY(app), JSON.stringify(s)); } catch (e) {}
+    }
+
+    function setup(card) {
+      var app = card.getAttribute('data-app');
+      var getBtn = card.querySelector('.cp-get');
+      var issue = card.querySelector('.cp-issue');
+      var result = card.querySelector('.cp-result');
+      var codeEl = card.querySelector('.cp-code');
+      var copyBtn = card.querySelector('.cp-copy');
+      var redeem = card.querySelector('.cp-redeem');
+      var msg = card.querySelector('.cp-copy-msg');
+      var retryBtn = card.querySelector('.cp-retry');
+      var retryLeft = card.querySelector('.cp-retry-left');
+      var state = load(app);
+
+      function render() {
+        if (!state) return;
+        var code = state.order[state.pos];
+        codeEl.textContent = code;
+        redeem.href = 'https://play.google.com/redeem?code=' + encodeURIComponent(code);
+        issue.hidden = true;
+        result.hidden = false;
+        var left = MAX_RETRY - state.retries;
+        retryBtn.disabled = left <= 0 || state.pos >= state.order.length - 1;
+        retryLeft.textContent = left > 0 ? '(남은 횟수 ' + left + '번)' : '(다른 코드 받기 횟수를 모두 사용했어요)';
+      }
+
+      getBtn.addEventListener('click', function () {
+        if (!state) {
+          state = { order: shuffled(CODES[app]), pos: 0, retries: 0 };
+          save(app, state);
+        }
+        render();
+      });
+
+      retryBtn.addEventListener('click', function () {
+        if (!state || state.retries >= MAX_RETRY || state.pos >= state.order.length - 1) return;
+        state.pos += 1;
+        state.retries += 1;
+        save(app, state);
+        msg.textContent = '새 코드를 받았어요.';
+        render();
+      });
+
+      function copied() {
+        msg.textContent = '복사됨!';
+        setTimeout(function () { if (msg.textContent === '복사됨!') msg.textContent = ''; }, 2000);
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+      copyBtn.addEventListener('click', function () {
+        var text = codeEl.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(copied, function () {
+            if (fallbackCopy(text)) copied(); else msg.textContent = '코드를 길게 눌러 복사해 주세요.';
+          });
+        } else if (fallbackCopy(text)) {
+          copied();
+        } else {
+          msg.textContent = '코드를 길게 눌러 복사해 주세요.';
+        }
+      });
+
+      if (state) render();
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.cp-card'), setup);
+  })();
+  </script>
+</body>
+</html>
