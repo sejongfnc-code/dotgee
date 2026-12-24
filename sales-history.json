@@ -1293,11 +1293,11 @@
     },
     {
       "date": "2026-12-24",
-      "updated": "2026-12-24 02:32 KST",
-      "liveApps": 24,
+      "updated": "2026-12-24 14:26 KST",
+      "liveApps": 28,
       "totalInstalls": 20,
-      "storeVisitors28d": 663,
-      "installClicks28d": 131,
+      "storeVisitors28d": 700,
+      "installClicks28d": 145,
       "revenue28d": 13860,
       "revenueByApp": [
         {
@@ -1312,8 +1312,8 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 99,
-          "change": 7
+          "total": 110,
+          "change": 11
         },
         {
           "name": "증명사진 1분 완성",
@@ -1328,7 +1328,7 @@
         {
           "name": "카메라홀 터치캡쳐",
           "total": 8,
-          "change": 1
+          "change": 0
         },
         {
           "name": "세계 지역 실시간캠",
@@ -1345,6 +1345,9 @@
           "total": 1,
           "change": 0
         }
+      ],
+      "alerts": [
+        "12/24 앱 12개: 앱 업데이트가 게시되었습니다"
       ]
     }
   ]
