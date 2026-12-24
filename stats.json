@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-20 (구글 집계 기준, 2~3일 늦게 반영)",
-  "liveApps": 28,
+  "updated": "2026-12-21 (구글 집계 기준, 2~3일 늦게 반영)",
+  "liveApps": 35,
   "totalInstalls": 20,
-  "storeVisitors28d": 700,
-  "installClicks28d": 145,
+  "storeVisitors28d": 725,
+  "installClicks28d": 154,
   "launchDate": "2026-12-04",
-  "visitorsSinceLaunch": 700,
-  "clicksSinceLaunch": 145,
+  "visitorsSinceLaunch": 725,
+  "clicksSinceLaunch": 154,
   "revenueSinceLaunch": 13860,
   "perApp": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "name": "바이크 블랙박스",
-      "visitors28d": 22,
+      "visitors28d": 23,
       "installClicks28d": 0
     },
     {
@@ -54,8 +54,8 @@
     {
       "name": "24올메모리",
       "installs": 2,
-      "visitors28d": 55,
-      "installClicks28d": 4,
+      "visitors28d": 59,
+      "installClicks28d": 5,
       "purchases": 5
     },
     {
@@ -66,8 +66,8 @@
     {
       "name": "카메라홀 터치캡쳐",
       "installs": 1,
-      "visitors28d": 23,
-      "installClicks28d": 7
+      "visitors28d": 24,
+      "installClicks28d": 8
     },
     {
       "name": "스크린샷 타이머",
@@ -97,13 +97,13 @@
     {
       "name": "가짜전화",
       "installs": 7,
-      "visitors28d": 264,
-      "installClicks28d": 84,
+      "visitors28d": 281,
+      "installClicks28d": 91,
       "purchases": 1
     },
     {
       "name": "오늘 뭐먹지",
-      "visitors28d": 5,
+      "visitors28d": 6,
       "installClicks28d": 0
     },
     {
@@ -128,7 +128,7 @@
     },
     {
       "name": "마이펫폰[멍폰]",
-      "visitors28d": 0,
+      "visitors28d": 1,
       "installClicks28d": 0
     },
     {
@@ -153,6 +153,41 @@
     },
     {
       "name": "사진 용량 줄이기 - 제출용 딱맞춰 압축",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "PDF 페이지 삭제·순서변경·추출",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "퇴실 원상복구 확인서 & 계량기 PDF",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "임시 주차번호판 & 문앞 안내문 A4",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "긴 카톡 캡처 이어붙이기 & 프사 가리기",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "간편 급여명세서 만들기 - 알바·소상공인",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "영수증 A4 한장 합치기 - 경비·실비 청구",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "PDF 용량 줄이기 - 제출용 맞춤 압축",
       "visitors28d": 0,
       "installClicks28d": 0
     }
