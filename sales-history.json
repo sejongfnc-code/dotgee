@@ -1038,9 +1038,9 @@
     {
       "date": "2026-12-20",
       "updated": "2026-12-20 (구글 집계 기준, 2~3일 늦게 반영)",
-      "liveApps": 24,
-      "visitorsSinceLaunch": 663,
-      "clicksSinceLaunch": 131,
+      "liveApps": 28,
+      "visitorsSinceLaunch": 700,
+      "clicksSinceLaunch": 145,
       "revenueSinceLaunch": 13860,
       "revenueByApp": [
         {
@@ -1055,13 +1055,13 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 81,
-          "change": 6
+          "total": 84,
+          "change": 9
         },
         {
           "name": "증명사진 1분 완성",
-          "total": 23,
-          "change": 0
+          "total": 28,
+          "change": 5
         },
         {
           "name": "스크린샷 타이머",
@@ -1070,13 +1070,13 @@
         },
         {
           "name": "카메라홀 터치캡쳐",
-          "total": 6,
-          "change": 0
+          "total": 7,
+          "change": 1
         },
         {
           "name": "세계 지역 실시간캠",
-          "total": 2,
-          "change": 0
+          "total": 5,
+          "change": 3
         },
         {
           "name": "영선맞고",
@@ -1090,8 +1090,8 @@
         },
         {
           "name": "24올메모리",
-          "total": 2,
-          "change": 1
+          "total": 4,
+          "change": 3
         },
         {
           "name": "SnapTrim",
