@@ -45,7 +45,6 @@
   wrap.insertBefore(pager, firstList);
   pager.appendChild(topBar);
   pager.appendChild(stage);
-  pager.appendChild(bottomBar);
   // 원래 목록(ul)만 숨기고, "닷지스튜디오 대표 앱" 제목은 페이지 넘김 위에 그대로 둡니다.
   Array.prototype.forEach.call(wrap.querySelectorAll("ul.app-grid"), function (el) {
     if (!el.classList.contains("app-pager-page")) el.classList.add("app-pager-source");
@@ -58,9 +57,9 @@
 
   function layout() {
     var w = window.innerWidth;
-    if (w >= 960) return { cols: 3, per: 9 };
+    // 모든 기기 6개씩 (48개 = 8페이지): 휴대폰 2열 x 3줄, 태블릿·데스크톱 3열 x 2줄
     if (w >= 640) return { cols: 3, per: 6 };
-    return { cols: 2, per: 4 };
+    return { cols: 2, per: 6 };
   }
 
   function build() {
@@ -87,7 +86,7 @@
   }
 
   function renderNums() {
-    [topBar, bottomBar].forEach(function (b) {
+    [topBar].forEach(function (b) {
       var box = b.querySelector(".app-pager-nums");
       box.innerHTML = "";
       for (var i = 0; i < pages.length; i++) {
@@ -119,7 +118,7 @@
         else el.setAttribute("tabindex", "-1");
       });
     });
-    [topBar, bottomBar].forEach(function (b) {
+    [topBar].forEach(function (b) {
       Array.prototype.forEach.call(b.querySelectorAll(".app-pager-num"), function (btn) {
         var on = Number(btn.getAttribute("data-page")) === page;
         btn.classList.toggle("is-active", on);
@@ -130,7 +129,7 @@
     // 페이지 높이를 현재 페이지에 맞춤 (안쪽 여백 포함, 카드 아래가 잘리지 않게)
     var cs = getComputedStyle(viewport);
     var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-    viewport.style.height = Math.ceil(pages[page].getBoundingClientRect().height + pad) + "px";
+    viewport.style.height = Math.ceil(pages[page].getBoundingClientRect().height + pad + 8) + "px";
   }
 
   function go(n) { show(n, false); }
@@ -155,7 +154,7 @@
     dx = e.clientX - sx;
     var dy = e.clientY - sy;
     if (horizontal === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
-      horizontal = Math.abs(dx) > Math.abs(dy);
+      horizontal = Math.abs(dx) > Math.abs(dy) * 1.2;
       if (horizontal) {
         track.classList.add("is-dragging");
         try { viewport.setPointerCapture(pid); } catch (err) {}
@@ -176,7 +175,7 @@
     track.classList.remove("is-dragging");
     if (horizontal) {
       suppressClick = Math.abs(dx) > 8;
-      var threshold = Math.min(80, (viewport.clientWidth || 320) * 0.18);
+      var threshold = Math.min(56, (viewport.clientWidth || 320) * 0.12);
       if (dx <= -threshold) go(page + 1);
       else if (dx >= threshold) go(page - 1);
       else show(page, false);
