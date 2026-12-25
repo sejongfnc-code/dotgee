@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-21 (구글 집계 기준, 2~3일 늦게 반영)",
+  "updated": "2026-12-22 (구글 집계 기준, 2~3일 늦게 반영)",
   "liveApps": 35,
   "totalInstalls": 20,
-  "storeVisitors28d": 725,
-  "installClicks28d": 154,
+  "storeVisitors28d": 757,
+  "installClicks28d": 165,
   "launchDate": "2026-12-04",
-  "visitorsSinceLaunch": 725,
-  "clicksSinceLaunch": 154,
+  "visitorsSinceLaunch": 757,
+  "clicksSinceLaunch": 165,
   "revenueSinceLaunch": 13860,
   "perApp": [
     {
@@ -27,7 +27,7 @@
     },
     {
       "name": "인터넷 속도 상시 알리미",
-      "visitors28d": 8,
+      "visitors28d": 9,
       "installClicks28d": 0
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "name": "바이크 블랙박스",
-      "visitors28d": 23,
+      "visitors28d": 26,
       "installClicks28d": 0
     },
     {
@@ -54,8 +54,8 @@
     {
       "name": "24올메모리",
       "installs": 2,
-      "visitors28d": 59,
-      "installClicks28d": 5,
+      "visitors28d": 63,
+      "installClicks28d": 6,
       "purchases": 5
     },
     {
@@ -66,7 +66,7 @@
     {
       "name": "카메라홀 터치캡쳐",
       "installs": 1,
-      "visitors28d": 24,
+      "visitors28d": 26,
       "installClicks28d": 8
     },
     {
@@ -97,8 +97,8 @@
     {
       "name": "가짜전화",
       "installs": 7,
-      "visitors28d": 281,
-      "installClicks28d": 91,
+      "visitors28d": 302,
+      "installClicks28d": 101,
       "purchases": 1
     },
     {
@@ -133,7 +133,7 @@
     },
     {
       "name": "마이펫폰[냥폰]",
-      "visitors28d": 0,
+      "visitors28d": 1,
       "installClicks28d": 0
     },
     {
