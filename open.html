@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>그록봇 폴더 바로 열기</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #1e293b;
+      border-radius: 18px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    h1 { font-size: 19px; margin: 0 0 8px; }
+    p { font-size: 14px; color: #cbd5e1; margin: 0 0 20px; line-height: 1.5; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .primary { background: #facc15; color: #0f172a; }
+    .secondary { background: #334155; color: #f8fafc; font-weight: 600; font-size: 13px; }
+    .hint { font-size: 12px; color: #94a3b8; margin-top: 12px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">그록봇 폴더 열기</h1>
+    <p id="desc">잠시 후 그록봇 앱의 해당 폴더로 이동합니다.</p>
+    <a id="openBtn" class="btn primary" href="#">📂 폴더 바로 열기</a>
+    <a id="intentBtn" class="btn secondary" href="#" style="display:none;">안드로이드 앱으로 열기 (대체)</a>
+    <div class="hint">바로 안 열리면 위 버튼을 누르거나,<br/>우측 상단 메뉴(⋮)에서 <b>브라우저로 열기</b>를 눌러 주세요.</div>
+  </div>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const id = (params.get('id') || '').trim();
+      const name = (params.get('name') || '').trim();
+      if (name) {
+        document.getElementById('title').textContent = name;
+        document.title = name + ' · 그록봇 열기';
+      }
+      if (!/^[a-zA-Z0-9_-]{8,64}$/.test(id)) {
+        document.getElementById('desc').textContent = '유효한 폴더 ID가 없습니다.';
+        document.getElementById('openBtn').style.display = 'none';
+        return;
+      }
+      const deepLink = 'grokbot://app/v1/agent?id=' + encodeURIComponent(id);
+      const intentLink = 'intent://app/v1/agent?id=' + encodeURIComponent(id) + '#Intent;scheme=grokbot;end';
+      const openBtn = document.getElementById('openBtn');
+      const intentBtn = document.getElementById('intentBtn');
+      openBtn.href = deepLink;
+      if (/Android/i.test(navigator.userAgent)) {
+        intentBtn.href = intentLink;
+        intentBtn.style.display = 'block';
+      }
+      window.location.replace(deepLink);
+    })();
+  </script>
+</body>
+</html>
