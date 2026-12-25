@@ -1311,6 +1311,86 @@
       ]
     },
     {
+      "date": "2026-12-22",
+      "updated": "2026-12-22 (구글 집계 기준, 2~3일 늦게 반영)",
+      "liveApps": 35,
+      "visitorsSinceLaunch": 757,
+      "clicksSinceLaunch": 165,
+      "revenueSinceLaunch": 13860,
+      "revenueByApp": [
+        {
+          "name": "24올메모리",
+          "krw": 12870
+        },
+        {
+          "name": "가짜전화",
+          "krw": 990
+        }
+      ],
+      "acquisitions": [
+        {
+          "name": "가짜전화",
+          "total": 101,
+          "change": 10
+        },
+        {
+          "name": "증명사진 1분 완성",
+          "total": 28,
+          "change": 0
+        },
+        {
+          "name": "스크린샷 타이머",
+          "total": 9,
+          "change": 0
+        },
+        {
+          "name": "카메라홀 터치캡쳐",
+          "total": 8,
+          "change": 0
+        },
+        {
+          "name": "24올메모리",
+          "total": 6,
+          "change": 1
+        },
+        {
+          "name": "세계 지역 실시간캠",
+          "total": 5,
+          "change": 0
+        },
+        {
+          "name": "공폰CCTV",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "영선맞고",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "SnapTrim",
+          "total": 1,
+          "change": 0
+        },
+        {
+          "name": "가로보기",
+          "total": 1,
+          "change": 0
+        },
+        {
+          "name": "공폰톡",
+          "total": 1,
+          "change": 0
+        },
+        {
+          "name": "좌측캡쳐",
+          "total": 1,
+          "change": 0
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "updated": "2026-12-23 19:25 KST",
       "liveApps": 24,
@@ -1432,11 +1512,11 @@
     },
     {
       "date": "2026-12-25",
-      "updated": "2026-12-25 14:25 KST",
+      "updated": "2026-12-25 19:37 KST",
       "liveApps": 35,
       "totalInstalls": 20,
-      "storeVisitors28d": 725,
-      "installClicks28d": 154,
+      "storeVisitors28d": 757,
+      "installClicks28d": 165,
       "revenue28d": 13860,
       "revenueByApp": [
         {
@@ -1451,8 +1531,8 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 121,
-          "change": 9
+          "total": 122,
+          "change": 10
         },
         {
           "name": "증명사진 만들기",
@@ -1488,86 +1568,6 @@
           "name": "액자 사진 만들기",
           "total": 1,
           "change": 1
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "updated": "2026-12-22 (구글 집계 기준, 2~3일 늦게 반영)",
-      "liveApps": 35,
-      "visitorsSinceLaunch": 757,
-      "clicksSinceLaunch": 165,
-      "revenueSinceLaunch": 13860,
-      "revenueByApp": [
-        {
-          "name": "24올메모리",
-          "krw": 12870
-        },
-        {
-          "name": "가짜전화",
-          "krw": 990
-        }
-      ],
-      "acquisitions": [
-        {
-          "name": "가짜전화",
-          "total": 101,
-          "change": 10
-        },
-        {
-          "name": "증명사진 1분 완성",
-          "total": 28,
-          "change": 0
-        },
-        {
-          "name": "스크린샷 타이머",
-          "total": 9,
-          "change": 0
-        },
-        {
-          "name": "카메라홀 터치캡쳐",
-          "total": 8,
-          "change": 0
-        },
-        {
-          "name": "24올메모리",
-          "total": 6,
-          "change": 1
-        },
-        {
-          "name": "세계 지역 실시간캠",
-          "total": 5,
-          "change": 0
-        },
-        {
-          "name": "공폰CCTV",
-          "total": 2,
-          "change": 0
-        },
-        {
-          "name": "영선맞고",
-          "total": 2,
-          "change": 0
-        },
-        {
-          "name": "SnapTrim",
-          "total": 1,
-          "change": 0
-        },
-        {
-          "name": "가로보기",
-          "total": 1,
-          "change": 0
-        },
-        {
-          "name": "공폰톡",
-          "total": 1,
-          "change": 0
-        },
-        {
-          "name": "좌측캡쳐",
-          "total": 1,
-          "change": 0
         }
       ]
     }
