@@ -1046,3 +1046,129 @@ dialog.promo-video-dialog::backdrop { background: rgba(0,0,0,.78); }
 .promo-video-dialog .pv-foot a { color: #fff; text-decoration: underline; }
 .footer-youtube { margin: .6rem 0 0; }
 
+
+/* 앱 목록 가로 페이지 넘김 (2026-12-25) */
+#apps.app-pager-ready .app-pager-source { display: none !important; }
+.app-pager { margin-top: 0.4rem; }
+.app-pager-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.2rem 0 0.9rem;
+}
+.app-pager-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.8rem;
+  width: 100%;
+}
+.app-pager-nav .app-pager-nums { flex: 0 0 100%; }
+.app-pager-bar-bottom { margin: 1rem 0 0; }
+.app-pager-badge {
+  display: inline-block;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #E4C27A, #B8924A);
+  color: #14151A;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.app-pager-nums { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+.app-pager-num {
+  min-width: 2.3rem;
+  height: 2.3rem;
+  padding: 0 0.4rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  background: #1A1E26;
+  color: #E8C989;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.app-pager-num:hover, .app-pager-num:focus-visible { border-color: #E4C27A; }
+.app-pager-num.is-active {
+  background: #C25100;
+  border-color: #C25100;
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(224, 194, 122, 0.55);
+}
+.app-pager-arrow {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 164, 92, 0.6);
+  background: #1A1E26;
+  color: #E8C989;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 0.15rem;
+}
+.app-pager-arrow:hover:not(:disabled), .app-pager-arrow:focus-visible { border-color: #E4C27A; background: #232834; }
+.app-pager-arrow:disabled { opacity: 0.35; cursor: default; }
+.app-pager-stage { position: relative; }
+.app-pager-viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+  padding: 0.7rem 0 0.6rem;
+  transition: height 0.25s ease;
+}
+.app-pager-track {
+  display: flex;
+  align-items: flex-start;
+  transition: transform 0.32s ease;
+  will-change: transform;
+}
+.app-pager-track.is-dragging, .app-pager-track.is-instant { transition: none; }
+#apps .app-pager-page {
+  flex: 0 0 100%;
+  padding: 0 0.6rem;
+  overflow: visible;
+  width: 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+  grid-template-columns: repeat(var(--pager-cols, 2), minmax(0, 1fr));
+  align-content: start;
+}
+#apps .app-pager-page .app-card.is-featured { position: relative; }
+#apps .app-pager-page .app-card.is-featured .app-tile {
+  border: 1.5px solid var(--accent-hi);
+  background:
+    linear-gradient(180deg, rgba(224, 194, 122, 0.10), rgba(224, 194, 122, 0.02) 55%, rgba(0, 0, 0, 0) 100%),
+    #1E222B;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36), 0 0 26px rgba(224, 194, 122, 0.22);
+}
+#apps .app-pager-page .app-card.is-featured::before {
+  content: "";
+  position: absolute;
+  top: -0.55rem;
+  left: -0.55rem;
+  z-index: 3;
+  width: 3.4rem;
+  height: 3.4rem;
+  background: url("badge-featured.svg") center / contain no-repeat;
+  pointer-events: none;
+  animation: featuredSun 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-pager-track, .app-pager-viewport { transition: none; }
+  #apps .app-pager-page .app-card.is-featured::before { animation: none; }
+}
+@media (max-width: 520px) {
+  .app-pager-num { min-width: 2.05rem; height: 2.05rem; font-size: 0.88rem; }
+  .app-pager-arrow { width: 2.25rem; height: 2.25rem; font-size: 1.5rem; }
+  .app-pager-badge { font-size: 0.88rem; }
+  #apps .app-pager-page .app-card.is-featured::before { top: -0.45rem; left: -0.45rem; width: 3rem; height: 3rem; }
+  #apps .app-pager-page { gap: 0.7rem; }
+}
