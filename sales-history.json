@@ -1432,7 +1432,7 @@
     },
     {
       "date": "2026-12-25",
-      "updated": "2026-12-25 02:25 KST",
+      "updated": "2026-12-25 14:25 KST",
       "liveApps": 35,
       "totalInstalls": 20,
       "storeVisitors28d": 725,
@@ -1451,8 +1451,8 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 112,
-          "change": 0
+          "total": 121,
+          "change": 9
         },
         {
           "name": "증명사진 만들기",
@@ -1483,6 +1483,11 @@
           "name": "가로보기",
           "total": 1,
           "change": 0
+        },
+        {
+          "name": "액자 사진 만들기",
+          "total": 1,
+          "change": 1
         }
       ]
     }
