@@ -28,7 +28,8 @@ window.DOTGEE_APPS = [
   { id: "newstyle",       name: "newstyle 키보드",         show: false },
   { id: "screenvideo",    name: "Screen Video Saver",      show: false },
   { id: "clapfind",       name: "박수 폰찾기",             store: "ready", show: false },
-  { id: "snaptrim",       name: "SnapTrim",                show: false }
+  { id: "snaptrim",       name: "SnapTrim",                show: false },
+  { id: "quickcopy",      name: "계좌 1초 복사",           store: "ready", show: false }
 ];
 /* 인트로에서 마지막으로 줌인할 앱 id */
 window.DOTGEE_INTRO_TARGET = "camhole";
