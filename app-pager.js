@@ -24,11 +24,7 @@
     var b = document.createElement("div");
     b.className = "app-pager-bar app-pager-bar-" + pos;
     b.innerHTML =
-      '<div class="app-pager-nav">' +
-      '<button type="button" class="app-pager-arrow app-pager-prev" aria-label="이전 페이지">‹</button>' +
-      '<span class="app-pager-badge" aria-live="polite"></span>' +
-      '<button type="button" class="app-pager-arrow app-pager-next" aria-label="다음 페이지">›</button>' +
-      '</div>' +
+      (pos === "top" ? '<p class="app-drag-hint">옆으로 드래그해서 보기가능</p>' : '') +
       '<div class="app-pager-nums" role="group" aria-label="페이지 번호"></div>';
     return b;
   }
@@ -124,15 +120,12 @@
       });
     });
     [topBar, bottomBar].forEach(function (b) {
-      b.querySelector(".app-pager-badge").textContent = (page + 1) + " / " + pages.length + " 페이지";
       Array.prototype.forEach.call(b.querySelectorAll(".app-pager-num"), function (btn) {
         var on = Number(btn.getAttribute("data-page")) === page;
         btn.classList.toggle("is-active", on);
         if (on) btn.setAttribute("aria-current", "page");
         else btn.removeAttribute("aria-current");
       });
-      b.querySelector(".app-pager-prev").disabled = page === 0;
-      b.querySelector(".app-pager-next").disabled = page === pages.length - 1;
     });
     // 페이지 높이를 현재 페이지에 맞춤 (안쪽 여백 포함, 카드 아래가 잘리지 않게)
     var cs = getComputedStyle(viewport);

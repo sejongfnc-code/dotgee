@@ -1079,26 +1079,26 @@ dialog.promo-video-dialog::backdrop { background: rgba(0,0,0,.78); }
   white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
-.app-pager-nums { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+.app-pager-nums { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
 .app-pager-num {
-  min-width: 2.3rem;
-  height: 2.3rem;
-  padding: 0 0.4rem;
-  border-radius: 10px;
+  min-width: 1.55rem;
+  height: 1.55rem;
+  padding: 0 0.25rem;
+  border-radius: 7px;
   border: 1px solid rgba(201, 164, 92, 0.45);
   background: #1A1E26;
   color: #E8C989;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
 }
 .app-pager-num:hover, .app-pager-num:focus-visible { border-color: #E4C27A; }
 .app-pager-num.is-active {
-  background: #C25100;
-  border-color: #C25100;
-  color: #fff;
-  box-shadow: 0 0 0 2px rgba(224, 194, 122, 0.55);
+  background: #facc15;
+  border-color: #facc15;
+  color: #14151A;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
 }
 .app-pager-arrow {
   width: 2.5rem;
@@ -1166,9 +1166,22 @@ dialog.promo-video-dialog::backdrop { background: rgba(0,0,0,.78); }
   #apps .app-pager-page .app-card.is-featured::before { animation: none; }
 }
 @media (max-width: 520px) {
-  .app-pager-num { min-width: 2.05rem; height: 2.05rem; font-size: 0.88rem; }
+  .app-pager-num { min-width: 1.45rem; height: 1.45rem; font-size: 0.7rem; }
   .app-pager-arrow { width: 2.25rem; height: 2.25rem; font-size: 1.5rem; }
   .app-pager-badge { font-size: 0.88rem; }
   #apps .app-pager-page .app-card.is-featured::before { top: -0.45rem; left: -0.45rem; width: 3rem; height: 3rem; }
   #apps .app-pager-page { gap: 0.7rem; }
+}
+
+/* 앱 목록 드래그 안내 (2026-12-25) */
+.app-drag-hint {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #E8C989;
+}
+@media (max-width: 520px) {
+  .app-drag-hint { font-size: 0.84rem; }
 }
