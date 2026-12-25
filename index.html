@@ -19,34 +19,8 @@
   <meta name="apple-mobile-web-app-title" content="닷지스튜디오">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css?v=24">
-  <link rel="stylesheet" href="intro.css?v=13">
-  <style id="intro-fouc">
-    html:not(.ended):not(.no-intro){background:#000}
-    html:not(.ended):not(.no-intro),html:not(.ended):not(.no-intro) body{
-      overflow:hidden!important;overscroll-behavior:none;background:#000}
-    html:not(.ended):not(.no-intro):not(.intro-reveal) .site-header,
-    html:not(.ended):not(.no-intro):not(.intro-reveal) main,
-    html:not(.ended):not(.no-intro):not(.intro-reveal) .site-footer{opacity:0!important;visibility:hidden!important;pointer-events:none}
-    #intro-cover{display:none;position:fixed;inset:0;z-index:90;background:#000;
-      width:100vw;width:100dvw;height:100vh;height:100dvh;
-      min-height:100dvh;min-height:-webkit-fill-available}
-    html:not(.ended):not(.no-intro):not(.intro-reveal) #intro-cover{display:block}
-  </style>
-  <script>
-  (function(){
-    try{
-      var s=location.search||'';
-      var m=/[?&]intro=([^&]*)/.exec(s);
-      var force=!!(m && m[1]!=='0');
-      var freeze=/[?&]t=/.test(s);
-      if(!force && !freeze && sessionStorage.getItem('dotgee-intro-seen')==='1')
-        document.documentElement.classList.add('ended');
-    }catch(e){}
-  })();
-  </script>
 </head>
 <body>
-  <div id="intro-cover" aria-hidden="true"></div>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./">
@@ -76,7 +50,7 @@
       <div class="wrap">
         <p class="kicker" data-rise>Company</p>
         <h1 data-rise>일상에 도움이 되는<br>Android 앱을 만듭니다.</h1>
-        <p class="lead" data-rise>닷지스튜디오(dotgee studio)는 경기도 수원시에 있는 1인 개인사업자입니다.<br>대표 홍상민이 앱을 직접 기획하고 개발합니다.<br>구글 광고를 봐야 하는 앱은 절대 만들지 않겠습니다!!<br><strong>나의 사랑스런 냥이들이 나에게 영상통화를 건다면?</strong><br>집에 둔 안 쓰는 폰에 고양이가 보이면, 우리 냥이가 나에게 먼저 영상통화를 걸어 주는 <a href="#mypetsphone">마이펫폰[냥폰]</a>을 만들었습니다.</p>
+        <p class="lead" data-rise>닷지스튜디오(dotgee studio)는 경기도 수원시에 있는 1인 개인사업자입니다.<br>대표 홍상민이 앱을 직접 기획하고 개발합니다.<br><strong>나의 사랑스런 냥이들이 나에게 영상통화를 건다면?</strong><br>집에 둔 안 쓰는 폰에 고양이가 보이면, 우리 냥이가 나에게 먼저 영상통화를 걸어 주는 <a href="#mypetsphone">마이펫폰[냥폰]</a>을 만들었습니다.</p>
       </div>
     </section>
 
@@ -84,7 +58,7 @@
       <div class="wrap">
         <h2>소개</h2>
         <div class="prose">
-          <p>실제 생활에 도움이 되는, <strong>광고 없는 앱</strong> 제작을 목표로 하고 있습니다.</p>
+          <p>실제 생활에 도움이 되는 앱 제작을 목표로 하고 있습니다.</p>
           <p>가족의 안전을 가장 먼저 생각한 <strong>가족SOS</strong>는 위급한 순간 나의 상황을 영상·소리·위치까지 가족에게 먼저 알려 줍니다.<br>집에 혼자 있는 냥이와 멍멍이가 주인에게 직접 화상전화를 걸어 주는 <strong>마이펫폰</strong>도 만들고 있습니다.</p>
           <p>남는 공폰을 우리집 CCTV로 바꿔 주는 <strong>공폰CCTV</strong>, 화면이 꺼져도 24시간 녹음이 이어지는 <strong>24올메모리</strong>, 오토바이와 자전거에 거치한 공폰을 블랙박스로 쓰는 <strong>바이크 블랙박스</strong>를 시작으로 많은 무료 앱들까지 만들고 있습니다.</p>
           <p>더 나은 앱들로 감동드릴게요.<br>감사합니다.</p>
@@ -1031,8 +1005,6 @@
         <div class="faq">
           <h3>자주 묻는 질문</h3>
           <dl>
-            <dt>광고가 나오나요?</dt>
-            <dd>닷지스튜디오는 구글 광고를 봐야 하는 앱은 만들지 않습니다. <a href="privacy.html">개인정보처리방침</a>에 따라 모든 앱과 이 웹사이트는 제3자 광고 네트워크, 광고 식별자, 분석·추적 도구를 사용하지 않습니다.</dd>
             <dt>개인정보는 어떻게 다루나요?</dt>
             <dd>회원 가입을 받거나 이용자 개인정보를 회사 서버에 저장하는 방식으로 정보를 수집하지 않으며, 앱에서 다루는 정보는 원칙적으로 이용자의 기기에만 저장됩니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.</dd>
             <dt>앱은 어디서 받나요?</dt>
@@ -1068,12 +1040,6 @@
       <p class="copy">© 2026 닷지스튜디오. All rights reserved.</p>
     </div>
   </footer>
-  <div id="welcome" role="button" tabindex="0" aria-label="클릭해서 시작">
-    <p class="w1">닷지스튜디오(feat 닷지스칼프)에<br>오신 걸 환영합니다</p>
-    <p class="w2">1인 앱제작소<br>닷지스튜디오가 궁금하시다면?!</p>
-    <span class="w-pill">클릭</span>
-  </div>
-  <div id="intro" aria-hidden="true"><div id="world"></div></div>
   <script>
     /* Remove the old service worker + its caches (v8) so nothing stale can be served. */
     if ('serviceWorker' in navigator) {
@@ -1084,7 +1050,6 @@
     }
   </script>
   <script src="apps-data.js?v=13"></script>
-  <script src="intro.js?v=13"></script>
   <script src="app-layer.js?v=12"></script>
   <script src="stats.js?v=2"></script>
   <script src="history.js?v=11"></script>
