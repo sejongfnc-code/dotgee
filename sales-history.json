@@ -1570,6 +1570,67 @@
           "change": 1
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "updated": "2026-12-26 02:37 KST",
+      "liveApps": 35,
+      "totalInstalls": 20,
+      "storeVisitors28d": 757,
+      "installClicks28d": 165,
+      "revenue28d": 13860,
+      "revenueByApp": [
+        {
+          "name": "24올메모리",
+          "krw": 12870
+        },
+        {
+          "name": "가짜전화",
+          "krw": 990
+        }
+      ],
+      "acquisitions": [
+        {
+          "name": "가짜전화",
+          "total": 122,
+          "change": 0
+        },
+        {
+          "name": "증명사진 만들기",
+          "total": 27,
+          "change": 0
+        },
+        {
+          "name": "스크린샷 타이머",
+          "total": 8,
+          "change": 0
+        },
+        {
+          "name": "스크린샷 캡처",
+          "total": 8,
+          "change": 0
+        },
+        {
+          "name": "세계 지역 실시간캠",
+          "total": 7,
+          "change": 0
+        },
+        {
+          "name": "24올메모리",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "가로보기",
+          "total": 1,
+          "change": 0
+        },
+        {
+          "name": "액자 사진 만들기",
+          "total": 1,
+          "change": 0
+        }
+      ]
     }
   ]
 }
