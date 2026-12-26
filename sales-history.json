@@ -1716,6 +1716,70 @@
           "change": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "updated": "2026-12-27 02:31 KST",
+      "liveApps": 35,
+      "totalInstalls": 20,
+      "storeVisitors28d": 791,
+      "installClicks28d": 180,
+      "revenue28d": 14850,
+      "revenueByApp": [
+        {
+          "name": "24올메모리",
+          "krw": 12870
+        },
+        {
+          "name": "가짜전화",
+          "krw": 1980
+        }
+      ],
+      "acquisitions": [
+        {
+          "name": "가짜전화",
+          "total": 128,
+          "change": 0
+        },
+        {
+          "name": "증명사진 만들기",
+          "total": 27,
+          "change": 0
+        },
+        {
+          "name": "스크린샷 타이머",
+          "total": 8,
+          "change": 0
+        },
+        {
+          "name": "스크린샷 캡처",
+          "total": 8,
+          "change": 0
+        },
+        {
+          "name": "세계 지역 실시간캠",
+          "total": 7,
+          "change": 0
+        },
+        {
+          "name": "24올메모리",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "가로보기",
+          "total": 1,
+          "change": 0
+        },
+        {
+          "name": "액자 사진 만들기",
+          "total": 1,
+          "change": 0
+        }
+      ],
+      "alerts": [
+        "12/26 사용 중인 SDK 버전이 오래됨: 사진 용량 줄이기, PDF 페이지 삭제·순서변경·추출, 긴 카톡 캡처 이어붙이기, 퇴실 원상복구 확인서, 1인샵 예약·노쇼 안내문, 영수증 A4 한장 합치기, 임시 주차번호판, 간편 급여명세서 만들기, PDF 용량 줄이기, 사진 모자이크 & 일괄 워터마크, 사진 PDF 변환 & 합치기"
+      ]
     }
   ]
 }
