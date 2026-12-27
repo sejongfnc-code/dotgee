@@ -5,7 +5,7 @@
     bikedualcam: { id: "kRgt5FDO7Hw", name: "바이크 블랙박스" },
     cctv:        { id: "1eDCl_qLTIw", name: "공폰CCTV" },
     familysos:   { id: "ofRt1Vfd2dM", name: "가족에게 SOS" },
-    gajjacall:   { id: "2M56X4MNeOA", name: "가짜전화" },
+    gajjacall:   { id: "tly531FkXW4", name: "가짜전화" },
     idphoto:     { id: "gBMvE4LmiXw", name: "증명사진 1분 완성" },
     mypetsphone: { id: "4hkNianlLi0", name: "마이펫폰[냥폰]" },
     mypetsphonedog: { id: "miczFNEq6r4", name: "마이펫폰[멍폰]" },
