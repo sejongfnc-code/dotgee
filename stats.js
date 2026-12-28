@@ -115,6 +115,11 @@
     cards.push(card({ label: sinceLaunchLabel("스토어 방문"), value: preferSince(data.visitorsSinceLaunch, data.storeVisitors28d), unit: "명" }));
     cards.push(card({ label: sinceLaunchLabel("설치 클릭"), value: preferSince(data.clicksSinceLaunch, data.installClicks28d), unit: "회" }));
     cards.forEach(function (c) { grid.appendChild(c); });
+    var ts = document.getElementById("stats-timestamp");
+    if (ts) {
+      var t = data.updatedAt || (data.updated ? String(data.updated).replace(/\s*\(.*\)$/, "") : "");
+      ts.textContent = t;
+    }
     if (updated) {
       updated.textContent = data.updated ? ("기준: " + data.updated) : "";
     }
