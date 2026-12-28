@@ -1964,7 +1964,7 @@
     },
     {
       "date": "2026-12-28",
-      "updated": "2026-12-28 13:29 KST",
+      "updated": "2026-12-28 14:32 KST",
       "liveApps": 35,
       "totalInstalls": 20,
       "storeVisitors28d": 857,
@@ -1983,52 +1983,32 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 143,
-          "change": 11
+          "total": 161,
+          "change": 21
         },
         {
-          "name": "증명사진 1분 완성",
-          "total": 23,
-          "change": -5
+          "name": "증명사진 만들기",
+          "total": 27,
+          "change": 0
         },
         {
           "name": "스크린샷 타이머",
-          "total": 9,
+          "total": 8,
           "change": 0
         },
         {
-          "name": "카메라홀 터치캡쳐",
-          "total": 7,
-          "change": -1
-        },
-        {
-          "name": "24올메모리",
-          "total": 4,
-          "change": -2
-        },
-        {
-          "name": "공폰CCTV",
-          "total": 3,
-          "change": 1
+          "name": "스크린샷 캡처",
+          "total": 8,
+          "change": 0
         },
         {
           "name": "세계 지역 실시간캠",
-          "total": 2,
-          "change": -3
-        },
-        {
-          "name": "액자 사진 만들기",
-          "total": 2,
-          "change": 1
-        },
-        {
-          "name": "영선맞고",
-          "total": 2,
+          "total": 8,
           "change": 0
         },
         {
-          "name": "SnapTrim",
-          "total": 1,
+          "name": "24올메모리",
+          "total": 2,
           "change": 0
         },
         {
@@ -2037,17 +2017,12 @@
           "change": 0
         },
         {
-          "name": "공폰톡",
-          "total": 1,
+          "name": "액자 사진 만들기",
+          "total": 2,
           "change": 0
         },
         {
           "name": "마이펫폰[냥폰]",
-          "total": 1,
-          "change": 1
-        },
-        {
-          "name": "좌측캡쳐",
           "total": 1,
           "change": 0
         }
