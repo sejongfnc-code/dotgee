@@ -3,21 +3,14 @@
   // 사장님 전용: "닷지스튜디오 실적" 제목 줄 오른쪽 빈 공간(안 보이는 버튼)을 7번 연속 누르면 열림.
   // 닫으면 다시 7번 눌러야 열림.
   var sec = document.getElementById("history");
-  var title = document.getElementById("stats-title");
-  if (sec && title) {
-    var hit = document.createElement("button");
-    hit.type = "button";
-    hit.setAttribute("aria-hidden", "true");
-    hit.tabIndex = -1;
-    hit.style.cssText = "position:absolute;top:0;bottom:0;right:0;left:0;opacity:0;background:transparent;border:0;padding:0;margin:0;cursor:default;-webkit-tap-highlight-color:transparent;";
-    var holder = document.createElement("span");
-    holder.style.cssText = "flex:1 1 auto;position:relative;align-self:stretch;min-height:1em;";
-    holder.appendChild(hit);
-    title.style.display = "flex";
-    title.style.alignItems = "center";
-    title.appendChild(holder);
+  var tapTarget = document.getElementById("stats-timestamp") || document.getElementById("stats-title");
+  if (sec && tapTarget) {
+    tapTarget.style.webkitTapHighlightColor = "transparent";
+    tapTarget.style.userSelect = "none";
+    tapTarget.style.webkitUserSelect = "none";
+    tapTarget.style.touchAction = "manipulation";
     var taps = 0, last = 0;
-    hit.addEventListener("click", function () {
+    tapTarget.addEventListener("click", function () {
       var now = Date.now();
       taps = (now - last < 1500) ? taps + 1 : 1;
       last = now;
