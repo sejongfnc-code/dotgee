@@ -1964,11 +1964,11 @@
     },
     {
       "date": "2026-12-28",
-      "updated": "2026-12-28 02:25 KST",
+      "updated": "2026-12-28 13:29 KST",
       "liveApps": 35,
       "totalInstalls": 20,
-      "storeVisitors28d": 837,
-      "installClicks28d": 197,
+      "storeVisitors28d": 857,
+      "installClicks28d": 200,
       "revenue28d": 14850,
       "revenueByApp": [
         {
@@ -1983,32 +1983,52 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 140,
-          "change": 0
+          "total": 143,
+          "change": 11
         },
         {
-          "name": "증명사진 만들기",
-          "total": 27,
-          "change": 0
+          "name": "증명사진 1분 완성",
+          "total": 23,
+          "change": -5
         },
         {
           "name": "스크린샷 타이머",
-          "total": 8,
+          "total": 9,
           "change": 0
         },
         {
-          "name": "스크린샷 캡처",
-          "total": 8,
-          "change": 0
-        },
-        {
-          "name": "세계 지역 실시간캠",
-          "total": 8,
-          "change": 0
+          "name": "카메라홀 터치캡쳐",
+          "total": 7,
+          "change": -1
         },
         {
           "name": "24올메모리",
+          "total": 4,
+          "change": -2
+        },
+        {
+          "name": "공폰CCTV",
+          "total": 3,
+          "change": 1
+        },
+        {
+          "name": "세계 지역 실시간캠",
           "total": 2,
+          "change": -3
+        },
+        {
+          "name": "액자 사진 만들기",
+          "total": 2,
+          "change": 1
+        },
+        {
+          "name": "영선맞고",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "SnapTrim",
+          "total": 1,
           "change": 0
         },
         {
@@ -2017,16 +2037,24 @@
           "change": 0
         },
         {
-          "name": "액자 사진 만들기",
-          "total": 2,
+          "name": "공폰톡",
+          "total": 1,
           "change": 0
         },
         {
           "name": "마이펫폰[냥폰]",
           "total": 1,
+          "change": 1
+        },
+        {
+          "name": "좌측캡쳐",
+          "total": 1,
           "change": 0
         }
-      ]
+      ],
+      "visitorsSinceLaunch": 857,
+      "clicksSinceLaunch": 200,
+      "revenueSinceLaunch": 14850
     }
   ]
 }
