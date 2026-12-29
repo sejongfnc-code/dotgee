@@ -2189,6 +2189,13 @@
       "alerts": [
         "12/29 앱 23개: 앱 업데이트가 게시되었습니다"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "updated": "2026-12-30 02:22 KST",
+      "totalInstalls": 20,
+      "storeVisitors28d": 946,
+      "installClicks28d": 235
     }
   ]
 }
