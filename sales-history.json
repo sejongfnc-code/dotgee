@@ -2123,11 +2123,11 @@
     },
     {
       "date": "2026-12-29",
-      "updated": "2026-12-29 02:37 KST",
-      "liveApps": 35,
+      "updated": "2026-12-29 19:33 KST",
+      "liveApps": 41,
       "totalInstalls": 20,
-      "storeVisitors28d": 894,
-      "installClicks28d": 214,
+      "storeVisitors28d": 946,
+      "installClicks28d": 235,
       "revenue28d": 15840,
       "revenueByApp": [
         {
@@ -2142,13 +2142,13 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 161,
-          "change": 0
+          "total": 169,
+          "change": 8
         },
         {
           "name": "증명사진 만들기",
-          "total": 27,
-          "change": 0
+          "total": 25,
+          "change": -2
         },
         {
           "name": "스크린샷 타이머",
@@ -2162,8 +2162,8 @@
         },
         {
           "name": "세계 지역 실시간캠",
-          "total": 8,
-          "change": 0
+          "total": 6,
+          "change": -2
         },
         {
           "name": "24올메모리",
@@ -2182,12 +2182,12 @@
         },
         {
           "name": "마이펫폰[냥폰]",
-          "total": 1,
-          "change": 0
+          "total": 2,
+          "change": 1
         }
       ],
       "alerts": [
-        "12/29 앱 18개: 앱 업데이트가 게시되었습니다"
+        "12/29 앱 23개: 앱 업데이트가 게시되었습니다"
       ]
     }
   ]
