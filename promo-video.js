@@ -8,7 +8,7 @@
     gajjacall:   { id: "tly531FkXW4", name: "가짜전화" },
     idphoto:     { id: "gBMvE4LmiXw", name: "증명사진 1분 완성" },
     mypetsphone: { id: "GBJGBc-C5_4", name: "마이펫폰[냥폰]" },
-    mypetsphonedog: { id: "miczFNEq6r4", name: "마이펫폰[멍폰]" },
+    mypetsphonedog: { id: "XKZlhzZr-1k", name: "마이펫폰[멍폰]" },
     timershot:   { id: "N3EqOLo1CMo", name: "스크린샷 타이머" },
     translator:  { id: "arloKH_RpqQ", name: "오프라인번역기" }
   };
