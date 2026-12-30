@@ -10,6 +10,7 @@
     mypetsphone: { id: "GBJGBc-C5_4", name: "마이펫폰[냥폰]" },
     mypetsphonedog: { id: "XKZlhzZr-1k", name: "마이펫폰[멍폰]" },
     timershot:   { id: "N3EqOLo1CMo", name: "스크린샷 타이머" },
+    todaymenu:   { id: "TkGfMprQSDM", name: "오늘 뭐먹지" },
     translator:  { id: "arloKH_RpqQ", name: "오프라인번역기" }
   };
 
