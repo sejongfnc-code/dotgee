@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-30 18:22 KST (구글 집계 2026-12-27 기준, 2~3일 늦게 반영)",
-  "updatedAt": "2026.12.30 18:22",
-  "liveApps": 41,
+  "updated": "2026-12-30 22:14 KST (구글 집계 2026-12-27 기준, 2~3일 늦게 반영)",
+  "updatedAt": "2026.12.30 22:14",
+  "liveApps": 43,
   "totalInstalls": 20,
-  "storeVisitors28d": 966,
-  "installClicks28d": 239,
+  "storeVisitors28d": 974,
+  "installClicks28d": 242,
   "launchDate": "2026-12-04",
-  "visitorsSinceLaunch": 966,
-  "clicksSinceLaunch": 239,
+  "visitorsSinceLaunch": 974,
+  "clicksSinceLaunch": 242,
   "revenueSinceLaunch": 15840,
   "perApp": [
     {
@@ -98,8 +98,8 @@
     {
       "name": "가짜전화",
       "installs": 7,
-      "visitors28d": 449,
-      "installClicks28d": 170,
+      "visitors28d": 457,
+      "installClicks28d": 173,
       "purchases": 3
     },
     {
@@ -219,6 +219,16 @@
     },
     {
       "name": "매장 와이파이·리뷰·계좌 QR 안내판",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "신분증·통장사본 가리기 & 제출용 워터마크",
+      "visitors28d": 0,
+      "installClicks28d": 0
+    },
+    {
+      "name": "큰글씨 공지 & 입금 안내 카드",
       "visitors28d": 0,
       "installClicks28d": 0
     }
