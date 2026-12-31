@@ -1,6 +1,7 @@
 /* 앱 상세창의 '▶ 홍보 영상' 버튼 → 세로형(9:16) 유튜브 쇼츠 모달 (2026-12-20) */
 (function () {
   var VIDEOS = {
+    a4frame:     { id: "LUuW9nqPtFA", name: "액자 사진 만들기" },
     alwaysmemory: { id: "cimEIKZbzb4", name: "24올메모리" },
     bikedualcam: { id: "kRgt5FDO7Hw", name: "바이크 블랙박스" },
     cctv:        { id: "1eDCl_qLTIw", name: "공폰CCTV" },
