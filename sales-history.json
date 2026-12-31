@@ -2215,8 +2215,8 @@
       "date": "2026-12-28",
       "updated": "2026-12-28 (구글 집계 기준, 2~3일 늦게 반영)",
       "liveApps": 43,
-      "visitorsSinceLaunch": 1012,
-      "clicksSinceLaunch": 242,
+      "visitorsSinceLaunch": 1044,
+      "clicksSinceLaunch": 252,
       "revenueSinceLaunch": 15840,
       "revenueByApp": [
         {
@@ -2382,8 +2382,8 @@
       "updated": "2026-12-31 19:33 KST",
       "liveApps": 43,
       "totalInstalls": 20,
-      "storeVisitors28d": 1012,
-      "installClicks28d": 242,
+      "storeVisitors28d": 1044,
+      "installClicks28d": 252,
       "revenue28d": 15840,
       "revenueByApp": [
         {
@@ -2454,8 +2454,8 @@
         "12/31 앱 16개: 앱 업데이트가 게시되었습니다 (19시 기록)"
       ],
       "revenueSinceLaunch": 15840,
-      "visitorsSinceLaunch": 1012,
-      "clicksSinceLaunch": 242
+      "visitorsSinceLaunch": 1044,
+      "clicksSinceLaunch": 252
     }
   ]
 }
