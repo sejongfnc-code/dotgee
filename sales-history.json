@@ -2289,7 +2289,7 @@
     },
     {
       "date": "2026-12-31",
-      "updated": "2026-12-31 13:33 KST (구글 집계 2026-12-28 기준, 2~3일 늦게 반영)",
+      "updated": "2026-12-31 14:35 KST",
       "liveApps": 43,
       "totalInstalls": 20,
       "storeVisitors28d": 1012,
@@ -2308,13 +2308,13 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 179,
-          "change": 10
+          "total": 188,
+          "change": 19
         },
         {
           "name": "증명사진 만들기",
-          "total": 25,
-          "change": 0
+          "total": 26,
+          "change": 1
         },
         {
           "name": "스크린샷 타이머",
@@ -2323,8 +2323,8 @@
         },
         {
           "name": "스크린샷 캡처",
-          "total": 8,
-          "change": 0
+          "total": 9,
+          "change": 1
         },
         {
           "name": "세계 지역 실시간캠",
@@ -2350,11 +2350,17 @@
           "name": "마이펫폰[냥폰]",
           "total": 2,
           "change": 0
+        },
+        {
+          "name": "간편 급여명세서 만들기",
+          "total": 1,
+          "change": 1
         }
       ],
       "alerts": [
         "12/30 앱 23개: 앱 업데이트가 게시되었습니다",
-        "12/30 앱 6개: 사용 중인 SDK 버전이 오래됨"
+        "12/30 앱 6개: 사용 중인 SDK 버전이 오래됨",
+        "12/31 앱 18개: 앱 업데이트가 게시되었습니다"
       ],
       "revenueSinceLaunch": 15840,
       "visitorsSinceLaunch": 1012,
