@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-30 22:14 KST (구글 집계 2026-12-27 기준, 2~3일 늦게 반영)",
-  "updatedAt": "2026.12.30 22:14",
+  "updated": "2026-12-31 13:33 KST (구글 집계 2026-12-28 기준, 2~3일 늦게 반영)",
+  "updatedAt": "2026.12.31 13:33",
   "liveApps": 43,
   "totalInstalls": 20,
-  "storeVisitors28d": 974,
+  "storeVisitors28d": 1012,
   "installClicks28d": 242,
   "launchDate": "2026-12-04",
-  "visitorsSinceLaunch": 974,
+  "visitorsSinceLaunch": 1012,
   "clicksSinceLaunch": 242,
   "revenueSinceLaunch": 15840,
   "perApp": [
@@ -18,12 +18,12 @@
     {
       "name": "증명사진 1분 완성",
       "installs": 6,
-      "visitors28d": 65,
-      "installClicks28d": 28
+      "visitors28d": 58,
+      "installClicks28d": 24
     },
     {
       "name": "섹시한 막말영어쌤",
-      "visitors28d": 19,
+      "visitors28d": 21,
       "installClicks28d": 0
     },
     {
@@ -34,17 +34,17 @@
     {
       "name": "세계 지역 실시간캠",
       "installs": 4,
-      "visitors28d": 12,
-      "installClicks28d": 5
+      "visitors28d": 9,
+      "installClicks28d": 4
     },
     {
       "name": "바이크 블랙박스",
-      "visitors28d": 32,
+      "visitors28d": 34,
       "installClicks28d": 0
     },
     {
       "name": "오프라인번역기",
-      "visitors28d": 14,
+      "visitors28d": 12,
       "installClicks28d": 0
     },
     {
@@ -55,20 +55,20 @@
     {
       "name": "24올메모리",
       "installs": 2,
-      "visitors28d": 69,
-      "installClicks28d": 6,
+      "visitors28d": 63,
+      "installClicks28d": 4,
       "purchases": 5
     },
     {
       "name": "좌측캡쳐",
-      "visitors28d": 7,
+      "visitors28d": 6,
       "installClicks28d": 1
     },
     {
       "name": "카메라홀 터치캡쳐",
       "installs": 1,
-      "visitors28d": 27,
-      "installClicks28d": 8
+      "visitors28d": 26,
+      "installClicks28d": 7
     },
     {
       "name": "스크린샷 타이머",
@@ -87,7 +87,7 @@
     },
     {
       "name": "공폰톡",
-      "visitors28d": 14,
+      "visitors28d": 12,
       "installClicks28d": 1
     },
     {
@@ -98,8 +98,8 @@
     {
       "name": "가짜전화",
       "installs": 7,
-      "visitors28d": 457,
-      "installClicks28d": 173,
+      "visitors28d": 512,
+      "installClicks28d": 181,
       "purchases": 3
     },
     {
@@ -129,7 +129,7 @@
     },
     {
       "name": "마이펫폰[멍폰]",
-      "visitors28d": 3,
+      "visitors28d": 4,
       "installClicks28d": 0
     },
     {

@@ -2289,10 +2289,10 @@
     },
     {
       "date": "2026-12-31",
-      "updated": "2026-12-31 02:27 KST",
+      "updated": "2026-12-31 13:33 KST (구글 집계 2026-12-28 기준, 2~3일 늦게 반영)",
       "liveApps": 43,
       "totalInstalls": 20,
-      "storeVisitors28d": 974,
+      "storeVisitors28d": 1012,
       "installClicks28d": 242,
       "revenue28d": 15840,
       "revenueByApp": [
@@ -2356,7 +2356,9 @@
         "12/30 앱 23개: 앱 업데이트가 게시되었습니다",
         "12/30 앱 6개: 사용 중인 SDK 버전이 오래됨"
       ],
-      "revenueSinceLaunch": 15840
+      "revenueSinceLaunch": 15840,
+      "visitorsSinceLaunch": 1012,
+      "clicksSinceLaunch": 242
     }
   ]
 }
