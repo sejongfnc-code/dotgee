@@ -2554,11 +2554,8 @@
     },
     {
       "date": "2027-01-01",
-      "updated": "2027-01-01 14:28 KST",
+      "updated": "2027-01-01 19:26 KST",
       "liveApps": 43,
-      "totalInstalls": 20,
-      "storeVisitors28d": 1103,
-      "installClicks28d": 257,
       "revenue28d": 2970,
       "revenueByApp": [
         {
@@ -2573,13 +2570,13 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 196,
-          "change": 10
+          "total": 195,
+          "change": -1
         },
         {
           "name": "증명사진 만들기",
           "total": 26,
-          "change": 1
+          "change": 0
         },
         {
           "name": "스크린샷 타이머",
@@ -2604,7 +2601,7 @@
         {
           "name": "간편 급여명세서 만들기",
           "total": 3,
-          "change": 2
+          "change": 0
         },
         {
           "name": "액자 사진 만들기",
@@ -2619,7 +2616,7 @@
         {
           "name": "임시 주차번호판",
           "total": 2,
-          "change": 2
+          "change": 0
         },
         {
           "name": "가로보기",
@@ -2629,7 +2626,7 @@
         {
           "name": "신분증·통장사본 가리기",
           "total": 1,
-          "change": 1
+          "change": 0
         }
       ],
       "alerts": [
@@ -2639,7 +2636,10 @@
       ],
       "revenueSinceLaunch": 15840,
       "visitorsSinceLaunch": 1103,
-      "clicksSinceLaunch": 257
+      "clicksSinceLaunch": 257,
+      "totalInstalls": 20,
+      "storeVisitors28d": 1103,
+      "installClicks28d": 257
     }
   ]
 }
