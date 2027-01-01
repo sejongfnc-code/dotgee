@@ -2554,7 +2554,7 @@
     },
     {
       "date": "2027-01-01",
-      "updated": "2027-01-01 02:36 KST",
+      "updated": "2027-01-01 14:28 KST",
       "liveApps": 43,
       "totalInstalls": 20,
       "storeVisitors28d": 1103,
@@ -2573,13 +2573,13 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 186,
-          "change": 0
+          "total": 196,
+          "change": 10
         },
         {
           "name": "증명사진 만들기",
-          "total": 25,
-          "change": 0
+          "total": 26,
+          "change": 1
         },
         {
           "name": "스크린샷 타이머",
@@ -2602,9 +2602,9 @@
           "change": 0
         },
         {
-          "name": "가로보기",
-          "total": 1,
-          "change": 0
+          "name": "간편 급여명세서 만들기",
+          "total": 3,
+          "change": 2
         },
         {
           "name": "액자 사진 만들기",
@@ -2617,14 +2617,25 @@
           "change": 0
         },
         {
-          "name": "간편 급여명세서 만들기",
+          "name": "임시 주차번호판",
+          "total": 2,
+          "change": 2
+        },
+        {
+          "name": "가로보기",
           "total": 1,
           "change": 0
+        },
+        {
+          "name": "신분증·통장사본 가리기",
+          "total": 1,
+          "change": 1
         }
       ],
       "alerts": [
         "12/31 앱 17개: 앱 업데이트가 게시되었습니다",
-        "12/31 앱 2개: 사용 중인 SDK 버전이 오래됨 (신분증·통장사본 가리기, 큰글씨 공지)"
+        "12/31 앱 2개: 사용 중인 SDK 버전이 오래됨 (신분증·통장사본 가리기, 큰글씨 공지)",
+        "1/1 dotgee studio: 새로운 제품 세금 카테고리 이용하기"
       ],
       "revenueSinceLaunch": 15840,
       "visitorsSinceLaunch": 1103,
