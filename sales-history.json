@@ -2371,6 +2371,101 @@
       ]
     },
     {
+      "date": "2026-12-29",
+      "updated": "2026-12-29 (구글 집계 기준, 2~3일 늦게 반영)",
+      "liveApps": 43,
+      "visitorsSinceLaunch": 1103,
+      "clicksSinceLaunch": 257,
+      "revenueSinceLaunch": 15840,
+      "revenueByApp": [
+        {
+          "name": "24올메모리",
+          "krw": 12870
+        },
+        {
+          "name": "가짜전화",
+          "krw": 2970
+        }
+      ],
+      "acquisitions": [
+        {
+          "name": "가짜전화",
+          "total": 194,
+          "change": 10
+        },
+        {
+          "name": "증명사진 1분 완성",
+          "total": 24,
+          "change": -2
+        },
+        {
+          "name": "스크린샷 타이머",
+          "total": 9,
+          "change": 0
+        },
+        {
+          "name": "카메라홀 터치캡쳐",
+          "total": 8,
+          "change": 0
+        },
+        {
+          "name": "세계 지역 실시간캠",
+          "total": 4,
+          "change": -2
+        },
+        {
+          "name": "24올메모리",
+          "total": 4,
+          "change": -2
+        },
+        {
+          "name": "공폰CCTV",
+          "total": 3,
+          "change": 0
+        },
+        {
+          "name": "액자 사진 만들기",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "영선맞고",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "마이펫폰[냥폰]",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "SnapTrim",
+          "total": 1,
+          "change": 0
+        },
+        {
+          "name": "좌측캡쳐",
+          "total": 1,
+          "change": 0
+        },
+        {
+          "name": "공폰톡",
+          "total": 1,
+          "change": 0
+        },
+        {
+          "name": "가로보기",
+          "total": 1,
+          "change": 0
+        },
+        {
+          "name": "간편 급여명세서 만들기 - 알바·소상공인",
+          "total": 1,
+          "change": 1
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "updated": "2026-12-30 22:14 KST",
       "totalInstalls": 20,
@@ -2462,8 +2557,8 @@
       "updated": "2027-01-01 02:36 KST",
       "liveApps": 43,
       "totalInstalls": 20,
-      "storeVisitors28d": 1044,
-      "installClicks28d": 252,
+      "storeVisitors28d": 1103,
+      "installClicks28d": 257,
       "revenue28d": 2970,
       "revenueByApp": [
         {
@@ -2532,8 +2627,8 @@
         "12/31 앱 2개: 사용 중인 SDK 버전이 오래됨 (신분증·통장사본 가리기, 큰글씨 공지)"
       ],
       "revenueSinceLaunch": 15840,
-      "visitorsSinceLaunch": 1044,
-      "clicksSinceLaunch": 252
+      "visitorsSinceLaunch": 1103,
+      "clicksSinceLaunch": 257
     }
   ]
 }

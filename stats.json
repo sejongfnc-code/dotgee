@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-31 22:13 KST (구글 집계 2026-12-28 기준, 2~3일 늦게 반영)",
-  "updatedAt": "2026.12.31 22:13",
+  "updated": "2027-01-01 13:14 KST (구글 집계 2026-12-29 기준, 2~3일 늦게 반영)",
+  "updatedAt": "2027.01.01 13:14",
   "liveApps": 43,
   "totalInstalls": 20,
-  "storeVisitors28d": 1044,
-  "installClicks28d": 252,
+  "storeVisitors28d": 1103,
+  "installClicks28d": 257,
   "launchDate": "2026-12-04",
-  "visitorsSinceLaunch": 1044,
-  "clicksSinceLaunch": 252,
+  "visitorsSinceLaunch": 1103,
+  "clicksSinceLaunch": 257,
   "revenueSinceLaunch": 15840,
   "perApp": [
     {
@@ -18,12 +18,12 @@
     {
       "name": "증명사진 1분 완성",
       "installs": 6,
-      "visitors28d": 63,
-      "installClicks28d": 26
+      "visitors28d": 58,
+      "installClicks28d": 24
     },
     {
       "name": "섹시한 막말영어쌤",
-      "visitors28d": 21,
+      "visitors28d": 24,
       "installClicks28d": 0
     },
     {
@@ -34,8 +34,8 @@
     {
       "name": "세계 지역 실시간캠",
       "installs": 4,
-      "visitors28d": 13,
-      "installClicks28d": 6
+      "visitors28d": 9,
+      "installClicks28d": 4
     },
     {
       "name": "바이크 블랙박스",
@@ -44,7 +44,7 @@
     },
     {
       "name": "오프라인번역기",
-      "visitors28d": 15,
+      "visitors28d": 12,
       "installClicks28d": 0
     },
     {
@@ -55,13 +55,13 @@
     {
       "name": "24올메모리",
       "installs": 2,
-      "visitors28d": 70,
-      "installClicks28d": 6,
+      "visitors28d": 65,
+      "installClicks28d": 4,
       "purchases": 5
     },
     {
       "name": "좌측캡쳐",
-      "visitors28d": 7,
+      "visitors28d": 6,
       "installClicks28d": 1
     },
     {
@@ -87,19 +87,19 @@
     },
     {
       "name": "공폰톡",
-      "visitors28d": 15,
+      "visitors28d": 13,
       "installClicks28d": 1
     },
     {
       "name": "영선맞고",
-      "visitors28d": 112,
+      "visitors28d": 113,
       "installClicks28d": 2
     },
     {
       "name": "가짜전화",
       "installs": 7,
-      "visitors28d": 520,
-      "installClicks28d": 184,
+      "visitors28d": 587,
+      "installClicks28d": 194,
       "purchases": 3
     },
     {
@@ -129,12 +129,12 @@
     },
     {
       "name": "마이펫폰[멍폰]",
-      "visitors28d": 4,
+      "visitors28d": 5,
       "installClicks28d": 0
     },
     {
       "name": "마이펫폰[냥폰]",
-      "visitors28d": 13,
+      "visitors28d": 15,
       "installClicks28d": 2
     },
     {
@@ -154,7 +154,7 @@
     },
     {
       "name": "사진 용량 줄이기 - 제출용 딱맞춰 압축",
-      "visitors28d": 0,
+      "visitors28d": 1,
       "installClicks28d": 0
     },
     {
@@ -179,8 +179,8 @@
     },
     {
       "name": "간편 급여명세서 만들기 - 알바·소상공인",
-      "visitors28d": 2,
-      "installClicks28d": 0
+      "visitors28d": 6,
+      "installClicks28d": 1
     },
     {
       "name": "영수증 A4 한장 합치기 - 경비·실비 청구",
