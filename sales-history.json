@@ -2640,6 +2640,95 @@
       "totalInstalls": 20,
       "storeVisitors28d": 1103,
       "installClicks28d": 257
+    },
+    {
+      "date": "2027-01-02",
+      "visitorsSinceLaunch": 1103,
+      "clicksSinceLaunch": 257,
+      "revenueSinceLaunch": 15840,
+      "updated": "2027-01-02 02:31 KST",
+      "liveApps": 43,
+      "totalInstalls": 20,
+      "storeVisitors28d": 1103,
+      "installClicks28d": 257,
+      "revenue28d": 2970,
+      "revenueByApp": [
+        {
+          "name": "24올메모리",
+          "krw": 12870
+        },
+        {
+          "name": "가짜전화",
+          "krw": 2970
+        }
+      ],
+      "acquisitions": [
+        {
+          "name": "가짜전화",
+          "total": 195,
+          "change": 0
+        },
+        {
+          "name": "증명사진 만들기",
+          "total": 26,
+          "change": 0
+        },
+        {
+          "name": "스크린샷 타이머",
+          "total": 8,
+          "change": 0
+        },
+        {
+          "name": "스크린샷 캡처",
+          "total": 8,
+          "change": 0
+        },
+        {
+          "name": "세계 지역 실시간캠",
+          "total": 6,
+          "change": 0
+        },
+        {
+          "name": "24올메모리",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "간편 급여명세서 만들기",
+          "total": 3,
+          "change": 0
+        },
+        {
+          "name": "액자 사진 만들기",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "마이펫폰[냥폰]",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "임시 주차번호판",
+          "total": 2,
+          "change": 0
+        },
+        {
+          "name": "가로보기",
+          "total": 1,
+          "change": 0
+        },
+        {
+          "name": "신분증·통장사본 가리기",
+          "total": 1,
+          "change": 0
+        }
+      ],
+      "alerts": [
+        "1/1 스크린샷 타이머: 사용 중인 SDK 버전이 오래됨 (2건)",
+        "1/1 영선맞고: 사용 중인 SDK 버전이 오래됨",
+        "1/1 스크린샷 캡처 - 카메라홀: 사용 중인 SDK 버전이 오래됨"
+      ]
     }
   ]
 }
