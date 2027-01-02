@@ -2751,12 +2751,12 @@
       "visitorsSinceLaunch": 1217,
       "clicksSinceLaunch": 280,
       "revenueSinceLaunch": 20740,
-      "updated": "2027-01-02 14:31 KST",
+      "updated": "2027-01-02 19:32 KST",
       "liveApps": 43,
       "totalInstalls": 20,
       "storeVisitors28d": 1217,
       "installClicks28d": 280,
-      "revenue28d": 2970,
+      "revenue28d": 7870,
       "revenueByApp": [
         {
           "name": "24올메모리",
@@ -2770,13 +2770,13 @@
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 212,
-          "change": 17
+          "total": 208,
+          "change": -4
         },
         {
           "name": "증명사진 만들기",
-          "total": 27,
-          "change": 1
+          "total": 25,
+          "change": -2
         },
         {
           "name": "스크린샷 타이머",
@@ -2801,7 +2801,7 @@
         {
           "name": "간편 급여명세서 만들기",
           "total": 5,
-          "change": 2
+          "change": 0
         },
         {
           "name": "액자 사진 만들기",
