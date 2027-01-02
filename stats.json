@@ -1,29 +1,29 @@
 {
-  "updated": "2027-01-01 13:14 KST (구글 집계 2026-12-29 기준, 2~3일 늦게 반영)",
-  "updatedAt": "2027.01.01 13:14",
+  "updated": "2027-01-02 18:15 KST (구글 집계 2026-12-30 기준, 2~3일 늦게 반영)",
+  "updatedAt": "2027.01.02 18:15",
   "liveApps": 43,
   "totalInstalls": 20,
-  "storeVisitors28d": 1103,
-  "installClicks28d": 257,
+  "storeVisitors28d": 1217,
+  "installClicks28d": 280,
   "launchDate": "2026-12-04",
-  "visitorsSinceLaunch": 1103,
-  "clicksSinceLaunch": 257,
+  "visitorsSinceLaunch": 1217,
+  "clicksSinceLaunch": 280,
   "revenueSinceLaunch": 15840,
   "perApp": [
     {
       "name": "SnapTrim",
-      "visitors28d": 6,
+      "visitors28d": 7,
       "installClicks28d": 1
     },
     {
       "name": "증명사진 1분 완성",
       "installs": 6,
-      "visitors28d": 58,
-      "installClicks28d": 24
+      "visitors28d": 59,
+      "installClicks28d": 25
     },
     {
       "name": "섹시한 막말영어쌤",
-      "visitors28d": 24,
+      "visitors28d": 28,
       "installClicks28d": 0
     },
     {
@@ -39,7 +39,7 @@
     },
     {
       "name": "바이크 블랙박스",
-      "visitors28d": 34,
+      "visitors28d": 35,
       "installClicks28d": 0
     },
     {
@@ -55,7 +55,7 @@
     {
       "name": "24올메모리",
       "installs": 2,
-      "visitors28d": 65,
+      "visitors28d": 67,
       "installClicks28d": 4,
       "purchases": 5
     },
@@ -72,7 +72,7 @@
     },
     {
       "name": "스크린샷 타이머",
-      "visitors28d": 30,
+      "visitors28d": 32,
       "installClicks28d": 9
     },
     {
@@ -87,7 +87,7 @@
     },
     {
       "name": "공폰톡",
-      "visitors28d": 13,
+      "visitors28d": 15,
       "installClicks28d": 1
     },
     {
@@ -98,8 +98,8 @@
     {
       "name": "가짜전화",
       "installs": 7,
-      "visitors28d": 587,
-      "installClicks28d": 194,
+      "visitors28d": 680,
+      "installClicks28d": 212,
       "purchases": 3
     },
     {
@@ -114,7 +114,7 @@
     },
     {
       "name": "newstyle 키보드",
-      "visitors28d": 5,
+      "visitors28d": 6,
       "installClicks28d": 0
     },
     {
@@ -134,7 +134,7 @@
     },
     {
       "name": "마이펫폰[냥폰]",
-      "visitors28d": 15,
+      "visitors28d": 16,
       "installClicks28d": 2
     },
     {
@@ -169,18 +169,18 @@
     },
     {
       "name": "임시 주차번호판 & 문앞 안내문 A4",
-      "visitors28d": 0,
-      "installClicks28d": 0
+      "visitors28d": 1,
+      "installClicks28d": 1
     },
     {
       "name": "긴 카톡 캡처 이어붙이기 & 프사 가리기",
-      "visitors28d": 1,
+      "visitors28d": 2,
       "installClicks28d": 0
     },
     {
       "name": "간편 급여명세서 만들기 - 알바·소상공인",
-      "visitors28d": 6,
-      "installClicks28d": 1
+      "visitors28d": 8,
+      "installClicks28d": 3
     },
     {
       "name": "영수증 A4 한장 합치기 - 경비·실비 청구",
@@ -224,12 +224,12 @@
     },
     {
       "name": "신분증·통장사본 가리기 & 제출용 워터마크",
-      "visitors28d": 0,
-      "installClicks28d": 0
+      "visitors28d": 1,
+      "installClicks28d": 1
     },
     {
       "name": "큰글씨 공지 & 입금 안내 카드",
-      "visitors28d": 0,
+      "visitors28d": 1,
       "installClicks28d": 0
     }
   ]
