@@ -2645,8 +2645,8 @@
       "date": "2027-01-02",
       "visitorsSinceLaunch": 1103,
       "clicksSinceLaunch": 257,
-      "revenueSinceLaunch": 15840,
-      "updated": "2027-01-02 02:31 KST",
+      "revenueSinceLaunch": 20740,
+      "updated": "2027-01-02 14:31 KST",
       "liveApps": 43,
       "totalInstalls": 20,
       "storeVisitors28d": 1103,
@@ -2659,19 +2659,19 @@
         },
         {
           "name": "가짜전화",
-          "krw": 2970
+          "krw": 7870
         }
       ],
       "acquisitions": [
         {
           "name": "가짜전화",
-          "total": 195,
-          "change": 0
+          "total": 212,
+          "change": 17
         },
         {
           "name": "증명사진 만들기",
-          "total": 26,
-          "change": 0
+          "total": 27,
+          "change": 1
         },
         {
           "name": "스크린샷 타이머",
@@ -2695,8 +2695,8 @@
         },
         {
           "name": "간편 급여명세서 만들기",
-          "total": 3,
-          "change": 0
+          "total": 5,
+          "change": 2
         },
         {
           "name": "액자 사진 만들기",
